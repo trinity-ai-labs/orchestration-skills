@@ -21,8 +21,8 @@ ungrounded, because grounding it now is what goes stale.
 
 **Slice depth** — the horizon only, and it is what ONE LEAF carries, ground whole. The full set a dispatchable
 slice carries: **`Goal`, `Owns`,
-`Do NOT touch`, `Derives`, depends-on, the framework skill to open with, the model tier, the brief, and the
-verify bar** — grounded against the tree as it stands now.
+`Do NOT touch`, `Derives`, depends-on, the framework skill to open with, the model tier, the brief, the
+verify bar, and the `Gate`** — grounded against the tree as it stands now.
 
 **That slice-field list is the canonical one.** An enumeration of it written anywhere else is a copy, and
 copies of it have drifted, because each copy is internally consistent and no skill may cite another to

@@ -2,6 +2,27 @@
 
 Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, which must agree — the repo's gate fails when they do not. Because that field is set, an installed plugin only picks up changes when it **changes** — pushing to `main` alone ships nothing. CI enforces the bump.
 
+## 5.33.0
+
+- **Gates sit at boundaries the plan names, never on every slice.** A slice runs no `gate` in any mode: it runs
+  `preflight`, its own tests by name (`targetedTest` where declared) plus each test mocking or importing a
+  module whose exports it changed, and the review pass, then merges into the epic branch. In-line mode, override
+  mode and the per-slice gate ticket are gone, and so are the implementer's gate references
+  (`implementer-gate.md`, `implementer-queue.md`); every gate is the dispatcher's.
+- **`/pipeline:ground` places the gates.** Each horizon slice carries a new **Gate** field, its placement rule
+  stated once in `skills/ground/references/slicing.md`: always the epic's close-out, plus only the end of a
+  phase the plan marks shippable, a foundational change later slices build on, or a slice whose effect its own
+  tests cannot reach, with that reach named. Every other slice reads `none — preflight + tests by name`. A
+  placed gate runs once over the combined diff since the previous gate; the boundary PR — an epic's close-out,
+  or a single-slice PR straight onto the integration branch — always gates once. `fullGate` placement is
+  unchanged.
+- **The epic default holds.** An arc of more than one item runs on an epic branch, and orchestrate and execute
+  never drop it on their own; only the user asking for per-slice merges does.
+- **CI follows the placement.** `gate` is now the boundary gate in `skills/procedures/config-keys.md`. Setup's
+  drafted workflow runs `gate` on PRs into the integration branch and the preflight on every other PR, and
+  `/pipeline:health`'s `Heavy suite on slice PRs` item now also flags a workflow running `gate` on slice PRs
+  into an epic branch, setup offering the edit.
+
 ## 5.32.0
 
 - **On demand is a defined term.** A new glossary entry (`skills/glossary/vocabulary/on-demand.md`) defines a

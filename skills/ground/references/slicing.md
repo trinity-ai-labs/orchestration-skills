@@ -12,9 +12,7 @@ belongs to the horizon alone (`skills/glossary/vocabulary/grounding-depth.md`).
 
 For **each horizon** slice — one ready issue, ground as the one slice it already is — produce:
 
-- **Title** + **branch name** with the right prefix (`feat/…`, `fix/…`, `refactor/…`, `docs/…`). Flag a
-  docs-only slice for the project's lighter gate, which is set on the ticket at enqueue and never inferred
-  from the branch name.
+- **Title** + **branch name** with the right prefix (`feat/…`, `fix/…`, `refactor/…`, `docs/…`).
 - **Owns (scope)** — the concrete files, globs and directories **this slice owns**, as real paths from your
   grounding. **Ownership is an ASSIGNMENT before it is a permission**: the list is a floor on what the change
   must reach, never a ceiling on what it may touch.
@@ -88,7 +86,7 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
   else does — not a shared file, not an adjacent subsystem, not two slices that merely look related.
   - **And a short dependency chain is usually ONE slice, not two plus an ordering.** Where A and B are small
     and B needs A, hand both to one agent and let it do A then B in the same worktree. Two slices, two
-    worktrees, two gate runs and a wave boundary to express "do these in order" is machinery for something a
+    worktrees, two reviews and a wave boundary to express "do these in order" is machinery for something a
     single agent expresses by doing them in order.
 - **Skill to invoke first** — the framework skill the implementer opens with: the skill of each
   `frameworkSkills` entry whose `when` matches the slice's area, and none where no entry matches or the
@@ -185,15 +183,8 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
   - **A bar that ships a COMMAND states the property in words as well, and you CHECK the command against the
     property on a case the slice is expected to produce** — an instrument narrower than its property fails a
     correct slice, a wider one passes an incorrect one, and only the narrow direction is ever visible.
-  - **A whole-package or whole-suite check named here is the GATE's, never a run the implementer makes while
-    it builds** — the PR's own CI runs it where the gate runs remote (`gatePreference`,
-    `skills/procedures/config-keys.md`), a runner executes it on the ticket where the project declares
-    `enqueue`/`drain`, and the implementer runs `gate` once, after opening its draft PR, where it declares
-    neither. So when the bar names
-    the gate it is fixing which gate runs — the ticket's **gate mode** in a queued project — and you write it
-    that way (*gate in the default mode, not `--mode docs`*) rather than as a command line. **Never the `full`
-    mode**: where the project declares `fullGate` that mode is the dispatcher's alone, and the
-    slice's own `gate` may be partial, so say so where the bar leans on a suite-wide property. **The only
+  - **A whole-package or whole-suite check never belongs in `Verify`** — it is a gate's, and a gate runs only
+    where the `Gate` field below places one, never on the slice. **The only
     check an implementer may be told to run directly is one targeted test run — the project's `targetedTest`
     where declared, else single test files, each run singly — never a suite**, and where the slice changes a
     module's export surface (adds, removes or renames an export, or moves code between modules), each test
@@ -205,6 +196,21 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
     previous commit, which sits **inside** the change. Make the baseline the **fork point** unless you name
     another; a sweep is the exception, naming its **domain** instead. **Where the honest claim is narrower
     than the bar's phrasing, write the narrow one** — *unchanged for a caller who has not opted in*.
+- **Gate** — whether the project's `gate` runs after this slice, and why. **This is the one statement of where
+  gates go; every other seat cites it.** A slice runs no `gate`: it is held to `preflight`, its own tests by
+  name (the project's `targetedTest` where declared), each test that mocks or imports a module whose exports
+  it changed, and the review pass. **A gate is placed only at a boundary, and the line names which of four:**
+  - **the epic's close-out** — always placed, on every arc with an epic branch;
+  - **the end of a phase the plan marks shippable** — the branch must be releasable there;
+  - **a foundational change later slices build on** — a contract or a shared base;
+  - **a slice whose effect its own tests cannot reach** — with that reach named (*every package importing the
+    generated client*).
+
+  Every other slice reads `Gate: none — preflight + tests by name`, and a missing line means only the
+  close-out gates. **A placed gate runs ONCE, over the combined diff since the previous gate**, on the epic
+  tip once the slice it follows has merged — never on a slice's PR. **The boundary itself always gates,
+  once**: the epic → integration-branch PR, or a single-slice PR straight onto the integration branch, which
+  is its own boundary. `fullGate` is never placed here; `skills/procedures/config-keys.md` places it.
 
 <!-- gate-anchor:enum-3:end -->
 
@@ -239,32 +245,26 @@ issue rather than a re-cut, in either direction. Where two ready issues can't av
 sequence them across waves — and **one shared OWNED path already forces that, however light the overlap
 looks**, since the `Owns` constraint above is absolute where this trigger is a matter of degree.
 
-**Size against the gate, not against an idealized infinite machine.** Where the project declares
-`enqueue`/`drain`, `/pipeline:execute` drains the queue one PR at a time behind the project's slim gate slot, so N
-slices means N sequential gate runs; where it declares neither, each implementer runs its own, so N slices
-means N gate runs with no slot between them. Either way add one review panel per review checkpoint on an epic
-branch and per slice the `Brief` field above marks as an exception, **each up to one fresh reader per
-dimension**. **Make each slice carry enough weight that its share of the gate cost is justified.**
+**Size against the real machine, not an idealized infinite one.** A slice runs no gate, so N slices cost N
+preflights and targeted runs, plus one gate per boundary the `Gate` field places and one review panel per
+review checkpoint on an epic branch and per slice the `Brief` field above marks as an exception, **each up to
+one fresh reader per dimension**.
 
-- **A gate run's cost is proportional to what the slice CHANGED, because of the shared build cache**, so
-  **prefer package-disjoint slices** and keep an edit to a low-level shared package — which invalidates every
-  dependent however small the diff — in a *tight Wave-0 slice*.
 - **Beside that gate sits CONTENTION, and it is the one axis `sharedResources` structurally cannot
   carry** — that key reads a project's *declared* list and CPU is never on one, so what you state is the shape
   rather than the key. Concurrent implementers, their review readers and their targeted test runs all contend
-  with whatever is gating at the same moment — the runner's one gate in a queued project, every sibling's own
-  in an in-line one — and a suite with thin timeout headroom reds on load
+  with whatever is gating at the same moment, and a suite with thin timeout headroom reds on load
   alone — a failure that is real, reproducible and nothing to do with the change under it.
   **The reversal is the tell, and a width argued without it sends someone chasing a ghost**: the same commit
   reds under concurrent implementers and passes on a quiet machine, so this is a cost of the width you
   recommended rather than a flaky suite for anyone to fix. **A test whose own timed wait is what reds under load
   is the exception**: that wait is a defect by the *Test policy* (`skills/procedures/code-shape.md`), removed
   rather than outrun by a narrower wave, and a clean run on a quiet machine does not clear it.
-- **A sub-PR fragment — a rename, a one-liner, a single test — still buys a worktree and a gate**, so it is a
+- **A sub-PR fragment — a rename, a one-liner, a single test — still buys a worktree and a review**, so it is a
   fact about wave width and a note back to the plan — **and where several such leaves are one mechanical
   change with no ordering between them, that note goes onto the issue exactly as an oversized one does,
   answered where issues are authored by re-authoring those leaves as one** — never two tracked items you merge
-  here. **Bound wave width to the gate, not to file-independence**, and where an issue is too big to review as
+  here. **Bound wave width to the machine and your reading, not to file-independence**, and where an issue is too big to review as
   one PR report it rather than splitting it, since a split performed here is the one move that leaves the
   board unable to record what landed.
 - **File-disjoint is not independent when the slices share a resource that lives outside the worktree — the
@@ -276,15 +276,12 @@ dimension**. **Make each slice carry enough weight that its share of the gate co
   scaffolded `check` slot still lets its capacity of preflights contend, targeted test runs pass no slot, and a
   project declaring no `enqueue`/`drain` has no slot at all. Size the wave against the resource — one
   live slice touching it, the rest sequenced.
-- **Gate once on the merged tip and the binding constraint moves to the dispatcher's own capacity to read N
-  diffs.** An epic gating as a whole barely pays the per-slice cost, so size that wave against the reading: a
-  green gate cannot tell whether the agent solved the right problem — only a reader holding the slice's `Goal`
+- **With gates at boundaries, the binding constraint is the dispatcher's own capacity to read N diffs**, so
+  size the wave against the reading: a green gate cannot tell whether the agent solved the right problem — only a reader holding the slice's `Goal`
   beside its diff can, which is why that field is worth the line it costs.
-- The *preflight* implementers hold their pushed head to is NOT the sizing cost; the **per-PR gate** is — on the
-  project's CI where the gate runs remote, off this box unless a self-hosted machine here takes those jobs one
-  at a time, drained where the project declares `enqueue`/`drain`, run by each implementer where it declares
-  neither. Size
-  against the *actual* `gate`, cache and gate mode you read in config — where the project declares
+- **Each placed gate is a sizing cost** — on the project's CI where the gate runs remote, drained where the
+  project declares `enqueue`/`drain`, run by hand where it declares neither — so place no more than the four
+  boundary kinds earn. Size against the *actual* `gate`, cache and gate mode you read in config — where the project declares
   `fullGate`, `gate` may be partial and `fullGate` runs on the critical path at most once, at a close-out
   whose epic moved the boundary (`skills/glossary/vocabulary/code-shape.md`), whatever the width — a queued
   project's tip audit (`skills/glossary/vocabulary/tip-audit.md`) runs it too, off that path, so it is no

@@ -15,19 +15,11 @@ load-bearing rather than tidy: this section is thorough enough to look complete,
 front of a gate log it produced itself finds nothing here that fits its situation and falls back on whatever
 the shell said — which is how a piped gate's exit 0 got read as green.
 
-**Two counts moved when the flow started enqueueing its own gates, and they moved by DIFFERENT amounts — say
-which one you mean.** In a project with a queue, the epic's close-out gate and the mid-arc integration gate
-are both enqueued now (*Gate the integrated whole*). So: **paths that produce no durable record at all go 3 →
-1.** A hand-run gate is the only one that writes no streamed log, no ticket and no ledger entry, and it is
-left in **two** places rather than one: in-line mode — every gate in a project that declares no queue, a
-slice's own included, and a slice put in override mode in one that does — and a queued project whose runner
-refuses the PR-less ticket, where the mid-arc integration gate alone falls back to it — and, where the project
-declares `fullGate`, a runner not verified to take the `full` mode, where every `full` gate does (*Gate the
-integrated whole*). **Paths that produce no PR comment go 3 → 2.** The close-out gains one, on the very PR the
-verdict is about; a PR-less integration ticket does not and never will, because there is no PR; and an in-line
-slice's comment is one the agent *writes* rather than one it reads. So the mid-arc gate does not leave this
-section's scope — what changes is what you read: **the verdict on its ticket in `done/`, not a shell's exit
-status.**
+**In a project with a queue the gates are enqueued, so a verdict lands on a ticket or a PR.** A hand-run gate
+writes no streamed log, no ticket and no ledger entry, and it is left where the project declares no queue, on
+a queued project whose runner refuses the PR-less ticket, and, where the project declares `fullGate`, on a
+runner not verified to take the `full` mode (*Gate the integrated whole*). A PR-less gate never gets a PR
+comment, so read **the verdict on its ticket in `done/`, not a shell's exit status.**
 
 - **A gate spans every workspace — read every package's result, never one package's summary.** `gate` runs the
   task-runner across ALL packages (say an app, its marketing site, a worker and a shared types package) — or,
@@ -43,8 +35,7 @@ status.**
   through the targeted run, at the slice's fork point (`git merge-base <head> origin/<base>`), in its worktree
   once the slice has handed back and its ticket has settled, checking its branch back out after — for a
   close-out, in a throwaway tree cut from the integration tip. **A failure that passes there, or whose test is
-  absent there, is the slice's; one that fails there too predates it.** In in-line mode the implementer's
-  verdict already carries that split. **And read a step marked replayed as establishing only that its inputs
+  absent there, is the change's; one that fails there too predates it.** **And read a step marked replayed as establishing only that its inputs
   hash to a result already recorded green**: nothing ran here, so a package whose every step replayed was not
   exercised by this gate at all and cannot clear a regression that lives in the environment rather than in the
   diff — which is the bullet below, reached from the other side.
@@ -102,8 +93,8 @@ status.**
     which no workflow run of the repository is in progress** (`gh run list --status in_progress --limit 1`), since
     a check queued behind another PR's live job is waiting its turn on a runner that takes one at a time.
     **A check that started is waited on, never fallen back from.** The fallback gates exactly as `"local"`
-    would — a ticket you raise where the project declares `enqueue`/`drain`, else a message resuming the
-    slice's implementer to run its one in-line `gate` and comment it — and your report says which gate the PR
+    would — a ticket you raise where the project declares `enqueue`/`drain`, else a gate you run by hand —
+    and your report says which gate the PR
     got and why.
   - ⛔ **Call `merge-pr` only once the head reads Green above, and otherwise take the fallback first**:
     `merge-pr` passes a PR with no checks registered, and under a remote gate nothing else shuts the window
@@ -116,8 +107,8 @@ status.**
     and re-run those tests by name in the slice's worktree at that head, then at the fork point as above.
 
 - **For a local gate, the gate comment is the only evidence a gate ran — a PR's flags are not.** Trust exactly two signals that
-  a gate is actually green: a runner-drained **`gate ✓ passed`** comment, or an in-line implementer's own gate
-  comment on its PR reporting a full green with zero failures — and on the close-out/integration slice,
+  a gate is actually green: a runner-drained **`gate ✓ passed`** comment, or your own hand-run gate's exit status
+  and the comment you posted from it — and on the close-out/integration slice,
   independently re-run the previously-red files yourself before you believe it. Nothing else attests to a
   local gate, and an empty PR conversation means none has run; under a remote gate no comment ever comes, the
   checks above being its evidence. Read the comment and its failure set; the draft flag
@@ -170,15 +161,14 @@ confirm the marker is visible (`git for-each-ref refs/heads/transient-red refs/r
 naming the ref you pushed) and that the project's own detector agrees the window is open. One check, once per
 epic.
 
-In that window a slice's gate — a drained ticket's where the project declares `enqueue`/`drain`, the
-implementer's own in in-line mode — will exit non-zero on the pre-existing failures until every
-consumer migrates, and its comment on the PR will carry that failure. That's expected, **not** a real block.
+In that window a gate — one the plan places on the epic tip, or a boundary PR's — will exit non-zero on the
+pre-existing failures until every consumer migrates, and its verdict will carry that failure. That's expected, **not** a real block.
 Read the gate's output as: the preflight half is GREEN, the task's OWN new/affected tests
 are GREEN, and every remaining failure fails at its fork point too, each re-run there by name (*Reading a gate
 result* — file + test names, not a count: fixing one stale test and breaking a new one keeps the count
 identical but is still a regression). If
-it clears that bar, merge it with `merge-pr.sh` on that bar rather than a green exit — the merge is where you
-record having read it, and a red comment you have *judged* is not a blocker, only a verdict you have to read
+it clears that bar, carry on — merging a boundary PR with `merge-pr.sh` — on that bar rather than a green
+exit, the merge being where you record having read it, and a red comment you have *judged* is not a blocker, only a verdict you have to read
 carefully. **This window changes what a satisfied pipeline LOOKS like and never who may merge, so the
 checkpoint's `autoMerge*` key is read here exactly as it is on any other merge** (*Merge & cleanup*): a judged
 red whose failures all predate the slice is a satisfied pipeline, and where that key holds the merge you post
@@ -194,10 +184,10 @@ does not do.
 
 ## The PR review loop
 Each implementer opens **its own draft PR** back to the branch its worktree was cut from — the integration
-branch, or the epic branch when the epic has one; the gate's verdict is commented on it — by the runner where
-the project declares `enqueue`/`drain`, by the implementer itself in in-line mode; under a remote gate the
-PR's own CI checks at its head are that verdict. It
-is the gate signal, and it is all the gate can tell you — the PR stays draft until *you* run the merge, because
+branch, or the epic branch when the epic has one. **A slice PR into an epic branch carries no gate verdict**;
+a boundary PR carries one — the runner's comment where the project declares `enqueue`/`drain`, yours from a
+hand run where it declares neither, its CI checks at its head under a remote gate. That verdict is all the
+gate can tell you — the PR stays draft until *you* run the merge, because
 marking it ready is your signature that you read the diff (`merge-pr` makes that flip inside the run, ahead of
 the CI it starts where the project's CI skips drafts, and puts it back if that run does not merge).
 
@@ -238,15 +228,13 @@ the same drain, nothing does.
 **Review BEFORE you enqueue, and drain after — never the other way round.** Reviewing is where you decide
 whether the code changes, so a ticket raised first is both wasted (a full serialized gate burned on code you
 are about to replace) and *unsafe*: the fix agent you dispatch next would edit a worktree that ticket has
-already frozen, and nothing takes a ticket back (see *Draining the gate queue*). **The order per PR in queue
+already frozen, and nothing takes a ticket back (see *Draining the gate queue*). **The order per boundary PR in queue
 mode — the project declares `enqueue`/`drain` — is: implementer hands back a draft PR → you read the diff
 first → post that round's verdict as a review → needs changes? dispatch the fix agent NOW — its brief saying
 to name and surface any behaviour a fix would remove or degrade before applying it (rule 13) — while there is
 still no ticket → re-review → and only once the code is final do you ENQUEUE, then drain** — so the gate
 verdict corresponds to the exact commit you are going to merge. A fix round after a ticket has settled
-re-pushes and is re-enqueued the same way, that raise being yours too. **In in-line mode — a project declaring
-no queue, or a slice put in override mode — there is no ticket at any point** and the verdict comment is
-already on the PR when the hand-back arrives (`skills/execute/references/dispatcher.md`, *Gate mode*). **Under a
+re-pushes and is re-enqueued the same way, that raise being yours too. **With no queue you run the gate by hand at that same point. Under a
 remote gate there is no ticket to order either**: the push starts CI before you have read anything and a fix
 round's push re-runs it, so read the checks at the head you will merge, never at one a later push replaced.
 Where a gate comment is the verdict, verify
@@ -284,7 +272,7 @@ asked for in the brief before you read the silence as agreement. **Where the sli
 at all, that gap is yours and it is answered now**: say in one line what the slice was for and judge against
 that, rather than reading the brief back to itself.
 
-**Review the implications, not just the brief.** A PR can match its slice's brief, pass its own gate, and stay
+**Review the implications, not just the brief.** A PR can match its slice's brief, pass its own checks, and stay
 perfectly in scope — and still be wrong once it lands among its siblings. Read for *second-order* effects, not
 only local correctness: (1) **cross-slice composition** — when two slices each own one half of a contract
 (slice A stamps a header, slice B reads that header for the credential; one slice renames/derives a field,
@@ -487,12 +475,10 @@ the last review and **merge and clean up** — and the *order* matters because o
 section): the implementer has already pushed everything, so you **remove the worktree first**, then merge with
 `gh pr merge --merge --delete-branch`.
 
-**In in-line gate mode, and under a remote gate whose CI went green before the hand-back, your satisfaction
-is not the only precondition on this step — the implementer's hand-back is.** A gate comment there was posted by the agent itself, before its hand-back and through a
-channel you are already watching, so it says a gate finished and nothing about whether that agent is still
-working — and this step is the one that tears down the tree it may still be standing in. *Dispatch* →
-**Gate mode for this slice** carries the rule and both directions of the misreading; wait for the hand-back
-before you remove the worktree or merge.
+**Under a remote gate whose CI went green before the hand-back, your satisfaction is not the only
+precondition on this step — the implementer's hand-back is.** A green CI says a gate finished and nothing
+about whether that agent is still working, and this step tears down the tree it may still be standing in;
+wait for the hand-back before you remove the worktree or merge.
 
 ## Merging a shared hotspot — `mergeable` ≠ correct
 When several slices edited the **same function or structure** (a control loop's `tick()`, a reducer, a
@@ -535,19 +521,18 @@ pushed branch exactly this way. A textually-clean auto-merge drops a line just a
 to find: a freeze-line dropped out of a parked-state check reads as a clean merge and reaps a healthy queued
 job.
 
-## On the gate — one run per PR; you read the diff
-**One `gate` run per PR IS the gate, and the project's `enqueue`/`drain` say whose it is**: the RUNNER's,
-drained one at a time behind the project's slim gate slot (the scaffolded `gate-slot.mjs`)
-so concurrent gates can't saturate the box, where
-both are declared; the implementer's own, once, in the foreground,
-with no slot, where neither is or the slice was put in override mode; and, where the gate runs remote, the PR's
-own CI, which queues its own runs. `gate` is the HEAVY full suite: build +
-the entire test run — **unless the project declares `fullGate`**, where `gate` may run only what the slice's
-diff can affect. Beyond that one run an implementer's pushed head is held only to the cheap preflight, where
-`skills/procedures/config-keys.md` requires it, and where a PR gets no CI, its local gate run is what stands in for CI.
+## On the gate — one run per boundary; you read the diff
+**One `gate` run per boundary IS the gate, and a slice has none** — the boundaries are the ones the horizon's
+Gate lines place (`skills/ground/references/slicing.md`), the boundary PR and the integration gate. The
+project's `enqueue`/`drain` say who runs it: the RUNNER, drained one at a time behind the project's slim gate
+slot (the scaffolded `gate-slot.mjs`) so concurrent gates can't saturate the box, where both are declared; you,
+by hand, where neither is; and, where the gate runs remote, the boundary PR's own CI, which queues its own runs.
+`gate` is the HEAVY full suite: build + the entire test run — **unless the project declares `fullGate`**,
+where `gate` may run only what the diff can affect. A slice's pushed head is held only to the cheap
+preflight, where `skills/procedures/config-keys.md` requires it.
 
-**Per-PR, the dispatcher reads the diff — it does NOT hand-re-run the heavy gate.** The gate's green comment,
-the runner's or the implementer's, or the PR's green CI under a remote gate, is the per-PR signal; don't duplicate it. Re-gate — **by enqueuing it**,
+**Per PR, the dispatcher reads the diff — it does NOT hand-re-run the heavy gate.** A boundary's green comment
+or green CI is its signal; don't duplicate it. Re-gate — **by enqueuing it**,
 which for a merged tree with no PR is a PR-less ticket (*Gate the integrated whole*), and by hand only where
 there is no queue or the runner refuses that ticket — only for a genuine reason: the runner never got to a
 ticket, or a **merge onto the integration branch integrates branches that weren't tested together** (one
@@ -559,7 +544,7 @@ Your always-on job is reading the **diff**; heavy re-gating is conditional.
 
 **The cold net under all of it is the tip audit, in a project with a queue** — one cold run of the whole tip
 each time it moves, off the critical path (`skills/glossary/vocabulary/tip-audit.md`; *Draining the gate
-queue* has the enqueue). It catches what every per-PR gate above can miss. So never hand-run a full gate to buy that assurance mid-arc; read the audit's verdict
+queue* has the enqueue). It catches what every boundary gate above can miss. So never hand-run a full gate to buy that assurance mid-arc; read the audit's verdict
 instead. A project with no queue has no audit, and its close-out gate stays the backstop.
 
 **A stale slot self-heals; you rarely touch it.** The slot's holder-PID is liveness-checked, so a crashed

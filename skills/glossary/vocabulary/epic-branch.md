@@ -2,7 +2,7 @@
 
 An **epic branch** is a convergence branch cut from the integration branch
 (`skills/glossary/vocabulary/integration-branch.md`). An epic's slices fork from it
-and PR into it; once they have all landed it is gated as a whole and merged back in one PR. So the shared
+and PR into it; its slices run no gate of their own, and once they have all landed it is gated as a whole and merged back in one PR. So the shared
 branch never carries the epic half-finished — it sees the arc once, finished.
 
 It is one optional level above that branch, and it holds one arc. Single-slice work never cuts

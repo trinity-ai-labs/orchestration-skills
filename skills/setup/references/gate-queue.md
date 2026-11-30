@@ -13,7 +13,7 @@ concurrent runners are safe, a killed runner loses nothing, and a reboot leaves 
 
 | Script | Role |
 |---|---|
-| `enqueue-gate.mjs` | Drops a durable ticket for one gate — the dispatcher's, against a slice's draft PR once it has read that diff, on a tree that has no PR, or a tip audit |
+| `enqueue-gate.mjs` | Drops a durable ticket for one gate — the dispatcher's, against a boundary's draft PR once it has read that diff, on a tree that has no PR, or a tip audit |
 | `gate-runner.mjs` | A one-shot drain pass: claim → check the tree → gate → report → repeat until empty, then **exit** — plus a read-only `--status` mode (invariant 9) |
 | `gate-slot.mjs` | Per-project named slots, `gate` for heavy gates and `check` for preflights (*The slots*) |
 
@@ -43,7 +43,7 @@ the filename.
 
 `{ branch, worktreePath, mode }`, plus `prNumber` and `prUrl` **when the tree being gated has a PR**. `mode`
 selects the gate — `default` runs `gate`, the full suite wherever the project declares no `fullGate`, or a
-lighter one (e.g. `docs`) for a prose-only slice.
+lighter one (e.g. `docs`) for a prose-only diff.
 
 **`full` runs `fullGate`, and the runner learns it only where the project declares that key** — the mode a
 dispatcher's tickets carry there on a maintainer's ask, before a release and at a boundary-moving close-out, since that project's `gate`
@@ -58,7 +58,7 @@ integration or epic branch whose tip moved and `tipSha` the commit to audit, enq
 
 - **PR-less, so recorded undeliverable at enqueue** like any other PR-less ticket. It carries no
   `worktreePath`: the runner gates it in a throwaway tree of its own (invariant 11), never a
-  slice's tree and never the main checkout.
+  dispatcher's tree and never the main checkout.
 - **Named to sort after every ordinary ticket** — `queue/~audit-<branch>.json`, the branch percent-encoded
   (`%` as `%25`, `/` as `%2F`) so no two branches share a name — since invariant 1 claims the lexically lowest
   name and `~` sorts after every digit and letter.
@@ -286,7 +286,7 @@ is what makes `done/` a ledger and delivery a retryable step.
 
 **The failure SET is the field a later reader compares against, and the failing tail cannot stand in for it.**
 Name every failure by the pair the reading seats already match on — the test file and the test name — across
-**every** package, so a red verdict names exactly the tests to re-run by name at the slice's fork point. A tail is the
+**every** package, so a red verdict names exactly the tests to re-run by name at the gated tree's fork point. A tail is the
 last N lines of output and its membership is whatever fitted, so a reader handed one alone either re-gates or
 compares a set it reconstructed, and both of those are silent. Keep the tail too: it carries the diagnosis the
 set does not.
@@ -309,7 +309,7 @@ scratch files, lift that out so it still runs when the tail is skipped.
 this never re-runs a gate. Two rules keep the retry honest:
 
 - **Refuse a verdict whose PR has moved off the gated SHA** — it describes a tree the PR no longer carries, so
-  posting it is the same false report as gating a mutated worktree. The slice needs re-enqueueing.
+  posting it is the same false report as gating a mutated worktree. That tree needs re-enqueueing.
 - **Cap the retries**, or a deleted PR or rejected token makes every future pass re-attempt a doomed post;
   after the cap, leave it flagged for a human.
 

@@ -39,7 +39,7 @@ by nothing else:
 
 | Depth | Applies to | Carries |
 |---|---|---|
-| **Slice depth** | the horizon, and only the horizon | <!-- gate-anchor:enum-6:begin -->The slice's goal, owned files as real paths, do-not-touch boundaries, the artifacts the slice derives, depends-on, the framework skill to open with, the model tier, the brief, the verify bar<!-- gate-anchor:enum-6:end --> — grounded against the tree as it stands *right now* and dispatched in the same cycle. Where a query produced the owned list, the count that query returned **unfiltered** rides beside it, and the two file lists are then read asymmetrically: the owned list is a **floor** on what the change must reach, the boundaries a **ceiling** on what it may edit — a ceiling the slice may always ask to have raised and only the dispatcher may raise, for a named path, on the record. And a path belongs to **at most one slice of a wave**: two slices needing one file are one slice or two waves, never a noted collision, since nothing downstream compares two owned lists and each gates green alone. **The model tier is DECIDED at this depth**, by the seat that just read the code, with one line of why — the dispatcher resolves it onto a host model, may raise it on what the grounding could not see with its reason beside it and nobody's permission, and may lower it only with a written reason in the brief — and the brief it writes also **recommends** whether the slice warrants a review pass, on the same reading, which the dispatcher may override with a reason of its own: a recommendation rather than a tenth field, since the seat that priced that fan-out as a wave's dominant term is the one that had the slice's real files in front of it |
+| **Slice depth** | the horizon, and only the horizon | <!-- gate-anchor:enum-6:begin -->The slice's goal, owned files as real paths, do-not-touch boundaries, the artifacts the slice derives, depends-on, the framework skill to open with, the model tier, the brief, the verify bar, the gate<!-- gate-anchor:enum-6:end --> — grounded against the tree as it stands *right now* and dispatched in the same cycle. Where a query produced the owned list, the count that query returned **unfiltered** rides beside it, and the two file lists are then read asymmetrically: the owned list is a **floor** on what the change must reach, the boundaries a **ceiling** on what it may edit — a ceiling the slice may always ask to have raised and only the dispatcher may raise, for a named path, on the record. And a path belongs to **at most one slice of a wave**: two slices needing one file are one slice or two waves, never a noted collision, since nothing downstream compares two owned lists and each passes alone. **The model tier is DECIDED at this depth**, by the seat that just read the code, with one line of why — the dispatcher resolves it onto a host model, may raise it on what the grounding could not see with its reason beside it and nobody's permission, and may lower it only with a written reason in the brief — and the brief it writes also **recommends** whether the slice warrants a review pass, on the same reading, which the dispatcher may override with a reason of its own: a recommendation rather than an eleventh field, since the seat that priced that fan-out as a wave's dominant term is the one that had the slice's real files in front of it |
 | **Shape depth** | everything beyond it | Goal, area, what it waits on, one line on why it comes after the thing before it — and **no `file:line`, no owned files, no boundaries, no model tier, no verify bar** |
 
 Reaching the horizon is the only thing that promotes an item from one depth to the other — not a
@@ -145,9 +145,10 @@ further costs, a live slice's base moving under its siblings and a shared branch
 single gate ever ran, land only when the slices actually run concurrently. Whichever rule fires, an
 **epic branch** is cut from the integration branch **into a worktree of its own** —
 `setup-worktree.sh <epic-branch> <integration-branch>`, the same command that cuts a slice, one level up, and
-one that never touches the main checkout. The epic's slices fork from it and PR into it, it is gated as a
-whole in that worktree once they have all landed — one `gate` over its combined diff, no integration gate running
-on the merges before it — and it reaches the integration
+one that never touches the main checkout. The epic's slices fork from it and PR into it, its slices run no
+`gate` of their own, and it is gated at the boundaries the grounding pass places on each slice's **Gate** line
+and as a whole in that worktree once they have all landed — one `gate` over its combined diff, no integration
+gate running on the merges before it — and it reaches the integration
 branch as one merge at the end — the single boundary where a project may declare `epicMerge` and get a squash
 instead ([The hard rules](hard-rules.md#the-hard-rules-the-agent-follows-these-good-to-know) states the rule,
 [Per-project config](per-project-config.md#per-project-config) the key). Neither rule is "the integration
@@ -281,14 +282,10 @@ the orchestrator, which wrote none of that code and is reading a combination no 
 orchestrator applies none of it either — it writes no code at any step — so a fix agent goes into the epic's
 own worktree and pushes onto that same PR, before the gate rather than after it.
 
-**And a gate verdict says nothing about the implementer either — which matters most where the verdict is
-most visible.** On a project that declares no queue the implementer runs the gate itself, so its verdict
-comment lands on the PR the dispatcher is already watching *before* the hand-back, as a remote gate's green CI
-can too, while the hand-back arrives through another channel entirely — and the hand-back is the step that
-says the implementer has stopped working. So the merge, which tears down the tree that implementer may still
-be standing in, waits on the hand-back and never on the verdict. The absence direction is a caution rather
-than a rule: under a local gate a bare PR is not evidence a gate ran, not evidence that none did, and not evidence about the
-implementer either — so what it licenses is a question to the agent and nothing else.
+**And a green CI says nothing about the implementer either**: a remote gate's checks can land on a PR
+*before* its hand-back, and the hand-back is the step that says the implementer has stopped working — so the
+merge, which tears down the tree that implementer may still be standing in, waits on the hand-back and never
+on the verdict.
 
 `/pipeline:execute` is where one increment gets shipped, and it runs in one of
 **two roles — decided by how it was entered, not by how the work looks**:
@@ -322,16 +319,15 @@ implementer either — so what it licenses is a question to the agent and nothin
   falsified for the docs slice that closes the epic, **plus what it added that no doc describes at all**,
   since a new surface falsifies nothing and would otherwise reach that slice from nobody, each entry naming
   the file, symbol or route it is about or marked `unanchored` — greens the scoped
-  check, opens a **draft** PR, and **hands back — it never enqueues the gate and it never merges its own PR**.
+  check, opens a **draft** PR, and **hands back — it never runs or enqueues the gate and it never merges its own PR**.
   What reaches the dispatcher is a short **hand-back record**, the same few fields from every slice
   ([`skills/glossary/vocabulary/hand-back-record.md`](../skills/glossary/vocabulary/hand-back-record.md) lists
   them), and the detail behind it — a verdict per doc it checked, every question it asked and what came back,
   every grant it acted on, each repair outside its slice — sits in one comment on its own PR keyed
   `handback/<leaf>`, which the record names by URL, so a dispatcher holding every slice's record across a long
-  arc holds little and reads the rest where it lives. Where the gate runs remote, the PR's own CI is its gate
-  and the implementer runs none; where it runs locally and the project declares `enqueue`/`drain` the gate
-  ticket is the dispatcher's, raised after it has read the diff; where it declares neither there is no ticket
-  at all, and the implementer runs the gate once itself, on its draft PR, before it hands back. Work it finds outside its
+  arc holds little and reads the rest where it lives. Every gate is the dispatcher's, at a boundary — a
+  boundary PR's CI where the gate runs remote, a ticket raised after it has read the diff where the project
+  declares `enqueue`/`drain`, a hand run where it declares neither. Work it finds outside its
   owned files
   it **fixes**, in the PR it already has
   open, each repair in its own commit — it opens no GitHub issue in any circumstance, and neither does any
@@ -381,18 +377,19 @@ outstanding.
   agent about its own run; Actions queues those runs, so a self-hosted runner on your own machine takes them one
   at a time at no cost, and `/pipeline:setup` recommends standing one up; there the local preflight is optional
   and a job lost to an infrastructure failure is re-run once, never after a test failure.
-- **A durable gate queue, where a project declares one** → implementers hand back rather than waiting and the
-  dispatcher enqueues, for the gates that stay local under a remote gate, once it has read the diff, so a wide fan-out never serializes on a gate lock, nothing
+- **A durable gate queue, where a project declares one** → the dispatcher enqueues each boundary gate, for the
+  gates that stay local under a remote gate, once it has read the diff, so a wide fan-out never serializes on a gate lock, nothing
   gates a tree that is about to be rewritten, and a dying agent can't strand committed work — its branch and
   draft PR are pushed before the hand-back either way. The same queue runs a **cold tip audit** each time a
   branch's tip moves: one run of the whole tip with no cache, in a tree of its own, that gives way to every
   real ticket and records nothing when stopped — so it catches what a scoped or cached gate cannot without
   ever holding up a merge, and a red one is narrowed to the merge that caused it.
-- **Tests a minority of an arc's time** → a slice pays its preflight, its own tests by name and one `gate`
-  on its PR, with no suite baseline before dispatch; a merge into an epic branch takes no integration gate, the
-  epic paying one `gate` over its combined diff at close-out.
-- **A partial per-change gate, where a project declares `fullGate`** → every slice and close-out gate can run
-  only what its change affects, because the full suite runs on a promotion PR — CI choosing it by the PR's
+- **Tests a minority of an arc's time** → a slice pays its preflight and its own tests by name and runs
+  no `gate`, with no suite baseline before dispatch; gates run only at the boundaries the grounding pass places,
+  each once over the combined diff since the previous one, and the epic pays one `gate` over its combined diff at
+  close-out.
+- **A partial per-change gate, where a project declares `fullGate`** → every boundary and close-out gate can run
+  only what its diff affects, because the full suite runs on a promotion PR — CI choosing it by the PR's
   base — on a maintainer's ask, before a release, on the tip audit, and in place of the close-out `gate` where an epic moved the boundary — for a gate selecting from the
   project's structure only a change to its selection machinery, since it already selects every release unit
   a shared change reaches; for one selecting from a domain map, the map, a shared-spine file or the

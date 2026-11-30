@@ -4,7 +4,7 @@ Reference for `skills/execute/references/dispatcher.md`. **Read it after any mer
 that combined work from more than one slice** — each branch was gated against its own fork point, blind to the
 other slices, so the branch that now carries all of them **may** be carrying a tree no gate has ever run.
 **A merge into an epic branch takes no integration gate** — a slice's, or the tick's merge of the integration
-branch — since the epic's close-out gates its combined diff once (*The epic branch* → *Mechanics*).
+branch — since the gates the plan places and the epic's close-out gate its combined diff (*The epic branch* → *Mechanics*).
 Every merge this check reads makes a real merge commit, so every one has a second parent — with the single
 exception the closing-merge paragraph below takes up, an epic → integration merge in a project that declared
 `"epicMerge": "squash"`, where there is no `^2` to read and a different instrument answers instead. After each
@@ -44,8 +44,8 @@ Two things the empty answer does **not** buy you:
 **Re-derive the merged tip's derived artifacts after every merge that combined slices — into an epic branch
 too, where no gate follows, and whether the `^2` diff came back empty or not.** An artifact whose correct
 contents are a function of the whole tree rather than of any one branch — a ratchet ledger, a backlog a
-checker regenerates, a generated type, an unimported-exports manifest — is the thing per-slice gates
-structurally could not have covered: each slice was correct about its own files, and the artifact derives from
+checker regenerates, a generated type, an unimported-exports manifest — is the thing no slice's own checks
+structurally could have covered: each slice was correct about its own files, and the artifact derives from
 all of them. Run the project's own regenerator against the merged tip **in the tree the next paragraph names**
 — cut one for this even where no gate follows — and never in the main checkout; commit what it writes where
 that tree is the epic worktree, and from a throwaway gate tree send the delta back as a fix instead, since
@@ -157,14 +157,11 @@ rather than a summary of the log: a green you cannot quote is one nobody can che
 **This is the reading for a gate nobody drained, and in a project with a queue that is now almost none of
 them** — the gates this section used to have you run by hand are enqueued above, on a runner that takes their
 tickets. What is left is two cases. A project that declares no `enqueue` and no `drain` at all (*Per-project
-config*), where every gate is hand-run: each slice's, gated **in-line** by its implementer — as a slice put
-in override mode is in a project that has a queue — and this section's own gates where there is no queue
-to put them in. And, **in a project whose queue works**, the mid-arc integration gate
+config*), where every gate is yours by hand. And, **in a project whose queue works**, the mid-arc integration gate
 by itself, where the runner refuses the PR-less ticket (*A runner scaffolded before the PR-less ticket REJECTS
 it*), and, where the project declares `fullGate`, any `full`-mode gate on a runner not verified to take that
 mode — the one case in which this reading is needed by a dispatcher who has every reason to believe it does
-not apply to them. There an implementer's or a dispatcher's own reading of that status *becomes* the comment
-everything downstream trusts (`skills/execute/references/implementer-gate.md`, *In-line mode*).
+not apply to them. There your own reading of that status *becomes* the comment everything downstream trusts.
 **`set -o pipefail` is not the fix to reach for** — it is
 shell-specific, off by default in every shell these commands are typed into, and a rule that depends on an
 option being set somewhere else fails silently in exactly the case it was added for; a redirect and `$?` work
@@ -197,15 +194,15 @@ delete**, and the close-out stops there with both copies of the branch intact.
 That ordering is the whole point of which branch the gate runs on. On an epic branch the failure surfaces
 while the integration branch has seen none of the epic, and the fix is one more slice PR into the epic;
 without one, it surfaces on the branch every other session cuts worktrees from. A failure that first appears
-here is a real cross-slice interaction the per-PR gates *structurally could not* catch (none of them saw the
+here is a real cross-slice interaction no slice's own checks *structurally could* catch (none of them saw the
 others) — fix it forward, don't rationalize it away. Independent-green is necessary; *integrated*-green is
 what actually ships. **On an epic branch a green gate is the precondition for MERGING the epic → integration
 PR — not for opening it.** What finally puts the whole change set on the shared branch is the merge, and a
 **draft** PR puts nothing anywhere: GitHub refuses to merge one, and this flow already spends the draft flag
 as the interlock against merging an unread diff. So the PR opens first, as a draft, and the gate is enqueued
 against it (*The epic branch* → *Mechanics*), or, under a remote gate, is that PR's own CI at its head, read by
-*Reading a gate result* like a slice's — read the other way round, as a precondition over the OPEN, it
-forces the one gate whose tree no per-slice gate has ever seen to run with nothing to attach a ticket to: no
+*Reading a gate result* like any boundary PR's — read the other way round, as a precondition over the OPEN, it
+forces the one gate whose tree no earlier gate has ever seen to run with nothing to attach a ticket to: no
 log, no ledger entry, no comment, and a verdict surviving only as an exit status in one terminal, on the
 least-witnessed gate in the flow.
 

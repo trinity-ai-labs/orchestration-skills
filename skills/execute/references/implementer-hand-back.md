@@ -1,7 +1,6 @@
 # Implementer — hand back
 
-Reference for `skills/execute/SKILL.md` → *Implementer*, step 8. **Read it before you hand back, in either gate
-mode.**
+Reference for `skills/execute/SKILL.md` → *Implementer*, step 8. **Read it before you hand back.**
 
 **Hand back — a short record, with the detail in ONE comment on your PR.** The record's fields are
 `skills/glossary/vocabulary/hand-back-record.md`'s, and the record carries nothing else, since your
@@ -33,7 +32,7 @@ rule 13 asks, a reviewer's filing by its number among them, and under *Carried e
 comment's URL, the review's and each dimension comment's, and **any stash of yours still on the stack** by
 its marker and restore command.
 **Where no PR could be opened, the detail rides in the record itself**, since there is no PR to carry the
-comment. Do NOT wait for the gate.
+comment.
 
 **Before you report a NEGATIVE from your verify bar, measure it against the FORK POINT — never your own last
 commit, and never `HEAD`.** *X is unchanged*, *no new Y*, *that grep comes back empty* are claims about a

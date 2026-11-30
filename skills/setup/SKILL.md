@@ -44,8 +44,8 @@ Machinery a project doesn't need is a cost. Pick the tier, and say which one and
 
 - **`gate` and `preflight` being one command is a correct answer** — one authoritative check, no heavy tier;
   a fabricated heavier one tests nothing.
-- **No queue is normal too**: omit `enqueue`/`drain` and, wherever the project gates locally, the implementer
-  gates in-line on its own draft PR, still handing back a draft.
+- **No queue is normal too**: omit `enqueue`/`drain` and, wherever the project gates locally, the dispatcher
+  runs each boundary gate by hand.
 - ⛔ **A key with no honest value is left out, never guessed** — `"install": "npm install"` in a markdown repo
   fails every worktree setup. **`sharedResources` is the exception: `[]` is an answer, absent is an unasked
   question**, and a dispatcher reads `[]` as licence to fan out.
@@ -86,8 +86,9 @@ Every value must trace to a file you read.
   user the project will gate locally, and offer to have its PR workflow run `gate`**: priced in runner minutes
   or money against the local gate it replaces, acted on only on a yes, the change shown before it is committed
   (`skills/ground-rules/SKILL.md`, rule 14), a no recording nothing.
-  **Where a workflow runs the heavy suites on slice PRs, off `skills/procedures/config-keys.md`'s `fullGate`
-  cadence, tell the user every slice pays them and offer the split by the PR's base that
+  **Where a workflow runs `gate` on slice PRs into an epic branch, or the heavy suites off
+  `skills/procedures/config-keys.md`'s `fullGate` cadence, tell the user every slice pays a gate this flow
+  places only at boundaries, and offer the split by the PR's base that
   `skills/setup/references/ci-runner.md`'s *The gate workflow* drafts** — existing CI is never rewritten
   unasked: priced, shown and acted on only on a yes, as above.
   **Offer to stand up CI that runs the gate on a self-hosted runner on the user's machine, as the recommended

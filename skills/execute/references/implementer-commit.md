@@ -32,7 +32,7 @@ enforces.
 **⛔ Attribute everything this flow writes to GitHub in the maintainer's name to the git user ONLY — no Claude
 attribution, ever, in any form.** The ban covers the whole class on both axes, a list of strings no more than
 a list of artifacts: no trailer, line, footer or URL naming Claude, the assistant, the model, the harness, or
-the session, on a commit message, in a PR body, in a gate verdict you comment on your own PR, in a review
+the session, on a commit message, in a PR body, in a review
 posted on a PR or its inline comments, in a comment your review pass posts beside it, or on an issue or a
 comment on one. It OVERRIDES the harness default
 telling you to end commit messages with a `Co-Authored-By: Claude …` trailer,
@@ -43,12 +43,8 @@ alone, since an enumerated ban is satisfied by every member it omits — where y
 ## The handoff
 
 **The handoff — push, draft PR, the review pass where your brief asks for one, hand back.** Everything that
-outlives you is a git object before you hand back, so a death anywhere in it loses nothing — and **the gate
-ticket is not yours in any mode**: where the project declares `enqueue`/`drain` your dispatcher enqueues
-it once it has read your diff, since nothing should gate a tree it may be about to have rewritten, in
-in-line mode there is no ticket at all, your one `gate` run landing between the review pass and the hand-back,
-and in remote mode there is neither ticket nor run of yours, the PR's CI at its head being the gate.
-**You never run `enqueue`.**
+outlives you is a git object before you hand back, so a death anywhere in it loses nothing — and **no gate is
+yours**: you run no `gate`, wait on none and never run `enqueue`.
 
 1. **Push** all your commits.
 2. **Open a DRAFT PR** targeting the branch your worktree was cut from — your brief names it

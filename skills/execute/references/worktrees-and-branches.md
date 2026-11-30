@@ -93,14 +93,15 @@ condition you would not ship?* If yes, cut one, at any width from two slices up.
 
 **Answer Rule 1 on every multi-slice arc anyway, because it decides which kind of branch you hold.** "Yes"
 makes the epic **knowingly red** until its last consumer migrates, which opens the `transient-red/<epic-slug>`
-window (*Mechanics*). "No" leaves a branch that is isolation and nothing else, every slice gate read strictly,
+window (*Mechanics*). "No" leaves a branch that is isolation and nothing else, every placed gate read strictly,
 with no window and no marker ref.
 
 **Rule 2 — the multi-slice default. An arc of more than one slice cuts an epic branch by default**, whether or
 not every intermediate state would ship — unrelated fixes grouped into one release included, since grouping
 them is what makes them one arc. The condition is the ARC, never how you dispatch it: separate single-slice
 arcs run side by side are each one slice and cut nothing. **Merging each slice into the integration branch
-as it lands is the exception, taken only when the user asks for it for this arc**, since five costs land on
+as it lands is the exception, taken only when the user asks for it for this arc — never on your own
+initiative**, since without the branch every slice is a boundary and gates, and five costs land on
 the shared branch whenever a multi-slice arc does:
 
 - **Base churn** — every live slice's base moves under every other; an epic branch bounds that to its own

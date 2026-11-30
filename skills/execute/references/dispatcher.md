@@ -11,9 +11,9 @@ integration branch is a base every worktree of the arc forks from, so it is a fa
 one to leave implicit. Never hardcode a version. One task → one worktree → commit, push, PR back into it →
 merge → **sync the local integration branch first**, then delete the branch and its worktree.
 **One level sits above it: the epic branch** (`skills/glossary/vocabulary/epic-branch.md` defines one;
-`skills/execute/references/worktrees-and-branches.md` carries its mechanics) — cut by default for any arc of
-more than one slice, merging each slice into the integration branch as it lands being the exception a user
-asks for, and never for single-slice work. Per-project values live in each repo's own config
+`skills/execute/references/worktrees-and-branches.md` carries its mechanics) — cut for any arc of more than one slice, and never for single-slice work. **You never drop it on your own
+initiative**: only the user asking for per-slice merges does, since without it every slice is a boundary and
+gates. Per-project values live in each repo's own config
 (`skills/execute/references/per-project-config.md`).
 
 **Parallelization is the default, and the project's `sharedResources` decides whether it holds**: where no
@@ -60,27 +60,25 @@ Three things then change for the dispatcher:
 ## The durable gate queue
 
 The heavy gate (`gate` = build + full test suite, which may be partial only where the project declares
-`fullGate`) is CPU-saturating, and **the project's `enqueue`/`drain` decide who runs it** — queue mode or
-in-line mode, both defined under *Gate mode* below. Either way an implementer pushes a head held to the cheap
-**preflight** where `skills/procedures/config-keys.md` requires it, and opens its **draft PR**.
+`fullGate`) is CPU-saturating, so **it runs only at a boundary, and every gate is yours**: **a slice runs none**
+— it is held to `preflight`, its own tests by name and the review pass, and merges into the epic branch. The
+gates are the ones the horizon's **Gate** lines place (`skills/ground/references/slicing.md` states the
+placement rule; a missing line means only the close-out gates), each run ONCE over the combined diff since the
+previous gate, on the epic tip once the slice it follows has merged; **the boundary PR** — the epic's
+close-out, or a single-slice PR straight onto the integration branch, which is its own boundary — whose shape
+is draft, panel review with its dimension comments, any fix round, gate, posted review, merge
+(`skills/execute/references/worktrees-and-branches.md`); the **integration gate** after a merge onto the
+integration branch (*Gate the integrated whole*); and, in a project with a queue, the **tip audit** each time
+a tip moves, a PR-less `audit` ticket run cold that gives way to every other
+(`skills/glossary/vocabulary/tip-audit.md`). **No gate runs before dispatch.**
 
-**In queue mode EVERY gate in this flow is one of yours, and while the runner will take them none is run by
-hand**: a slice's, against its draft PR once you have read the diff; the epic's **close-out gate** against
-its own draft PR, whose shape is draft, panel review with its dimension comments, any fix round, enqueue, gate
-comment, posted review, merge — draft-before-gate all along, the panel and the fix round it can earn arriving
-with the close-out review (`skills/execute/references/worktrees-and-branches.md`); and the **integration
-gate** after a merge onto the integration branch, as a **PR-less ticket** whose verdict settles onto the
-ticket (*Gate the integrated whole*); and the **tip audit** each time a tip moves, a PR-less `audit` ticket
-run cold that gives way to every other (`skills/glossary/vocabulary/tip-audit.md`). **No gate runs before
-dispatch and no integration gate in front of a merge into an epic branch** — the audit after one holds no merge.
-Only a `full` ticket and the audit run a declared `fullGate` in this flow, the `full` ticket on a maintainer's ask, before a release, and at
-a close-out whose epic moved the boundary (`skills/procedures/config-keys.md`). A runner scaffolded before the
-PR-less ticket refuses it, as one not verified to take the `full` mode may, and only there is a hand-run gate
-sanctioned; an audit a runner refuses is skipped, never hand-run. **In a project declaring no
-`enqueue`/`drain`** those gates of yours are run by hand in their own worktree, and each slice's is its
-implementer's. **Where the gate runs remote (*Gate mode*), every gate that has a PR — a slice's, a close-out's,
-a wave branch's — is that PR's own CI and takes no ticket and no hand run**, so a queue there carries only the
-PR-less gates, the local fallback and the `check` slot.
+**Who runs them is the gate mode's to say (*Gate mode*, below)**: enqueued where the project declares
+`enqueue`/`drain`, a gate with no PR as a **PR-less ticket**; run by hand in its own worktree where it
+declares neither; and **where the gate runs remote, a gate that has a PR is that PR's own CI** and takes no
+ticket and no hand run. Only a `full` ticket and the audit run a declared `fullGate`, the `full` ticket on a
+maintainer's ask, before a release, and at a close-out whose epic moved the boundary
+(`skills/procedures/config-keys.md`). A runner scaffolded before the PR-less ticket refuses it, and only there
+is a hand-run gate beside a queue sanctioned; an audit a runner refuses is skipped, never hand-run.
 
 ⛔ **Fixes that land straight on a long-lived branch share one gate, never one gate each.** Outside an epic —
 a bug bash, a test pass, a run of independent fixes into a release or integration branch — each fix still
@@ -115,14 +113,15 @@ below is `skills/procedures/host-tools.md`.
 ### 1. Set up → `skills/execute/references/worktrees-and-branches.md`
 
 Decide the branch level — an epic branch cut from the integration branch when the ARC is more than one slice,
-unless the user asked this arc to merge each slice as it lands, and the integration branch itself when the
-arc is one slice — then cut **one worktree per slice and verify all four invariants** before anything is
+unless the user asked this arc to merge each slice as it lands (never your own call), and the integration
+branch itself when the arc is one slice — then cut **one worktree per slice and verify all four invariants** before anything is
 dispatched into it.
 
 ### 2. Dispatch and watch → `skills/execute/references/dispatching.md`
 
 Write each brief — every setting that changes it named in it, by the reference's table — dispatch, arm the
-tick, and, where the project declares `drain`, drain the gate queue on that same tick.
+tick, and, where the project declares `drain`, drain the gate queue on that same tick. **Run each gate the
+horizon's Gate lines place once the slice it follows has merged**, over the epic tip.
 
 ⛔ **Every sub-agent you spawn is a FRESH agent, never a fork.** A fork inherits your whole conversation and
 reads your brief as its own instructions — *commit, push, open a PR, enqueue* — and executes it, producing
@@ -139,12 +138,10 @@ nothing. The reference carries the test.
 ### 3. Judge what comes back → `skills/execute/references/reviewing.md`
 
 Read the diff and post the verdict you form onto the PR as a review each round, recording in it whether the
-slice ran the review pass or skipped it and why. **Where the gate runs remote, the PR's CI checks at its head
-are the verdict** — wait on them and read them by *Reading a gate result*, falling back to the local gate only
-where CI gives no answer; **where it runs locally and the project declares `enqueue`, enqueue that slice's
-gate only once the code is final**, then read the verdict the runner comments; **where it declares none**, the
-implementer's own verdict is already on the PR. In every mode the hand-back, not a verdict, is what you wait
-on before you merge. **On an epic branch, plan and run review checkpoints over the epic tip**
+slice ran the review pass or skipped it and why. **A slice PR into an epic branch has no gate to wait on**:
+the hand-back, its preflight and your read are what merge it. **A boundary PR gates once its code is final** —
+its CI checks at its head where the gate runs remote, read by *Reading a gate result*; the ticket you enqueue
+where the project declares `enqueue`; the gate you run by hand where it declares none. **On an epic branch, plan and run review checkpoints over the epic tip**
 (`skills/execute/references/worktrees-and-branches.md`, *Review checkpoints*).
 
 ⛔ **Only the merge marks a PR ready — that flag is your signature, never a gate verdict.** A green comment
@@ -153,7 +150,8 @@ says a gate finished, not that anyone read the change.
 ### 4. Land it → `skills/execute/references/landing.md`
 
 Gate the integrated whole with `gate` when a merge onto the integration branch combined work from more than
-one slice — a merge into an epic branch takes none, its close-out gating the combined diff — then merge,
+one slice — a merge into an epic branch takes none, the placed gates and the close-out gating the combined
+diff — then merge,
 clean up and sync as one step, and
 close each issue the PR settled with a comment that is its outcome record
 (`skills/glossary/vocabulary/outcome-record.md`) — one `gh-post` close per issue,
@@ -180,54 +178,40 @@ onboarded first.
 
 ### Gate mode
 
-Three readings, **never inferred from the branch name**, since a rename must not silently change how a PR is
-gated — in queue mode the last two are properties of the **ticket**, set at enqueue.
+Gate mode decides how a **boundary** gate runs — a slice has none to decide. Two readings, **never inferred from
+the branch name**, since a rename must not silently change how a PR is gated.
 
 **Where the gate runs — `gatePreference` decides it** (`skills/procedures/config-keys.md`), read at dispatch,
 before any check exists, so from the workflow file and never from checks:
 
-- **Remote — where `gatePreference` reads remote for the PR.** **The PR's own CI checks at its head SHA are its gate**, whatever
-  machine executes them — GitHub-hosted, a paid provider's or self-hosted alike: the implementer
-  pushes, opens a draft PR and hands back, posting no gate comment; **no ticket is enqueued for that PR, even in a project with a queue**; and you wait on `gh pr checks <n> --watch`, backgrounded where your host re-invokes you on its exit and
-  otherwise read on the divergence tick — a wait that returns a verdict once checks have registered, its
-  `no checks reported` error meaning none has yet — and read it by *Reading a gate result* (`skills/execute/references/reviewing.md`), which carries
-  the green and red readings, the local fallback where CI gives no answer for the head, and its bound. **It
-  covers every gate that has a PR** — a slice's, an epic close-out's, an integration branch's; a gate with no
-  PR stays local.
+- **Remote — where `gatePreference` reads remote for the PR.** **The PR's own CI checks at its head SHA are its
+  gate**, whatever machine executes them; **no ticket is enqueued for that PR, even in a project with a
+  queue**; and you wait on `gh pr checks <n> --watch`, backgrounded where your host re-invokes you on its exit
+  and otherwise read on the divergence tick — its `no checks reported` error meaning none has registered yet —
+  and read it by *Reading a gate result* (`skills/execute/references/reviewing.md`), which carries the green and
+  red readings, the local fallback where CI gives no answer for the head, and its bound. **It covers every gate
+  that has a PR** — a close-out's, a single-slice PR's onto the integration branch, a wave branch's; a gate
+  with no PR stays local. **A slice PR into an epic branch carries nothing that starts `gate` in CI**: a
+  workflow that runs it there is setup debt, its checks read as the preflight they stand in for.
 - **Local — `"local"`, or no such workflow, PR CI that runs lint or typecheck alone or another command
-  included** — gates exactly as below, with no check waited on, the report saying which workflow you read and
-  that it runs no `gate`. **Name in your
-  dispatch report which gate each PR got and why**, a fallen-back one included.
+  included** — gates as below, with no check waited on. **Name in your dispatch report which gate each
+  boundary got and why**, a fallen-back one included.
 
-**Who runs a local gate — the project's `enqueue`/`drain` decide it:**
+**Who runs a local gate — the project's `enqueue`/`drain` decide it:** **queue mode**, both declared — you
+enqueue the ticket (`enqueue`) once the code is final, and a runner (`drain`) claims tickets **one at a time**,
+in each ticket's own worktree behind the project's slim gate slot, gating in the mode the ticket declared
+(*Which gate runs*, below) and commenting the verdict on the PR while leaving it draft; **by hand**, neither
+declared — you run `gate` in the gate's own worktree, in the foreground or backgrounded where your host
+re-invokes you on its exit, capturing the gate's own exit status (*Gate the integrated whole*), and comment it
+on the PR where there is one, keyed `gate-verdict/<leaf>`. **An implementer does neither, in any mode.**
 
-- **Queue mode — both declared: the dispatcher enqueues and the dispatcher drains, and an implementer does
-  neither.** The implementer pushes, opens a **draft** PR and hands back; **you enqueue that
-  slice's ticket (`enqueue`) once you have read its diff**, since nothing should gate a tree you are about to
-  have rewritten — which is the order phase 3 already asks for, *review BEFORE you drain*. **Nothing is at
-  risk in the gap**: the branch is pushed and the PR open before you are handed anything, so the work is
-  durable in git and a ticket nobody queued costs a gate run's latency rather than work. A runner (`drain`)
-  then claims tickets **one at a time**, in each ticket's own worktree behind the project's slim gate slot,
-  gating in the mode that ticket declared (*Which gate runs*, below) and commenting the verdict on the PR
-  while leaving it draft.
-- **In-line mode — neither declared, where it is the project's default rather than a grant, or a slice a
-  dispatcher's brief or the dispatching user EXPLICITLY puts there (override mode), never self-granted:** the
-  implementer runs `gate` itself, once, in the foreground, comments the result on its own draft PR under the
-  `gate-verdict/<leaf>` key, and
-  **no ticket is created at all**. The verdict lands *before* the hand-back — wait for the hand-back before
-  you tear down the tree or merge (*The PR review loop*).
-
-**The implementer's half reads the same in both, and in neither does it enqueue**: still a draft at
-hand-back, never marked ready by the implementer, never its own merge.
-
-**Which gate runs.** A queued project may offer a lighter gate for a prose-only slice (say `--mode docs`
+**Which gate runs.** A queued project may offer a lighter gate for a prose-only diff (say `--mode docs`
 → `pnpm docs:gate`, not the full `pnpm gate`). A **speed choice, not a workaround**: every worktree gets a
-real install, so a light-mode slice that turns out to touch code just enqueues in the default mode and faces
-`gate`. **A project declaring `fullGate` adds a `full` mode that runs it, cold, reading no cache**, and that
-mode is never a slice's: it gates a run on a maintainer's ask, a release run and a close-out whose epic moved the
+real install, so a light-mode gate whose diff turns out to touch code just enqueues in the default mode and
+faces `gate`. **A project declaring `fullGate` adds a `full` mode that runs it, cold, reading no cache**, and that mode gates a run on a maintainer's ask, a release run and a close-out whose epic moved the
 boundary (`skills/glossary/vocabulary/code-shape.md`) alone — for a structure-selected gate a change to its
 selection machinery, never shared code alone, whose reach that gate already prints. **Every queued project
-also has an `audit` mode**, never a slice's either: the tip audit (`skills/glossary/vocabulary/tip-audit.md`),
+also has an `audit` mode**: the tip audit (`skills/glossary/vocabulary/tip-audit.md`),
 a PR-less ticket you enqueue each time a tip moves.
 
 **A base merge invalidates the mode, so re-derive it before you re-enqueue.** Recovering from a `merge-pr`
@@ -243,12 +227,10 @@ re-enqueued PR carries a gate comment whose SHA matches its head whichever gate 
 - **`gatePreference` reading remote for the PR** → **the gate runs remote** (*Gate mode*), and Actions queues the PR gates itself, a self-hosted machine taking one job at
   a time.
 
-- **No `enqueue`/`drain`** → **wherever this project gates locally it gates in-line, and that is the DEFAULT
-  here rather than a grant** (*Gate mode*). The PR is still a draft at hand-back; only who ran the gate changes. **Nothing enqueues here
-  at all**, a tip audit included — the command doesn't exist, so a brief telling an implementer to enqueue, or a
-  dispatcher reaching for the ticket once it has read the diff, ends with committed work and no handoff.
+- **No `enqueue`/`drain`** → **wherever this project gates locally you run the gate by hand** (*Gate mode*).
+  **Nothing enqueues here at all**, a tip audit included — the command doesn't exist.
 - **`gate` == `preflight`** → one authoritative check, no separate heavy tier. Nothing for a runner to add,
-  so don't build a queue around it or split briefs into "cheap" and "full" bars that are the same command.
+  so don't build a queue around it, and a slice's preflight is already the whole check.
 - **`fullGate` absent** → **`gate` is the full gate at every seat.** **`fullGate` declared** → that project's
   `gate` may be partial, and you run `fullGate` where `skills/procedures/config-keys.md` places it, as a
   `full`-mode ticket where the project has a queue; every other gate stays `gate`.

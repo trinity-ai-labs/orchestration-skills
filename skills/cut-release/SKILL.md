@@ -37,7 +37,7 @@ This pass rewrites `integrationBranch` — the value those trees were cut agains
 `git worktree list --porcelain`, and where any tree other than the main checkout is standing,
 **stop and say which**. Finish or tear down the arc first.
 
-**A hard stop rather than a warning**, because the damage is silent: a live slice keeps gating and merging
+**A hard stop rather than a warning**, because the damage is silent: a live slice keeps checking and merging
 against a branch the project has just moved past, and every signal it produces reads clean.
 
 ## 1. Say where you are and what you are about to do — then wait

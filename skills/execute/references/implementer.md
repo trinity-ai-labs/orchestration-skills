@@ -34,11 +34,8 @@ worktree before acting on it, `diff` the two where one looks wrong, and say whic
 **The flow is: take any baseline your slice needs → write all the code → update the docs it changed → fix what
 you HIT outside your owned files, in this PR → commit → push → draft PR →
 (`/pipeline:review` if this slice warrants it, now against that pushed PR) → (if it finds something: apply
-what you accept, one more commit, push again onto the same PR) →
-(in in-line mode, your one `gate` run) → hand back.** The gate ticket is **not in that flow** —
-where the project declares `enqueue`/`drain` your dispatcher enqueues it after it has read your diff, and in
-in-line mode there is none; **in remote mode neither is there a gate run of yours**, the PR's own CI at its
-head being the gate your dispatcher reads. While you build, run only *cheap* checks: format, the preflight your brief names
+what you accept, one more commit, push again onto the same PR) → hand back.** **No `gate` is in that flow, in
+any mode** — gates run at the boundaries the plan places, and they are your dispatcher's. Run only *cheap* checks: format, the preflight your brief names
 (`preflight`, or `turbo run <task> --filter=<pkg>`, never raw `tsc`/`eslint`), and the one targeted test run
 the spine's step 3 bounds, **a change to a module's export surface** — adding, removing or renaming an export,
 or moving code between modules — widening it to every test file that mocks or imports that module, found by
@@ -49,9 +46,7 @@ grepping its specifier.
 `FP=$(git merge-base HEAD origin/<base>)` and report your delta against it without measuring it again — where
 the SHA differs it describes another tree, so ask, and one handed down with no SHA is not a baseline, so take
 your own and report both. **Anything else your verify bar compares against you take now, in the untouched
-tree**, within what your gate mode lets you run; **a suite result is never a baseline and nobody takes one**
-— a red is checked at the fork point instead (`skills/execute/references/implementer-gate.md`, *In-line
-mode*). **Check both numbers share a UNIT before
+tree**, within the checks you may run; **a suite result is never a baseline and nobody takes one**. **Check both numbers share a UNIT before
 calling a difference a delta.**
 **Found you needed one after you started?** Read what git can show at the fork point there
 (`git grep <pattern> $FP`, `git show $FP:<path>`), ASK for what only a run produces, and only where no answer

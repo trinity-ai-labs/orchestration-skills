@@ -41,6 +41,7 @@ Horizon: Wave 1 — the ready sub-issues B, C, D, one slice each
 - Derives: reports/unimported.json — regenerated from the whole tree; report the delta, don't hand-edit
 - Brief: <2–5 sentences>
 - Verify: <acceptance + the guards the Test policy admits, none being a valid answer, incl. the reversal that proves an admitted guard, or the probe, fails pre-change>
+- Gate: none — preflight + tests by name   (or: after this merges, on the epic tip — <which of slicing.md's four boundaries, and why>)
 
 #### Sub-issue C — <title>   <!-- gate-anchor:enum-4:end -->
 ...

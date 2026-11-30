@@ -30,7 +30,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   of its own; whichever way it decides, the
   decision and its reason are written into the review it posts on that slice's PR and into the issue's closing
   comment, so a PR with no panel review reads as a recorded skip rather than a blank. It is a recommendation
-  rather than a tenth slice field, and a one-liner or a mechanical rename still comes out as *no panel* — the
+  rather than an eleventh slice field, and a one-liner or a mechanical rename still comes out as *no panel* — the
   tests lens alone where it adds a test.
   **The wave's WIDTH is the third of that shape**: the grounding pass recommends how many ready issues go out
   together and states the evidence only it holds — which are the same mechanical change, which have an
@@ -38,7 +38,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   dispatcher decides it against what grounding cannot see, the gate queue, which slices are already live and
   what the host can take, writing its reason beside a departure, since a wave widened past what grounding
   argued for with nothing recording why bills the difference as a suite reddening under concurrent
-  implementers that passes on a quiet machine; a recommendation rather than a tenth slice field again, a width
+  implementers that passes on a quiet machine; a recommendation rather than an eleventh slice field again, a width
   being a property of the wave rather than of any slice in it. **All three are one principle and it is worth
   reading as one: the pass that reads the code RECOMMENDS, and the seat that holds the machine DECIDES** —
   what changes between them is only which facts each seat is the one holding.
@@ -86,7 +86,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   No seat runs `gate` locally for such a PR: the verdict is its checks at the head SHA, green only where at
   least one check actually ran and every one that ran passed. **A red CI is a red gate, fixed on the branch —
   never a reason to fall back to the local gate**; the fallback is for no answer, a head where no check ran or
-  none was picked up within the dispatcher's bound, and the dispatch report says which gate each PR got and
+  none was picked up within the dispatcher's bound, and the dispatch report says which gate each boundary got and
   why. Because `merge-pr` passes a PR with no checks, the dispatcher calls it only after it has seen a check
   run and pass at that head. On a promotion PR — one whose base is a branch beyond the integration branch —
   the gate command CI must run is `fullGate` where you declare one. A gate with no PR — the mid-arc
@@ -167,10 +167,13 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   worktree — and once the verdict is in, which for a ticket means once it has settled, removes the tree with
   `remove-worktree.sh` and deletes its branch, which was never pushed and carries no commit: a derived
   artifact regenerated there goes back as a fix instead.
-- **Test runs are a minority of an arc's time.** A slice pays its preflight, its own tests by name and one
-  `gate` run on its PR; no suite baseline is taken before dispatch, and a red is checked by re-running only
-  the failing tests at the slice's fork point. A merge into an epic branch takes no integration gate: the epic pays
-  one `gate` over its combined diff at close-out. **Where a project declares `fullGate`, the full suite runs on a
+- **Test runs are a minority of an arc's time.** A slice pays its preflight, its own tests by name and the
+  tests mocking or importing a module whose exports it changed, and **runs no `gate`**; no suite baseline is
+  taken before dispatch, and a red is checked by re-running only the failing tests at the fork point. A slice only has to be correct for what it does;
+  whether the pieces compose is the wave's gate and whether it ships is the release's, so gates sit only at the
+  boundaries the *Gate* field of [`skills/ground/references/slicing.md`](../skills/ground/references/slicing.md)
+  names, and a fix round on a slice re-runs only its preflight and the tests it touched. A merge into an epic
+  branch takes no integration gate. **Where a project declares `fullGate`, the full suite runs on a
   promotion PR — its CI choosing `fullGate` by the PR's base — on a maintainer's ask, before a release, and in place of
   that `gate` at a close-out whose epic moved the boundary** — for
   a gate that selects from the project's structure, only a change to its selection machinery (the gate itself,
@@ -234,30 +237,18 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   takes its base merged *in*; conflicts are resolved at merge time, in the worktree, while both sides are
   still there to read.
 - **Branch from the branch the work converges on, not `main`.** That is the epic branch, which an arc of more
-  than one slice cuts by default, or the integration branch — for a one-slice arc, and for a multi-slice arc
+  than one slice cuts, never dropped on the flow's own initiative, or the integration branch — for a one-slice arc, and for a multi-slice arc
   whose user asked it to merge each slice as it lands, an instruction that covers that arc and not the next.
   A PR targets the same branch its worktree came from.
-- **Implementers never enqueue a gate, never mark their own PRs ready, and never merge their own PRs — and
-  whether they run `gate` is the project's `enqueue`/`drain` to say where the gate runs locally, and it is never
-  theirs under a remote gate or for a declared `fullGate`**
-  ([Per-project config](per-project-config.md#per-project-config)). **Where the project declares both —
-  queue mode —** an implementer never runs it: it pushes, opens a draft PR and hands back; the dispatcher then
-  posts the verdict it formed onto the PR as a review on each round of that loop, and **enqueues only once it
-  is satisfied with the code**, a runner gating it and commenting its own verdict before the dispatcher marks
-  it ready and merges. Holding the ticket back until then is what keeps a gate off a tree a fix round is about
-  to rewrite, nothing being able to take a ticket back, and it is the shape an epic's close-out has always
-  had — draft PR first, gate enqueued against it. **Where it declares neither — in-line mode, which a
-  dispatcher can also put a single slice in — the implementer runs the gate once itself and comments the
-  result on its draft PR, and no ticket exists at any point.** **Where the gate runs remote, the implementer
-  runs no gate and posts no gate comment**, the PR's CI being its verdict, and nothing is enqueued
-  for that PR. The implementer's half reads the same in every mode:
-  still a draft, still never its own merge. The dispatcher's does not — in-line, the verdict comment arrives
-  *before* the hand-back rather than after it, so it is not the signal that the implementer is done, and
-  *Where the review approval lives* in [The mental model](mental-model.md#the-mental-model) is where that is
-  argued.
-  **The verdict comment carries a key naming the slice, so a re-gate edits it in place rather than stacking a
-  stale one beside it, and an implementer removes no comment from that PR** — the dispatcher's grant and
-  posted review and the panel's review and dimension comments all sit there under the one account.
+- **Implementers never run or enqueue a gate, never mark their own PRs ready, and never merge their own PRs.**
+  An implementer pushes, opens a draft PR and hands back. Every gate is the dispatcher's, at a boundary: in
+  queue mode it posts the verdict it formed onto the PR as a review on each round and **enqueues only once it
+  is satisfied with the code**, since nothing can take a ticket back; with no queue it runs the gate by hand;
+  where the gate runs remote, the boundary PR's CI is the verdict. **A slice PR into an epic branch carries
+  nothing that starts `gate` in CI.** A hand-run verdict comment carries a key, so a re-gate edits it in place
+  rather than stacking a stale one beside it, and an implementer removes no comment from its PR — the
+  dispatcher's grant and posted review and the panel's review and dimension comments all sit there under the
+  one account.
 - **Every comment, review, issue close and sub-issue link this flow makes goes through one helper, `gh-post`,
   with a key naming the party and the purpose of the post.** The helper finds that party's own post by the
   hidden marker it carries — never by author, position or recency, since every party writes as the same `gh`
@@ -271,11 +262,9 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   renames an export or moves code between modules, every test file that mocks or imports that module breaks
   too, so its budget also covers each of those, found by grepping the module's specifier and run one at a
   time. A fix round's brief and a review pass's verification carry the same widening.
-- **The head an implementer pushes is held green to the project's preflight in in-line and queue mode, and
-  under a remote gate whose CI is not on your machine; under a remote gate on local CI it is optional**, that CI
-  running it on your machine anyway. **Where `preflight` and `gate` are one command, the gate mode's one run —
-  the in-line `gate`, the queued ticket or the PR's CI — holds that head**, and while building the implementer
-  runs only targeted sections of it, so a brief names one check budget. Whether a hook does the holding is
+- **The head an implementer pushes is held green to the project's preflight, except under a remote gate on
+  local CI, where it is optional**, that CI running it on your machine anyway. **Where `preflight` and `gate`
+  are one command, the gate is seconds long and the preflight is it**, so a brief names one check budget. Whether a hook does the holding is
   observed rather than declared — git's pre-commit hook, or the host's commit-hook or turn-end-hook row in
   `skills/procedures/host-tools.md` — where one runs the preflight over that head it holds it, and where none
   does the implementer runs the preflight itself before pushing. There is no config key for it, since a hook's
@@ -294,8 +283,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   it from fixing it raises **before it pushes**, that being also where it reports a
   **shared documentation page it discovers it must write**, since a wave's owned files name the docs grounding
   could foresee and the page a slice finds only once it sees what its change did is the one no list contained,
-  which is the one boundary every slice crosses exactly once and the last moment before the PR and the gate
-  ticket exist, so an answer arriving before it is an edit in a tree still open where one arriving after it is
+  which is the one boundary every slice crosses exactly once and the last moment before the PR exists, so an answer arriving before it is an edit in a tree still open where one arriving after it is
   a fix agent dispatched back into that worktree. Asking is the default rather than a last resort, and beside
   fixing it is the ONLY disposition that seat has: an ask is one message and a receipt where a filing is a
   whole unit of work with its own worktree, PR and gate that moves the reasoning out of the run still holding

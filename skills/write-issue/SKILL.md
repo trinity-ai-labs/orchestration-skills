@@ -359,7 +359,7 @@ executor acts on. Nothing re-checks this body, so a stale coordinate reads like 
 
 **One handoff, whatever verdict you just wrote.** Verbatim intent:
 
-> **Ready to orchestrate.** Hand this to `/pipeline:orchestrate` (e.g. `/pipeline:orchestrate #<N>`), which runs the arc as a loop: ground the next ready leaves through `/pipeline:ground`, ship them through `/pipeline:execute` — worktree per slice, implementers, gate, PR review, merge — then reconcile the rest against the tree it produced, repeating until the plan is empty. **A standalone issue is that same loop run once**, its horizon being the issue itself and its reconcile finding nothing.
+> **Ready to orchestrate.** Hand this to `/pipeline:orchestrate` (e.g. `/pipeline:orchestrate #<N>`), which runs the arc as a loop: ground the next ready leaves through `/pipeline:ground`, ship them through `/pipeline:execute` — worktree per slice, implementers, PR review, merge, a gate at each boundary — then reconcile the rest against the tree it produced, repeating until the plan is empty. **A standalone issue is that same loop run once**, its horizon being the issue itself and its reconcile finding nothing.
 
 Then **stop** — grounding, worktrees and code all sit past this pass.
 

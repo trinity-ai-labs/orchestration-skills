@@ -2,6 +2,30 @@
 
 Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, which must agree — the repo's gate fails when they do not. Because that field is set, an installed plugin only picks up changes when it **changes** — pushing to `main` alone ships nothing. CI enforces the bump.
 
+## 5.33.0
+
+- **Gates sit at boundaries the plan names, never on every slice.** A slice runs no `gate` in any mode: it runs
+  `preflight`, its own tests by name (`targetedTest` where declared) plus each test mocking or importing a
+  module whose exports it changed, and the review pass, then merges into the epic branch. In-line mode, override
+  mode and the per-slice gate ticket are gone, and so are the implementer's gate references
+  (`implementer-gate.md`, `implementer-queue.md`); every gate is the dispatcher's.
+- **`/pipeline:ground` places the gates.** Each horizon slice carries a new **Gate** field, its rule and its
+  principle stated once in `skills/ground/references/slicing.md`: a slice only has to be correct for what it
+  does, proven by its own tests; whether the pieces compose is the wave's gate, and whether it ships is the
+  release's. Gates sit at the end of each wave on the epic branch (one `gate` over the combined tip before the
+  next wave forks, a red searched among that wave's merges), the epic's close-out, the boundary PR onto the
+  integration branch, a foundational change later slices build on, and a slice whose effect its own tests
+  cannot reach. Every other slice reads `none — preflight + tests by name`, and a fix pushed onto a slice
+  never re-gates it. `fullGate` stays at promotion and before a release.
+- **The epic branch is the buffer branch.** Its glossary entry now says so: nothing on it ships until its
+  boundary gate, which is what lets slices merge with no gate.
+- **The epic default holds.** An arc of more than one item runs on an epic branch, and orchestrate and execute
+  never drop it on their own; only the user asking for per-slice merges does.
+- **CI follows the placement.** `gate` is now the boundary gate in `skills/procedures/config-keys.md`. Setup's
+  drafted workflow runs `gate` on PRs into the integration branch and the preflight on every other PR, and
+  `/pipeline:health`'s `Heavy suite on slice PRs` item now also flags a workflow running `gate` on slice PRs
+  into an epic branch, setup offering the edit.
+
 ## 5.32.0
 
 - **On demand is a defined term.** A new glossary entry (`skills/glossary/vocabulary/on-demand.md`) defines a

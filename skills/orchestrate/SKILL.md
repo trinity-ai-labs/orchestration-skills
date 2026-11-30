@@ -52,7 +52,7 @@ important it is or how well you understand it.
   model tier, no verify bar.** An item at shape depth is not unfinished.
 - **Slice depth** — <!-- gate-anchor:enum-5:begin -->the horizon *only*: everything `/pipeline:ground` emits —
   the slice's goal, owned files as real paths, do-not-touch boundaries, artifacts derived, depends-on,
-  framework skill, model tier, brief, verify bar<!-- gate-anchor:enum-5:end --> — grounded against the tree
+  framework skill, model tier, brief, verify bar, gate<!-- gate-anchor:enum-5:end --> — grounded against the tree
   **right now** and dispatched in the same cycle.
 
 **The horizon is the next dispatchable set: every remaining READY LEAF of the plan's tree — every remaining
@@ -215,8 +215,10 @@ half of your own seat that holds the machine** — the worktrees, the epic branc
 scratchpad, resolving its model tier onto a host model, the gate, the PR review and merge-not-squash.
 **Read it and hold all of it**, since no later step re-teaches any of it.
 **Two verdicts arrive with the issue rather than being decided in this step**: the epic branch's, carried down
-and never re-decided, and the model **TIER** ground per slice by the pass step 1 just ran, which you resolve
-rather than decide — that pass carries how to raise or lower one. **The WAVE'S WIDTH reaches you the same way
+and never re-decided — never dropped on your own initiative, only on the user's ask for per-slice merges — and
+the model **TIER** ground per slice by the pass step 1 just ran, which you resolve
+rather than decide — that pass carries how to raise or lower one. **Each slice's Gate line arrives the same
+way**: you run a gate where it places one and none where it reads `none`, since a slice runs no gate. **The WAVE'S WIDTH reaches you the same way
 and is yours to decide**: that pass recommends one and states the evidence it holds, and you settle it against
 the queue, what is already live and what this host can take, recording your reason where you depart from it.
 

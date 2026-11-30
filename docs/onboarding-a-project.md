@@ -130,9 +130,10 @@ checks at its head are its verdict, whether GitHub, a paid provider or your own 
 runs `gate` locally for it, the local gate stepping in only when CI gives no answer. It writes
 `"gatePreference": "local"` only if you say you want the local gate anyway. Where your PR CI runs something
 else — lint or typecheck alone — the project gates locally, and setup offers, priced and only on your yes, to
-have that workflow run `gate`. **Where a workflow makes every slice PR pay the heavy suites** — your `fullGate`
-or a sweep, on PRs into the integration branch or an epic branch — setup tells you so and offers the split by
-the PR's base: `gate` on slice PRs, `fullGate` on promotion PRs, existing CI rewritten only on your yes.
+have that workflow run `gate`. **Where a workflow makes every slice PR pay a gate** — `gate` on PRs into an epic
+branch, where a slice runs none, or your `fullGate` or a sweep off its cadence — setup tells you so and offers
+the split by the PR's base: the preflight on slice PRs, `gate` on PRs into the integration branch, `fullGate`
+on promotion PRs, existing CI rewritten only on your yes.
 
 **One ask is an offer rather than a value: a self-hosted runner for the gate on your own machine, only on
 onboarding, and the recommended answer** — made where no workflow runs the gate on pull requests, or where one
@@ -145,7 +146,7 @@ own config and service install, a label) and then does only what this project's 
 setup reads the gate, the project's CI and its guidance for that, checking it against known runner traps such
 as macOS's `SessionCreate`, which matters only to a project whose jobs reach the login Keychain; it drafts a
 gate workflow on that label, running the preflight as its own step first so a type or lint error fails in
-seconds, then `gate` on slice PRs and `fullGate` on a promotion PR where you declare one, chosen by the PR's base; and it shows you each before anything is committed or registered. Your machine's
+seconds, then `gate` on PRs into the integration branch and `fullGate` on a promotion PR where you declare one, chosen by the PR's base; and it shows you each before anything is committed or registered. Your machine's
 facts and secrets never go into the config. Where the first remote gate is red on a test, its failing tests are re-run
 locally at the same SHA, so a red seen only on the runner is read as the runner's environment rather than your
 code. Under a remote gate a gate queue is needed only for the runs that stay local, so setup scaffolds one

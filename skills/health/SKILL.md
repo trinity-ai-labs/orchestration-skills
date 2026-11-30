@@ -70,7 +70,8 @@ mid-change. Read the project's config where it has one for `gate`, `fullGate` an
      item `Prune candidates`, its value the count of tests listed and the minutes per run they cost, the list
      beneath it, a committed measurement among them marked as one, its remedy
      `skills/procedures/code-shape.md`'s *The measurement cache*. **Health lists them and never deletes one.**
-   - **A heavy suite on slice PRs** — a workflow running `fullGate`'s command or a sweep on slice PRs, off
+   - **A heavy suite on slice PRs** — a workflow running `gate`'s command on slice PRs into an epic branch,
+     where a slice runs none, or `fullGate`'s command or a sweep on slice PRs, off
      `skills/procedures/config-keys.md`'s `fullGate` cadence as it reads one; the item `Heavy suite on slice PRs: <workflow>`, its value the minutes per PR that step
      costs where the CI output shows them.
    - **A test-type gap**, only in a project with a test suite beyond the gate's own checks, and otherwise on
@@ -157,7 +158,8 @@ signal as the table names it, `Guidance: monolith`, `Missing tool: <signal>`, `C
   alternatives are a reason stated beside the step it leaves out (one more claim to keep true), or leaving it
   (every no-compile failure waiting on a build, or every pushed head paying one).
 - **The recommendation for a `Heavy suite on slice PRs: <workflow>` item is the split by the PR's base** —
-  `gate` on slice PRs, `fullGate` on promotion PRs, `/pipeline:setup` offering the edit; where the project has
+  `preflight` on slice PRs, `gate` on PRs into the integration branch, `fullGate` on promotion PRs,
+  `/pipeline:setup` offering the edit; where the project has
   no promotion PR, the step moves to the rest of `fullGate`'s cadence. Its alternatives are a scheduled or
   manual run instead (a heavy break surfaces after its merge, tied to no PR), or leaving it (every slice pays
   that step's minutes).

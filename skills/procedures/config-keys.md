@@ -48,8 +48,10 @@ carries the precedence and the refusals.
   `~/.zshrc`.
   **Windows has no equivalent file**; set a real user environment variable (`setx VAR value`), `$PROFILE`
   being interactive-only and the same trap.
-- **`gate`** — the heavy per-PR gate (build + test, none of it starting before the `preflight` below passes), run
-  against a queued PR's worktree. **It is the full gate wherever `fullGate` is absent**, and may be partial only
+- **`gate`** — the boundary gate (build + test, none of it starting before the `preflight` below passes), run
+  only at a boundary — a wave's end on an epic branch, an epic's close-out, a single-slice PR straight onto the
+  integration branch, a gate a horizon's Gate line places, the integration gate — and never on a slice's PR into an epic
+  branch. **It is the full gate wherever `fullGate` is absent**, and may be partial only
   where that key is declared.
 - **`gatePreference`** — where a PR's gate runs: `"remote"` or `"local"`. **Absent means `"remote"`**, and the
   key is written only as `"local"`. **`remote` takes effect only where the project's CI runs its `gate` on pull
@@ -63,11 +65,11 @@ carries the precedence and the refusals.
   gate. There the PR's own
   CI checks at its head SHA are its gate, wherever that CI executes — GitHub-hosted, a paid provider's or a
   self-hosted machine alike — and no `gate` runs locally for that PR, **the local gate being the fallback
-  where CI gives no answer for the head**. **It covers every gate that has a PR** — a slice's, an epic
-  close-out's, an integration branch's, a promotion PR's; **a gate with no PR stays local whatever the key
+  where CI gives no answer for the head**. **It covers every gate that has a PR** — a single-slice PR's onto the
+  integration branch, an epic close-out's, a wave branch's, a promotion PR's; **a gate with no PR stays local whatever the key
   says** — a mid-arc integration gate, the tip audit, a `fullGate` run other than a promotion PR's. **`"local"` is the opt-out**
   for a project whose CI runs its gate on PRs but that gates locally anyway, and a project whose PR CI runs no
-  `gate` gates locally with the key absent. Local means the queue where `enqueue`/`drain` are declared and in-line where they are not; the
+  `gate` gates locally with the key absent. Local means the queue where `enqueue`/`drain` are declared and a hand run where they are not; the
   `preflight` is local wherever it is required (`preflight` below).
 - **`fullGate`** — the project's full gate, declared only where `gate` is partial: the project's own `gate`
   decides what a diff can affect and prints that reach, and nothing in this flow maps paths to tests.
@@ -78,9 +80,9 @@ carries the precedence and the refusals.
   the project's CI, which chooses by the
   PR's base (`github.base_ref`); and it runs on a maintainer's ask, before a release or install, in place of `gate` at an
   epic's close-out where the epic moved the boundary (`skills/glossary/vocabulary/code-shape.md`), and as the
-  cold command of a queued project's tip audit, and nowhere else**: every slice and integration gate and every
-  other close-out gate stays `gate`, a slice that moves the boundary reaching the whole suite through its split
-  gate's own fallback, and a queued project gates `fullGate` runs in a
+  cold command of a queued project's tip audit, and nowhere else**: every placed, integration and other close-out
+  gate stays `gate`, a diff that moves the boundary reaching the whole suite through its split gate's own
+  fallback, and a queued project gates `fullGate` runs in a
   `full` ticket mode. **Where there is no promotion PR** the rest of that list is the whole cadence. **A promotion
   PR whose CI runs only `gate` owes its `fullGate` as a PR-less run the maintainer starts**, the one
   `/pipeline:cut-release`'s hand-back names as owed before the release ships. **Where `fullGate` is declared, a PR workflow running its command, or a sweep
@@ -97,11 +99,9 @@ carries the precedence and the refusals.
   format-check + lint + typecheck, and whatever else the gate runs without building, configuring and code
   generation allowed — **no compile or test step of the gate starts before every one of these has passed, the
   gate holding no copy of it**, so a no-compile failure fails in seconds. **A slice is held to it green at the
-  head it pushes in in-line and queue mode, and under a remote gate whose `gate` job is not on local CI
-  (`skills/glossary/vocabulary/local-ci.md`); under a remote gate on local CI it is optional**, that CI running
-  the gate on this machine anyway. **Where it is the same command as `gate`, the gate mode's one run holds that
-  head instead** — the in-line `gate` run, the queued ticket, or the PR's CI — and building runs only targeted
-  sections of it. It runs inside the project's `check` slot where a gate queue scaffolds one. **Equal to
+  head it pushes, except under a remote gate on local CI (`skills/glossary/vocabulary/local-ci.md`), where it
+  is optional**, that CI running it on this machine anyway. **Where it is the same command as `gate`**, the
+  gate runs in seconds and the slice's preflight is that one check. It runs inside the project's `check` slot where a gate queue scaffolds one. **Equal to
   `gate` where the gate itself runs in seconds**, a correct answer rather than a missing tier. **Absent, a declared
   retired `scopedCheck` is read as the preflight** (the retired-name paragraph under the `autoMerge*` keys below).
   **A preflight stays fast by construction**: an unchanged tree skips it; an expensive step caches its verdict

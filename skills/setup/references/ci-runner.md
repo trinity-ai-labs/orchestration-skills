@@ -86,11 +86,12 @@ is worth raising for this list.
 
 ## The gate workflow — drafted, shown, committed only on a yes
 
-Draft `.github/workflows/gate.yml` running the project's `gate` on every `pull_request`, on the runner's label,
+Draft `.github/workflows/gate.yml` running the project's `preflight` on every `pull_request` and its `gate` on
+PRs into the integration branch alone, on the runner's label,
 its setup steps taken from what the project's gate needs and from any CI it already runs rather than from the
 skeleton below alone, and show it before anything is committed — this yes is the user's agreement to adding CI, and covers this
 workflow alone. **Give it no `branches` filter**: a slice of an epic targets the epic branch, and a filter
-naming only the integration branch leaves every such slice with no PR CI, gating locally:
+naming only the integration branch leaves every such slice with no PR CI for its preflight:
 
 ```yaml
 name: gate
@@ -106,31 +107,24 @@ jobs:
       - uses: actions/checkout@v4
       - run: <install>
       - run: <preflight>
-      - if: ${{ !contains(fromJSON('[<promotion bases>]'), github.base_ref) }}
+      - if: ${{ github.base_ref == '<integration branch>' }}
         run: <gate>
       - if: ${{ contains(fromJSON('[<promotion bases>]'), github.base_ref) }}
         run: <fullGate>
 ```
 
-**Choose the gate step by the PR's base, `github.base_ref`**: `fullGate` on a promotion PR, `gate` on every
-other — a promotion PR being `skills/glossary/vocabulary/promotion-pr.md`'s, and where `fullGate` runs
-`skills/procedures/config-keys.md`'s `fullGate`. `<promotion bases>` lists, quoted, the branches beyond the integration branch that the project's
-branch flow promotes into — `"dev", "main"` above a `release/x` — named literally, since the integration branch
-itself rolls. **Where the project declares no `fullGate`, or its integration branch is the default branch, there
-is no promotion step**: drop both conditions and the `fullGate` step, leaving the one `gate` step.
+**Choose the step by the PR's base, `github.base_ref`**: `gate` on a PR into the integration branch — the
+boundary — `fullGate` on a promotion PR, and the preflight alone on every other, a slice PR into an epic branch
+included, since a slice runs no gate (`skills/procedures/config-keys.md`, `gate`). A promotion PR is
+`skills/glossary/vocabulary/promotion-pr.md`'s; `<promotion bases>` lists, quoted, the branches beyond the
+integration branch that the project's branch flow promotes into — `"dev", "main"` above a `release/x` — named
+literally. **Where the integration branch rolls, match the pattern its rolls share**
+(`startsWith(github.base_ref, 'release/')`) rather than one name. **Where the project declares no `fullGate`,
+or its integration branch is the default branch, there is no promotion step**: drop it. **Where `preflight` is
+the same command as `gate`**, drop the `gate` step and keep the one `preflight` step on every PR.
 
-**Run the `preflight` as its own step before the gate step, on every PR**, so a type or lint error fails the
-job in seconds and is named on its own line; where `preflight` is the same command as `gate`, the one `gate`
-step is it on a slice PR, and the `preflight` step takes the promotion condition, so it runs only before a
-`fullGate` step:
-
-```yaml
-      - if: ${{ contains(fromJSON('[<promotion bases>]'), github.base_ref) }}
-        run: <preflight>
-```
-
-**Leave drafts in** — an implementer's PR is a draft when its gate runs, so a `draft == false` filter would
-leave every slice with no answer and send it to the local fallback. The concurrency group cancels a superseded
+**Leave drafts in** — a boundary PR is a draft when its gate runs, so a `draft == false` filter would
+leave it with no answer and send it to the local fallback. The concurrency group cancels a superseded
 head's run, so a fix-round push does not queue a stale gate on a runner that takes one job at a time. Set the
 environment `gate` needs in the workflow or the runner's `.env`, never by assuming the user's shell.
 

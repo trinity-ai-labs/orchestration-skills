@@ -44,8 +44,8 @@ Machinery a project doesn't need is a cost. Pick the tier, and say which one and
 
 - **`gate` and `preflight` being one command is a correct answer** — one authoritative check, no heavy tier;
   a fabricated heavier one tests nothing.
-- **No queue is normal too**: omit `enqueue`/`drain` and, wherever the project gates locally, the implementer
-  gates in-line on its own draft PR, still handing back a draft.
+- **No queue is normal too**: omit `enqueue`/`drain` and, wherever the project gates locally, the dispatcher
+  runs each boundary gate by hand.
 - ⛔ **A key with no honest value is left out, never guessed** — `"install": "npm install"` in a markdown repo
   fails every worktree setup. **`sharedResources` is the exception: `[]` is an answer, absent is an unasked
   question**, and a dispatcher reads `[]` as licence to fan out.
@@ -86,8 +86,9 @@ Every value must trace to a file you read.
   user the project will gate locally, and offer to have its PR workflow run `gate`**: priced in runner minutes
   or money against the local gate it replaces, acted on only on a yes, the change shown before it is committed
   (`skills/ground-rules/SKILL.md`, rule 14), a no recording nothing.
-  **Where a workflow runs the heavy suites on slice PRs, off `skills/procedures/config-keys.md`'s `fullGate`
-  cadence, tell the user every slice pays them and offer the split by the PR's base that
+  **Where a workflow runs `gate` on slice PRs into an epic branch, or the heavy suites off
+  `skills/procedures/config-keys.md`'s `fullGate` cadence, tell the user every slice pays a gate this flow
+  places only at boundaries, and offer the split by the PR's base that
   `skills/setup/references/ci-runner.md`'s *The gate workflow* drafts** — existing CI is never rewritten
   unasked: priced, shown and acted on only on a yes, as above.
   **Offer to stand up CI that runs the gate on a self-hosted runner on the user's machine, as the recommended
@@ -316,9 +317,8 @@ it means.
 
 Only where Step 0 picked the queue tier. **Where the gate runs remote, the queue carries only the local runs** —
 the PR-less gates, the local fallback and the `check` slot — so scaffold one only where those saturate the box,
-say so, and keep a queue the project already has. The queue is what lets implementers never run the heavy gate — they
-push, open a draft PR and hand back, while the dispatcher drops the durable ticket once it has read that diff
-and drains one gate at a time. Scaffold the three scripts with their `package.json` entries — the runner
+say so, and keep a queue the project already has. The queue serializes the dispatcher's boundary and PR-less gates — a ticket
+dropped once it has read the diff, drained one gate at a time — so those never saturate the box. Scaffold the three scripts with their `package.json` entries — the runner
 learning the `full` mode only where the project declares `fullGate`, and the `audit` mode always — and **read
 the reference first**: the whole rests on a few invariants (atomic-rename claims, PID liveness, re-entrant
 slot) whose failure mode is a green gate against code no gate ever saw. **Scaffold the slot script with both

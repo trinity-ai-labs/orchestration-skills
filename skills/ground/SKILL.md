@@ -12,7 +12,7 @@ description: >-
   codebase at the depth an executor acts on, and VALIDATE it against what the code really does, surfacing
   wrong assumptions, unspecified behavior and defects in the plan before an implementer builds on them. The
   horizon emits at SLICE depth (goal, owned files, boundaries, derived artifacts, depends-on, framework skill, model
-  tier, brief, verify bar);
+  tier, brief, verify bar, gate);
   everything past it at SHAPE depth (what an item is for, its area, what it waits on — no file:line). You NEVER add a
   level to the plan's tree and you never CUT one: an issue too big to be one PR is reported back to the plan,
   never split into slices here, and
@@ -127,7 +127,7 @@ costs a user turn every cycle.
 
 **Ground each ready issue as the one slice it already is** (`skills/glossary/vocabulary/umbrella.md`). <!--
 gate-anchor:enum-2:begin -->Produce each horizon slice's fields — `Goal`, `Owns`, `Do NOT touch`, `Derives`,
-depends-on, skill to invoke, model tier, brief, verify bar — read them against each other<!--
+depends-on, skill to invoke, model tier, brief, verify bar, gate — read them against each other<!--
 gate-anchor:enum-2:end -->, recommend the wave's width with the evidence behind it, then lay the waves out
 inside the issue's phase order, with the conflict map and the contract seams.
 **Those fields are what you ground PER ISSUE and never instructions for carving one up** — catch yourself

@@ -107,7 +107,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: <install>
       - run: <preflight>
-            - if: ${{ github.base_ref == '<integration branch>' }}
+      - if: ${{ github.base_ref == '<integration branch>' }}
         run: <gate>
       - if: ${{ contains(fromJSON('[<promotion bases>]'), github.base_ref) }}
         run: <fullGate>

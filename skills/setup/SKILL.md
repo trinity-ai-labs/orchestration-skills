@@ -317,9 +317,8 @@ it means.
 
 Only where Step 0 picked the queue tier. **Where the gate runs remote, the queue carries only the local runs** —
 the PR-less gates, the local fallback and the `check` slot — so scaffold one only where those saturate the box,
-say so, and keep a queue the project already has. The queue is what lets implementers never run the heavy gate — they
-push, open a draft PR and hand back, while the dispatcher drops the durable ticket once it has read that diff
-and drains one gate at a time. Scaffold the three scripts with their `package.json` entries — the runner
+say so, and keep a queue the project already has. The queue serializes the dispatcher's boundary and PR-less gates — a ticket
+dropped once it has read the diff, drained one gate at a time — so those never saturate the box. Scaffold the three scripts with their `package.json` entries — the runner
 learning the `full` mode only where the project declares `fullGate`, and the `audit` mode always — and **read
 the reference first**: the whole rests on a few invariants (atomic-rename claims, PID liveness, re-entrant
 slot) whose failure mode is a green gate against code no gate ever saw. **Scaffold the slot script with both

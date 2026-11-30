@@ -59,7 +59,7 @@ field of its own, so those briefs are the artifact it lands in, exactly as a low
 since a wave widened past what grounding argued for with nothing recording why leaves nothing saying which of
 the two judgements it got, and bills the difference as a suite reddening under concurrent implementers that
 passes on a quiet machine. **A departure with no reason beside it is what this closes rather than a freedom it
-grants** — and **width is a property of the WAVE rather than a tenth slice field**, the nine a slice carries
+grants** — and **width is a property of the WAVE rather than an eleventh slice field**, the ten a slice carries
 being settled where a slice is ground.
 
 **Three decisions, ONE principle rather than three unrelated rules: the pass that reads the code RECOMMENDS;
@@ -273,7 +273,8 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   > **Before anything clears or moves your tree, commit the work or stash it with `git stash push -u -m "pipeline-stash/<branch-leaf>/$(date +%s): <why>"`, and restore only the entry that marker names** (`skills/ground-rules/SKILL.md`, rule 7, has the restore command). Never hold work in a patch or a file outside git, and never run a bare `git stash pop`.
 - **The push-then-draft-PR handoff.** The order is what keeps a mid-flight death from losing anything. Paste
   this into every brief, **substituting the literal branch name you cut this worktree from**, an implementer
-  left to work it out being able to send its PR at the wrong branch: 
+  left to work it out being able to send its PR at the wrong branch:
+
   > After committing: **push your branch, then open a DRAFT PR** targeting `<base-branch>`. Run no `gate`, post no gate comment, start no CI run by hand, and do NOT wait for one. THEN hand back as `skills/execute/references/implementer-hand-back.md` says: the detail in one comment on that PR, posted with `gh-post.sh comment pr <n> --key handback/<leaf> --body-file <file>`, and to your dispatcher only the short hand-back record (`skills/glossary/vocabulary/hand-back-record.md`), naming that PR's number and URL and that comment's address. **Enqueue nothing, do NOT mark your own PR ready, and never merge it.** Never leave committed work unpushed, or a pushed branch without a draft PR.
 - **No AI attribution — and the pasted block states the rule GENERALLY on BOTH axes, because an enumeration of
   banned strings is a claim about a set the harness extends without notice and an enumeration of banned
@@ -630,7 +631,7 @@ way**. It is a one-shot pass, so the tick re-invokes it.
   or an audit settled refused `replayed`, means the runner cannot audit yet**: skip audits for the rest of the
   arc, say in your report that `/pipeline:setup` should reconcile the runner, and never retry in `default` or
   `full`, which would gate a warm or partial run as one. The audit's verdict settles on its ticket in `done/` and never on a PR; a red one is read by *Reading a gate result*.
-- **A PR with NO gate comment has not been gated — never treat it as red** — in a local gate mode; under a
+- **A boundary PR with NO gate comment has not been gated — never treat it as red** — in a local gate mode; under a
   remote gate the checks at the head are the verdict. A pass comment is green, a failure
   comment is red, and no comment means the gate never reported — so **a bare PR licenses a question, never an
   inference**, with no failure to fix and no fix agent to dispatch. A queue that records a verdict before

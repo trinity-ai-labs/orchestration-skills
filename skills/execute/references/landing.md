@@ -4,7 +4,10 @@ Reference for `skills/execute/references/dispatcher.md`. **Read it after any mer
 that combined work from more than one slice** — each branch was gated against its own fork point, blind to the
 other slices, so the branch that now carries all of them **may** be carrying a tree no gate has ever run.
 **A merge into an epic branch takes no integration gate** — a slice's, or the tick's merge of the integration
-branch — since the gates the plan places and the epic's close-out gate its combined diff (*The epic branch* → *Mechanics*).
+branch — since the epic's own gates cover its combined diff: **each wave's end, and a slice a Gate line places, gate the
+epic tip in the epic worktree** — a PR-less ticket where the project has a queue, by hand where it has none,
+the worktree frozen to slice merges while that ticket is outstanding — and a red is searched among the merges
+since the previous gate and fixed on top; the close-out gates last (*The epic branch* → *Mechanics*).
 Every merge this check reads makes a real merge commit, so every one has a second parent — with the single
 exception the closing-merge paragraph below takes up, an epic → integration merge in a project that declared
 `"epicMerge": "squash"`, where there is no `^2` to read and a different instrument answers instead. After each
@@ -388,7 +391,7 @@ SKIPPED a check whose workflow names `ready_for_review` in its PR trigger's type
 before the teardown, waits a bounded two minutes for each such check to re-run and then on
 `gh pr checks --watch --fail-fast`, and merges only on green; a red, cancelled or still-pending check, or one that
 never re-ran, puts the PR back to draft and refuses with the worktree intact. A skipped check whose workflow
-names no such trigger stays a pass and nothing waits. **Under a remote gate that pass on a PR with no checks
+names no such trigger stays a pass and nothing waits. **Under a remote gate that pass on a boundary PR with no checks
 is not a verdict**: call `merge-pr.sh` only once you have seen at least one check actually run and pass at the
 PR's current head SHA — or every check there is one the draft skipped in a `ready_for_review` workflow, which
 that flip wait gates — and otherwise take the local fallback first (*Reading a gate result*).

@@ -62,9 +62,9 @@ Three things then change for the dispatcher:
 The heavy gate (`gate` = build + full test suite, which may be partial only where the project declares
 `fullGate`) is CPU-saturating, so **it runs only at a boundary, and every gate is yours**: **a slice runs none**
 — it is held to `preflight`, its own tests by name and the review pass, and merges into the epic branch. The
-gates are the ones the horizon's **Gate** lines place (`skills/ground/references/slicing.md` states the
-placement rule; a missing line means only the close-out gates), each run ONCE over the combined diff since the
-previous gate, on the epic tip once the slice it follows has merged; **the boundary PR** — the epic's
+gates are yours at the boundaries the horizon carries: **each wave's end** on the epic branch, once its slices
+have all merged and before the next wave forks, a red searched among that wave's merges and fixed on top; the
+gate a slice's **Gate** line places, once that slice has merged; **the boundary PR** — the epic's
 close-out, or a single-slice PR straight onto the integration branch, which is its own boundary — whose shape
 is draft, panel review with its dimension comments, any fix round, gate, posted review, merge
 (`skills/execute/references/worktrees-and-branches.md`); the **integration gate** after a merge onto the
@@ -120,8 +120,9 @@ dispatched into it.
 ### 2. Dispatch and watch → `skills/execute/references/dispatching.md`
 
 Write each brief — every setting that changes it named in it, by the reference's table — dispatch, arm the
-tick, and, where the project declares `drain`, drain the gate queue on that same tick. **Run each gate the
-horizon's Gate lines place once the slice it follows has merged**, over the epic tip.
+tick, and, where the project declares `drain`, drain the gate queue on that same tick. **Gate the epic tip at each
+wave's end, and where a slice's Gate line places one once that slice has merged** — before the next wave
+forks, by *Gate the integrated whole*.
 
 ⛔ **Every sub-agent you spawn is a FRESH agent, never a fork.** A fork inherits your whole conversation and
 reads your brief as its own instructions — *commit, push, open a PR, enqueue* — and executes it, producing
@@ -157,8 +158,9 @@ close each issue the PR settled with a comment that is its outcome record
 (`skills/glossary/vocabulary/outcome-record.md`) — one `gh-post` close per issue,
 keyed `outcome/<n>/<pr>` (`skills/procedures/github-writes.md`).
 
-⛔ **Under a remote gate, call `merge-pr` only once you have seen at least one check actually run and pass at
-the PR's head SHA** — `merge-pr` passes a PR with no checks registered, so where you have not, take the local
+⛔ **Under a remote gate, call `merge-pr` on a boundary PR only once you have seen at least one check actually
+run and pass at the PR's head SHA** — a slice PR into an epic branch merges on its hand-back and preflight, no
+fallback gate applying to it — — `merge-pr` passes a PR with no checks registered, so where you have not, take the local
 fallback first (`skills/execute/references/reviewing.md`, *Reading a gate result*).
 
 ⛔ **Merge commits, never squash; never rebase.** The one exception is an epic branch collapsing back, and only

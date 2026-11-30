@@ -49,8 +49,8 @@ carries the precedence and the refusals.
   **Windows has no equivalent file**; set a real user environment variable (`setx VAR value`), `$PROFILE`
   being interactive-only and the same trap.
 - **`gate`** — the boundary gate (build + test, none of it starting before the `preflight` below passes), run
-  only at a boundary the plan places — an epic's close-out, a single-slice PR straight onto the integration
-  branch, a gate a horizon's Gate line places, the integration gate — and never on a slice's PR into an epic
+  only at a boundary — a wave's end on an epic branch, an epic's close-out, a single-slice PR straight onto the
+  integration branch, a gate a horizon's Gate line places, the integration gate — and never on a slice's PR into an epic
   branch. **It is the full gate wherever `fullGate` is absent**, and may be partial only
   where that key is declared.
 - **`gatePreference`** — where a PR's gate runs: `"remote"` or `"local"`. **Absent means `"remote"`**, and the
@@ -69,7 +69,7 @@ carries the precedence and the refusals.
   integration branch, an epic close-out's, a wave branch's, a promotion PR's; **a gate with no PR stays local whatever the key
   says** — a mid-arc integration gate, the tip audit, a `fullGate` run other than a promotion PR's. **`"local"` is the opt-out**
   for a project whose CI runs its gate on PRs but that gates locally anyway, and a project whose PR CI runs no
-  `gate` gates locally with the key absent. Local means the queue where `enqueue`/`drain` are declared and a dispatcher's hand run where they are not; the
+  `gate` gates locally with the key absent. Local means the queue where `enqueue`/`drain` are declared and a hand run where they are not; the
   `preflight` is local wherever it is required (`preflight` below).
 - **`fullGate`** — the project's full gate, declared only where `gate` is partial: the project's own `gate`
   decides what a diff can affect and prints that reach, and nothing in this flow maps paths to tests.

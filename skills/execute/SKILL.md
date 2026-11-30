@@ -65,8 +65,8 @@ you get stuck, or your dispatcher writes to you, open
    land in.
 6. **Commit, push, open a draft PR**, its body listing the arc's other open PRs →
    `skills/execute/references/implementer-commit.md`, already open since your first commit.
-   ⛔ **You enqueue nothing, post no gate comment and start no CI run by hand** (`skills/ground-rules/SKILL.md`,
-   rule 14) — what you hand back is a pushed branch and a draft PR, named in your hand-back record.
+   ⛔ **You enqueue nothing, post no gate comment, and start no CI run by hand** (that last by
+   `skills/ground-rules/SKILL.md`, rule 14) — what you hand back is a pushed branch and a draft PR, named in your hand-back record.
    ⛔ **No AI attribution, in any form.** Anything this flow writes to GitHub in the maintainer's name — a
    commit message, a PR body, a posted review and its inline
    comments, an issue or a comment on one — names the configured git user alone: no trailer, line, footer or

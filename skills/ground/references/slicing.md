@@ -197,20 +197,28 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
     another; a sweep is the exception, naming its **domain** instead. **Where the honest claim is narrower
     than the bar's phrasing, write the narrow one** — *unchanged for a caller who has not opted in*.
 - **Gate** — whether the project's `gate` runs after this slice, and why. **This is the one statement of where
-  gates go; every other seat cites it.** A slice runs no `gate`: it is held to `preflight`, its own tests by
-  name (the project's `targetedTest` where declared), each test that mocks or imports a module whose exports
-  it changed, and the review pass. **A gate is placed only at a boundary, and the line names which of four:**
-  - **the epic's close-out** — always placed, on every arc with an epic branch;
-  - **the end of a phase the plan marks shippable** — the branch must be releasable there;
-  - **a foundational change later slices build on** — a contract or a shared base;
+  gates go; every other seat cites it**, and its principle is this: **a slice only has to be correct for what
+  it does, proven by its own tests; whether the pieces compose is the wave's gate, and whether it ships is the
+  release's** — gating every slice like a release defeats the point of splitting the work. So a slice runs no
+  `gate`: it is held to `preflight`, its own tests by name (the project's `targetedTest` where declared), each
+  test that mocks or imports a module whose exports it changed, and the review pass, and **a fix pushed onto
+  it never re-gates it** — a fix round re-runs only the preflight and the tests it touched. **A gate sits only
+  at a boundary:**
+  - **the end of a wave on the epic branch** — always: once the wave's slices have all merged, ONE `gate` over
+    the combined epic tip, before the next wave forks from it; a red there is searched among that wave's
+    merges and fixed on top;
+  - **the epic's close-out** — always, on every arc with an epic branch;
+  - **the boundary PR onto the integration branch** — always: the close-out PR, or a single-slice PR straight
+    onto it, which is its own boundary;
+  - **a foundational change later slices build on** — a contract or a shared base, gated once it merges,
+    before its consumers fork;
   - **a slice whose effect its own tests cannot reach** — with that reach named (*every package importing the
     generated client*).
 
-  Every other slice reads `Gate: none — preflight + tests by name`, and a missing line means only the
-  close-out gates. **A placed gate runs ONCE, over the combined diff since the previous gate**, on the epic
-  tip once the slice it follows has merged — never on a slice's PR. **The boundary itself always gates,
-  once**: the epic → integration-branch PR, or a single-slice PR straight onto the integration branch, which
-  is its own boundary. `fullGate` is never placed here; `skills/procedures/config-keys.md` places it.
+  The first three need no line; a slice's line names one of the last two, or reads `Gate: none — preflight +
+  tests by name`. **A gate runs ONCE, over the combined diff since the previous gate**, on the epic tip and
+  never on a slice's PR. `fullGate` stays at promotion and before a release, placed by
+  `skills/procedures/config-keys.md`, never here.
 
 <!-- gate-anchor:enum-3:end -->
 
@@ -223,7 +231,7 @@ you read the code and the plan, and you cannot see the gate queue, which slices 
 running host can take, so what you owe the dispatching seat is the width you argue for and the evidence behind
 it, resolved there against the machine. **The pass that reads the code recommends; the seat that holds the
 machine decides**, and a seat that departs from your width writes its reason beside it rather than widening a
-wave you argued against in silence. **It is a recommendation rather than a tenth slice field** — the nine a
+wave you argued against in silence. **It is a recommendation rather than an eleventh slice field** — the ten a
 slice carries are the canonical set named at the top of this file, and a width is a property of the WAVE
 rather than of any slice in it.
 

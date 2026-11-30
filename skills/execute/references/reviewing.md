@@ -96,7 +96,7 @@ comment, so read **the verdict on its ticket in `done/`, not a shell's exit stat
     would — a ticket you raise where the project declares `enqueue`/`drain`, else a gate you run by hand —
     and your report says which gate the PR
     got and why.
-  - ⛔ **Call `merge-pr` only once the head reads Green above, and otherwise take the fallback first**:
+  - ⛔ **Call `merge-pr` on a boundary PR only once the head reads Green above, and otherwise take the fallback first**:
     `merge-pr` passes a PR with no checks registered, and under a remote gate nothing else shuts the window
     between a push and its checks registering.
   - **A remote red whose failing tests pass when re-run by name locally at the same SHA is read first as the
@@ -240,7 +240,8 @@ round's push re-runs it, so read the checks at the head you will merge, never at
 Where a gate comment is the verdict, verify
 that it names the head explicitly before merging: compare the SHA the gate comment names against the PR's current
 head, since a verdict that predates the last push describes a tree the PR no longer carries.
-**Re-gate a fix round in proportion when the previous head gated green**: where the project declares
+**A fix round on a slice never re-gates it** — the slice has no gate, and its fix re-runs only the preflight
+and the tests it touched. **Re-gate a boundary's fix round in proportion when the previous head gated green**: where the project declares
 `fullGate`, run its partial `gate` over the delta since that green head, falling back to the full suite,
 loudly, where the delta moves the boundary or touches a file neither the structure nor the map places
 (`skills/procedures/code-shape.md`,
@@ -522,8 +523,8 @@ to find: a freeze-line dropped out of a parked-state check reads as a clean merg
 job.
 
 ## On the gate — one run per boundary; you read the diff
-**One `gate` run per boundary IS the gate, and a slice has none** — the boundaries are the ones the horizon's
-Gate lines place (`skills/ground/references/slicing.md`), the boundary PR and the integration gate. The
+**One `gate` run per boundary IS the gate, and a slice has none** — the boundaries are each wave's end, the gates the horizon's
+Gate lines place, the boundary PR and the integration gate. The
 project's `enqueue`/`drain` say who runs it: the RUNNER, drained one at a time behind the project's slim gate
 slot (the scaffolded `gate-slot.mjs`) so concurrent gates can't saturate the box, where both are declared; you,
 by hand, where neither is; and, where the gate runs remote, the boundary PR's own CI, which queues its own runs.

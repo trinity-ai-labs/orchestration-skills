@@ -30,7 +30,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   of its own; whichever way it decides, the
   decision and its reason are written into the review it posts on that slice's PR and into the issue's closing
   comment, so a PR with no panel review reads as a recorded skip rather than a blank. It is a recommendation
-  rather than a tenth slice field, and a one-liner or a mechanical rename still comes out as *no panel* — the
+  rather than an eleventh slice field, and a one-liner or a mechanical rename still comes out as *no panel* — the
   tests lens alone where it adds a test.
   **The wave's WIDTH is the third of that shape**: the grounding pass recommends how many ready issues go out
   together and states the evidence only it holds — which are the same mechanical change, which have an
@@ -38,7 +38,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   dispatcher decides it against what grounding cannot see, the gate queue, which slices are already live and
   what the host can take, writing its reason beside a departure, since a wave widened past what grounding
   argued for with nothing recording why bills the difference as a suite reddening under concurrent
-  implementers that passes on a quiet machine; a recommendation rather than a tenth slice field again, a width
+  implementers that passes on a quiet machine; a recommendation rather than an eleventh slice field again, a width
   being a property of the wave rather than of any slice in it. **All three are one principle and it is worth
   reading as one: the pass that reads the code RECOMMENDS, and the seat that holds the machine DECIDES** —
   what changes between them is only which facts each seat is the one holding.
@@ -169,12 +169,11 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   artifact regenerated there goes back as a fix instead.
 - **Test runs are a minority of an arc's time.** A slice pays its preflight, its own tests by name and the
   tests mocking or importing a module whose exports it changed, and **runs no `gate`**; no suite baseline is
-  taken before dispatch, and a red is checked by re-running only the failing tests at the fork point. Gates sit
-  at boundaries the grounding pass places on a **Gate** line — always the epic's close-out, plus only a phase
-  end the plan marks shippable, a foundational change later slices build on, or a slice whose effect its own
-  tests cannot reach — each running once over the combined diff since the previous gate; the boundary PR
-  itself, an epic's close-out or a single-slice PR onto the integration branch, always gates once. A merge into
-  an epic branch takes no integration gate. **Where a project declares `fullGate`, the full suite runs on a
+  taken before dispatch, and a red is checked by re-running only the failing tests at the fork point. A slice only has to be correct for what it does;
+  whether the pieces compose is the wave's gate and whether it ships is the release's, so gates sit only at the
+  boundaries the *Gate* field of [`skills/ground/references/slicing.md`](../skills/ground/references/slicing.md)
+  names, and a fix round on a slice re-runs only its preflight and the tests it touched. A merge into an epic
+  branch takes no integration gate. **Where a project declares `fullGate`, the full suite runs on a
   promotion PR — its CI choosing `fullGate` by the PR's base — on a maintainer's ask, before a release, and in place of
   that `gate` at a close-out whose epic moved the boundary** — for
   a gate that selects from the project's structure, only a change to its selection machinery (the gate itself,
@@ -238,7 +237,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   takes its base merged *in*; conflicts are resolved at merge time, in the worktree, while both sides are
   still there to read.
 - **Branch from the branch the work converges on, not `main`.** That is the epic branch, which an arc of more
-    than one slice cuts, never dropped on the flow's own initiative, or the integration branch — for a one-slice arc, and for a multi-slice arc
+  than one slice cuts, never dropped on the flow's own initiative, or the integration branch — for a one-slice arc, and for a multi-slice arc
   whose user asked it to merge each slice as it lands, an instruction that covers that arc and not the next.
   A PR targets the same branch its worktree came from.
 - **Implementers never run or enqueue a gate, never mark their own PRs ready, and never merge their own PRs.**

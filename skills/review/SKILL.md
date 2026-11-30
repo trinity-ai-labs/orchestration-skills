@@ -543,7 +543,7 @@ The record's *Carried elsewhere* is where **the review's URL and each dimension 
 called you — the dispatcher's closing comment on the issue links them, and should not have to re-derive them
 off the PR.
 **What is yours on that PR is the review and the dimension comments you just posted**; the commit that
-lands your applied findings, the push that carries it, the gate ticket, the dispatcher's own verdict on
+lands your applied findings, the push that carries it, any gate, the dispatcher's own verdict on
 the diff and whatever raising a flagged item becomes all belong to the flow that called you — in that
 order — and none of them are yours.
 

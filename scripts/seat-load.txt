@@ -37,8 +37,8 @@
 # names on a condition — the reversal and the suppression at step 3, the epic
 # ledger at step 4, the brief-is-wrong reference at any step — is counted at
 # the step it is reached, so each bound is the load with every condition met.
-# Steps 5 (fix what you hit) and 6 (commit, push, PR) open no file of their own. Step 8 is the hand-back in every mode,
-# and in-line mode's gate before it.
+# Steps 5 (fix what you hit) and 6 (commit, push, PR) open no file of their own. Step 8 is the hand-back.
+# An implementer runs no gate, so it has one mode.
 
 root  implementer skills/execute/SKILL.md
 modes implementer all
@@ -49,12 +49,12 @@ open  implementer *      7-review              skills/execute/references/impleme
 open  implementer *      8-hand-back           skills/procedures/github-writes.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/implementer-hand-back.md
 open  implementer *      9-brief-wrong         skills/execute/references/implementer-brief-wrong.md
 
-bound implementer all     1-2-before-first-edit 6635
-bound implementer all     3-build               14384
-bound implementer all     4-docs                20184
-bound implementer all     7-review              20731
-bound implementer all     8-hand-back           22273
-bound implementer all     9-brief-wrong         24264
+bound implementer all     1-2-before-first-edit 6638
+bound implementer all     3-build               14387
+bound implementer all     4-docs                20190
+bound implementer all     7-review              20737
+bound implementer all     8-hand-back           22279
+bound implementer all     9-brief-wrong         24270
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -69,11 +69,11 @@ open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
 open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16082
-bound dispatcher all 1-set-up      22038
-bound dispatcher all 2-dispatch    34355
-bound dispatcher all 3-judge       43317
-bound dispatcher all 4-land        51935
+bound dispatcher all 0-read-config 16133
+bound dispatcher all 1-set-up      22089
+bound dispatcher all 2-dispatch    34407
+bound dispatcher all 3-judge       43403
+bound dispatcher all 4-land        52083
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -94,7 +94,7 @@ bound review-reader reuse          read 2802
 bound review-reader simplification read 2802
 bound review-reader efficiency     read 2802
 bound review-reader altitude       read 7565
-bound review-reader rules          read 8062
+bound review-reader rules          read 8065
 bound review-reader tests          read 8092
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
@@ -107,9 +107,9 @@ open  grounder * 1-ground skills/ground/SKILL.md skills/ground-rules/SKILL.md sk
 open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/code-shape.md
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
-bound grounder all 1-ground 14505
-bound grounder all 3-slice  26024
-bound grounder all 4-emit   28815
+bound grounder all 1-ground 14508
+bound grounder all 3-slice  26129
+bound grounder all 4-emit   28929
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #
@@ -127,7 +127,7 @@ open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/gl
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
-bound orchestrate all 0-config    18619
-bound orchestrate all 1-ground    19892
-bound orchestrate all 3-reconcile 25707
-bound orchestrate all 5-close-out 26340
+bound orchestrate all 0-config    18622
+bound orchestrate all 1-ground    19895
+bound orchestrate all 3-reconcile 25710
+bound orchestrate all 5-close-out 26343

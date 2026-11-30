@@ -41,7 +41,7 @@ Horizon: Wave 1 — the ready sub-issues B, C, D, one slice each
 - Derives: reports/unimported.json — regenerated from the whole tree; report the delta, don't hand-edit
 - Brief: <2–5 sentences>
 - Verify: <acceptance + the guards the Test policy admits, none being a valid answer, incl. the reversal that proves an admitted guard, or the probe, fails pre-change>
-- Gate: none — preflight + tests by name   (or: after this merges, on the epic tip — <which of slicing.md's four boundaries, and why>)
+- Gate: none — preflight + tests by name   (or: after this merges, on the epic tip — a foundational change, or the reach its own tests cannot cover, named)
 
 #### Sub-issue C — <title>   <!-- gate-anchor:enum-4:end -->
 ...
@@ -69,7 +69,7 @@ is the closing docs slice. Check it every cycle against the slices you are groun
 
 End with the handoff line — **one line, whatever the size of what you just grounded** — verbatim intent:
 
-> **Horizon ready to dispatch.** `/pipeline:orchestrate` takes it from here: it dispatches this increment through `/pipeline:execute` — a worktree per slice, implementers, gate, PR review, merge — then reconciles the remainder against the tree the increment actually produced and moves the horizon. **Where this horizon was the whole of the plan, that reconcile finds nothing and the loop closes out on its first cycle.**
+> **Horizon ready to dispatch.** `/pipeline:orchestrate` takes it from here: it dispatches this increment through `/pipeline:execute` — a worktree per slice, implementers, PR review, merge, a gate at each boundary — then reconciles the remainder against the tree the increment actually produced and moves the horizon. **Where this horizon was the whole of the plan, that reconcile finds nothing and the loop closes out on its first cycle.**
 
 ## Writing it back to GitHub
 

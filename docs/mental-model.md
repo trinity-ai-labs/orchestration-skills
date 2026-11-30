@@ -342,7 +342,7 @@ on the verdict.
   **What it has read is paced by the step it is at.** Before its first edit it has four files open: the
   execute spine, the ground rules, its card
   ([`skills/execute/references/implementer.md`](../skills/execute/references/implementer.md)) and the
-  implementer's half of the project config, queue mode adding one reference of its own. Every later step's
+  implementer's half of the project config. Every later step's
   rules arrive at that step, from the reference the spine names there, while each hard stop a step needs
   before it acts stays written on the spine, so it is already in front of the implementer when it gets there.
   How many words that is at each step is a number the gate holds
@@ -385,9 +385,9 @@ outstanding.
   real ticket and records nothing when stopped — so it catches what a scoped or cached gate cannot without
   ever holding up a merge, and a red one is narrowed to the merge that caused it.
 - **Tests a minority of an arc's time** → a slice pays its preflight and its own tests by name and runs
-  no `gate`, with no suite baseline before dispatch; gates run only at the boundaries the grounding pass places,
-  each once over the combined diff since the previous one, and the epic pays one `gate` over its combined diff at
-  close-out.
+  no `gate`, with no suite baseline before dispatch; gates run only at boundaries — each wave's end on the epic branch, the
+  close-out, and what the grounding pass places
+  ([`skills/ground/references/slicing.md`](../skills/ground/references/slicing.md), *Gate*).
 - **A partial per-change gate, where a project declares `fullGate`** → every boundary and close-out gate can run
   only what its diff affects, because the full suite runs on a promotion PR — CI choosing it by the PR's
   base — on a maintainer's ask, before a release, on the tip audit, and in place of the close-out `gate` where an epic moved the boundary — for a gate selecting from the

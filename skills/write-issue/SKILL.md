@@ -236,8 +236,7 @@ Write the body in this order. Small issues collapse to goal + surface + verify.
   **to the end of the arc**. **A phase is not the tracked unit and normally spans several PRs**, so the
   shippable-boundary test below decides order and grouping and never how big a filed item is — read as the
   tracked unit, it files children nothing can land whole. Name the phases where the work has a dependency
-  order, and at **each boundary state whether the branch is independently shippable there** — a shippable boundary is
-  where the grounding pass places a gate, since slices run none — plus any breaking
+  order, and at **each boundary state whether the branch is independently shippable there**, plus any breaking
   foundational change (a required field, a NOT-NULL swap, a renamed export) later phases must follow, which is
   what tells the arc it runs red until the last consumer migrates. That is a property of the plan, not the
   code, so nothing downstream reads it back out of the tree and an unasked question reads as a yes — which is
@@ -360,7 +359,7 @@ executor acts on. Nothing re-checks this body, so a stale coordinate reads like 
 
 **One handoff, whatever verdict you just wrote.** Verbatim intent:
 
-> **Ready to orchestrate.** Hand this to `/pipeline:orchestrate` (e.g. `/pipeline:orchestrate #<N>`), which runs the arc as a loop: ground the next ready leaves through `/pipeline:ground`, ship them through `/pipeline:execute` — worktree per slice, implementers, gate, PR review, merge — then reconcile the rest against the tree it produced, repeating until the plan is empty. **A standalone issue is that same loop run once**, its horizon being the issue itself and its reconcile finding nothing.
+> **Ready to orchestrate.** Hand this to `/pipeline:orchestrate` (e.g. `/pipeline:orchestrate #<N>`), which runs the arc as a loop: ground the next ready leaves through `/pipeline:ground`, ship them through `/pipeline:execute` — worktree per slice, implementers, PR review, merge, a gate at each boundary — then reconcile the rest against the tree it produced, repeating until the plan is empty. **A standalone issue is that same loop run once**, its horizon being the issue itself and its reconcile finding nothing.
 
 Then **stop** — grounding, worktrees and code all sit past this pass.
 

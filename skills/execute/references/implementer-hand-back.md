@@ -19,7 +19,9 @@ implementer references send to "your hand-back comment":
 - **every grant you acted on**: where it was written down, or plainly that nothing was or that only the
   issue carries it, since your comment is then its only record on the PR — and, where the slice ran a
   pass, whether you acted on it BEFORE that pass ran or AFTER it reported, since only the second produces
-  an edit no reviewer read;
+  an edit no reviewer read, unless a fix reader's diff carried it;
+- **what a fix reader found and what became of each** (`skills/execute/references/fix-reader.md`), or that no fix
+  needed one;
 - **every correction**: what you were told and what you did about it;
 - **each out-of-slice repair**, one line naming its commit; **each suppression you added**; **each test
   file you took inside a fence**;

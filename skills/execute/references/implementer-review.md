@@ -10,9 +10,6 @@ apply what you accept, surface first, by name, any behaviour a fix would remove 
 **Where the panel finds nothing to apply there is nothing more to do**: its review and dimension comments are
 posted on your PR, your one commit round already stands, and you go straight to the hand-back.
 
-**Confirm a finding by a run before you apply it, where a run can settle it**, in a scratch copy and never in your
-worktree (`skills/procedures/scratch-copy.md`).
-
 **The fix round is the last one the pass causes. Once it is pushed, a fix that changes behaviour gets one fresh
 reader, once, and you dispatch it before you hand back** (`skills/execute/references/fix-reader.md`); any other fix
 has your dispatcher's review of the diff alone, a slice having no gate to read it.

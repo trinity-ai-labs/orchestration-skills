@@ -383,8 +383,8 @@ report clean and gets steadily tidier. Then work down: a correctness fix can int
 simplify, and a simplification can expose a correctness problem, so applying a simplification before
 you have applied the correctness fix spends the edit twice.
 
-**A finding is a claim until it is shown, so confirm it by a run before you apply it, wherever a run can settle
-it** — a *tried* one by its own command — in a scratch copy you make and tear down by
+**A finding is a claim until it is shown, so confirm it by a run before you apply it or hand it to a fix agent,
+wherever a run can settle it** — a *tried* one by its own command — in a scratch copy you make and tear down by
 `skills/procedures/scratch-copy.md`, never in the tree. Where that file's stop cannot be established, or no run
 settles the finding, weigh it as read and say so. This is neither the preflight nor the targeted run below, and
 it is never a suite.
@@ -669,7 +669,8 @@ its presence. An
 unauthorized write left standing costs more than the mess it makes: once one is in play nothing can
 tell authorized work from rogue work, and a sibling implementer seeing a branch and a PR appear mid-run
 quarantines a legitimate slice on an entirely wrong rationale. **Check too that every scratch copy labelled with
-this PR's number is gone** (`ls -d "${TMPDIR:-/tmp}"/scratch-copy-<n>-*`), and tear down one a stalled reader left.
+this PR's number is gone** (`find "${TMPDIR:-/tmp}/" -maxdepth 1 -name 'scratch-copy-<n>-*'`),
+and tear down one a stalled reader left.
 
 ### Never commit, never push, and write to GitHub only onto the caller's own PR — and no reviewer does any of it
 

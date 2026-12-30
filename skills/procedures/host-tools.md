@@ -33,8 +33,8 @@ list and say so in your report.**
 reader.** It holds every tool — edit, write and spawn included — so `skills/ground-rules/SKILL.md` rule 2's
 no-children rule and the write ban reach it only as sentences in its brief, and a brief that omits either
 leaves nothing else to stop it. **Where its brief offers a run it writes and executes only inside a scratch copy it
-made itself** (`skills/procedures/scratch-copy.md`); one whose shell cannot make the copy or open a local port runs
-nothing and says so. **The model tier is still named separately, per rule 11** — `subagent_type`
+made itself** (`skills/procedures/scratch-copy.md`).
+**The model tier is still named separately, per rule 11** — `subagent_type`
 picks the agent, not the tier.
 
 ⚠️ **Correcting a live agent, listing the live ones and killing one are three rows because they are three

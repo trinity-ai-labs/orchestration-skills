@@ -17,23 +17,33 @@ where one cannot be established, that command does not run and you report which 
 
 ## Make it
 
-Needs a POSIX shell; a host without one runs nothing. `<label>` names whose copy it is, so a leftover can be
-traced. Run it as one command:
+Needs a POSIX shell; a host without one runs nothing. `<label>` names whose copy it is, in letters, digits and
+dashes only, so a leftover can be traced. Run it as one command:
 
 ```sh
 SRC=<repository path>; SHA=<full commit sha>
-COPY=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/scratch-copy-<label>.XXXXXX")" && pwd -P) &&
-mkdir "$COPY/tree" "$COPY/home" "$COPY/tmp" &&
-GIT_INDEX_FILE="$COPY/index" git -C "$SRC" read-tree "$SHA" &&
-GIT_INDEX_FILE="$COPY/index" git -C "$SRC" checkout-index -a --prefix="$COPY/tree/" &&
-rm "$COPY/index" &&
+COPY=$(mktemp -d "${TMPDIR:-/tmp}/scratch-copy-<label>.XXXXXX") && COPY=$(cd "$COPY" && pwd -P) &&
+echo "COPY: $COPY" && mkdir "$COPY/tree" "$COPY/home" "$COPY/tmp" &&
+OBJECTS=$(cd "$SRC" && cd "$(git rev-parse --git-path objects)" && pwd -P) &&
+git_clean() {
+  env -i PATH="$PATH" HOME="$COPY/home" GIT_CONFIG_NOSYSTEM=1 GIT_OBJECT_DIRECTORY="$OBJECTS" \
+    git --git-dir="$COPY/git" "$@"
+} &&
+git_clean init -q --bare --template= &&
+git_clean read-tree "$SHA" &&
+git_clean --work-tree="$COPY/tree" checkout-index -a --prefix="$COPY/tree/" &&
+rm -rf "$COPY/git" &&
 find "$COPY/tree" ! -type d \( -name '.env' -o -name '.env.*' -o -name '*.env' -o -name '.envrc' \) -exec rm {} + &&
 cat >"$COPY/run" <<RUN &&
 #!/bin/sh
 cd '$COPY/tree' && exec env -i HOME='$COPY/home' TMPDIR='$COPY/tmp' PATH='$PATH' "\$@"
 RUN
-chmod 700 "$COPY/run" && echo "COPY: $COPY" && find "$COPY/tree" -type l -exec ls -l {} +
+chmod 700 "$COPY/run" && echo "MADE" && find "$COPY/tree" -type l -exec ls -l {} +
 ```
+
+**No `MADE` line means no copy**: tear down the path it printed, and run nothing. The files are read through a git
+directory of the copy's own, so none of the repository's hooks, filters or settings runs; a file kept outside git,
+as LFS does, arrives as its pointer.
 
 - **Keep the printed path and write it out in every later call**, since a shell variable may not survive one.
 - **Delete each symlink it lists whose target lies outside the copy's `tree`.**
@@ -54,10 +64,10 @@ path, the shim's own settings being in the home you emptied.
    `"$COPY/tmp"`, by the variable the project reads, or by editing the config file in the copy where only a file
    sets it. **An address written into code, with no setting that replaces it, cannot be overridden, so a command
    that reaches it does not run**; other commands still may.
-3. **Show that the override wins**: run what resolves the settings, without connecting, and read the values back,
-   or name the line that puts your value ahead of the default. An override you only expect to win is not
-   established.
-4. **Check item 4 of the stop by searching that same code** for what it names.
+3. **Check item 4 of the stop by searching that same code** for what it names.
+4. **Show that the override wins**: run only what resolves the settings, once you have read that it connects to
+   nothing, and read the values back, or name the line that puts your value ahead of the default. An override you
+   only expect to win is not established.
 
 **A port that already answers is somebody else's service, a local development database included**, so take a free
 port for each service you start and never the project's default because something is listening there.
@@ -79,6 +89,8 @@ port for each service you start and never the project's default because somethin
 
 - **A container gets a name carrying the copy's label, no volume or network of the project's, and its own free
   port**, and is removed with its volumes in that same call.
+- **Start the server itself rather than a script that starts it**, since stopping the script by its pid leaves the
+  server running, and check the port no longer answers.
 - **Bound every call by its timeout**, and stop by the exact pid or name you started, never by a pattern.
 
 ## Tear it down

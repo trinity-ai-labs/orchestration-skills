@@ -445,7 +445,8 @@ because the answer comes back on this tick. Each tick, snapshot what each agent 
     written down is the DETECTOR that one is missing — move the write there and the detector becomes the thing
     it was detecting. **Do not grant one path twice**: a second slice asking about ground already granted gets
     *the sibling owns it*, or two agents edit one file. **A grant you answer after that slice's review pass
-    has closed produces an edit no reviewer read**, so your own read of the diff is the only reader it gets.
+    has closed produces an edit no reviewer read**, so your own read of the diff is the only reader it gets, unless a fix
+    reader's diff carried it.
   - **The sibling owns it** — leave the asker fenced and carry the correction to the slice that does own the
     file, on the message lever above. Two agents editing one file is the collision every fence in this flow
     exists to prevent.

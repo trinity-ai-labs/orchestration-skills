@@ -343,7 +343,8 @@ dispatched has a filing disposition at all** (*Hard rules*' follow-up-ownership 
 which branch the follow-up targets while one is live) — and where the report carries a QUESTION about a fenced
 path that went unanswered while the slice ran, you answer it here on the same five answers, a *take it*
 becoming a fix agent into that worktree with the fence widened — whose edit lands after any pass that slice
-ran had already reported, so the round you review next is its only reader. **Read a hand-back that
+ran had already reported, so its readers are the round you review next and, where it changes behaviour,
+one fix reader (`skills/execute/references/fix-reader.md`). **Read a hand-back that
 surfaces an out-of-fence finding for the FIRST time here as a raise that came too late, never as merely a late
 question** — the implementer fixes what it hits and raises what a fence stops it from fixing before it pushes,
 precisely so one reaches you while its tree is open and *take it* still costs an edit, so answer this one on
@@ -473,7 +474,8 @@ on a SHA that may still match the PR's head**, so the SHA comparison that *Revie
 after* has you run before merging passes on it too, and nothing left in the flow can catch it. *Draining the
 gate queue* carries the operative rule. Once the ticket has settled the fix agent re-pushes and **you**
 re-enqueue, and the runner re-gates. **A pushed fix that changes behaviour gets
-one fresh reader, once, before you re-review, and you dispatch it** (`skills/execute/references/fix-reader.md`).
+one fresh reader before you re-review, never one for a repair of that reader's findings, and you dispatch it**
+(`skills/execute/references/fix-reader.md`).
 Iterate until the PR is good and green. Only when satisfied do you post
 the last review and **merge and clean up** — and the *order* matters because of worktrees (see next
 section): the implementer has already pushed everything, so you **remove the worktree first**, then merge with

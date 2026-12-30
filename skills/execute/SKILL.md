@@ -89,7 +89,7 @@ you get stuck, or your dispatcher writes to you, open
    second PR and never a reopen — and a pass that raises nothing you accept leaves the slice where it
    stands, on the one commit round you already have. **The pass does not re-trigger itself on that fix
    round, but a fix that changes behaviour gets one fresh reader, once** →
-   `skills/execute/references/fix-reader.md`; a dispatcher explicitly asking for another is not that loop and you
+   `skills/execute/references/fix-reader.md`; a dispatcher explicitly asking for another pass is not that loop and you
    run it like any instruction
    arriving mid-run.
    ⛔ **Its reviewers are FRESH agents handed one dimension each, never forks of you** — a fork inherits this

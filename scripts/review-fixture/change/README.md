@@ -27,7 +27,8 @@ python3 -m loandesk archive  # send returned loans to the long-term archive
   twice borrows once.
 - A loan can be extended by seven days, twice at most.
 - A member reserves only tools they are allowed to borrow, once each, and joins the end of that tool's queue.
-- A late loan costs 1.50 for each week started past its due date. Taking the charges again brings them up to date.
+- A late loan costs 1.50 for each week started past its due date. Taking the charges again
+  refreshes what each loan still late owes, and a charge already taken stays.
 
 ## Requests
 

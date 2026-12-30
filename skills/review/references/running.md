@@ -12,7 +12,7 @@ binds you, so where it cannot be established nothing runs and you report that. T
 - ⛔ **Never the gate, a full suite or a whole-package test run**, in the copy or anywhere, by any command. One
   test by name is fine.
 - **Repeat nothing your brief lists as already run.**
-- **Label the copy with the PR's number and your dimension**, one copy for all your runs, and tear it down before
+- **Label the copy `<pr number>-<dimension>`, in that order**, one copy for all your runs, and tear it down before
   you report.
 - **A host that cannot run it, or a part you could not start, is reported as not tried, with why**, and you finish
   your dimension by reading.

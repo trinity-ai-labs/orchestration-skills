@@ -49,12 +49,12 @@ open  implementer *      7-review              skills/execute/references/impleme
 open  implementer *      8-hand-back           skills/procedures/github-writes.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/implementer-hand-back.md
 open  implementer *      9-brief-wrong         skills/execute/references/implementer-brief-wrong.md
 
-bound implementer all     1-2-before-first-edit 6659
-bound implementer all     3-build               14452
-bound implementer all     4-docs                20255
-bound implementer all     7-review              22058
-bound implementer all     8-hand-back           23600
-bound implementer all     9-brief-wrong         25591
+bound implementer all     1-2-before-first-edit 6660
+bound implementer all     3-build               14436
+bound implementer all     4-docs                20239
+bound implementer all     7-review              22185
+bound implementer all     8-hand-back           23752
+bound implementer all     9-brief-wrong         25750
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -69,11 +69,11 @@ open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
 open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/fix-reader.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16198
-bound dispatcher all 1-set-up      22175
-bound dispatcher all 2-dispatch    34510
-bound dispatcher all 3-judge       43853
-bound dispatcher all 4-land        52533
+bound dispatcher all 0-read-config 16182
+bound dispatcher all 1-set-up      22159
+bound dispatcher all 2-dispatch    34501
+bound dispatcher all 3-judge       43903
+bound dispatcher all 4-land        52583
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -90,11 +90,11 @@ open  review-reader tests read skills/review/references/tests-lens.md skills/glo
 open  review-reader correctness,altitude,tests read skills/procedures/code-shape.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
-bound review-reader goal           read 3969
-bound review-reader correctness    read 8732
+bound review-reader goal           read 4093
+bound review-reader correctness    read 8856
 bound review-reader reuse          read 2802
 bound review-reader simplification read 2802
-bound review-reader efficiency     read 3969
+bound review-reader efficiency     read 4093
 bound review-reader altitude       read 7565
 bound review-reader rules          read 8065
 bound review-reader tests          read 8092
@@ -108,7 +108,7 @@ root  fix-reader skills/execute/references/fix-reader.md
 modes fix-reader all
 open  fix-reader * read skills/ground-rules/SKILL.md skills/procedures/scratch-copy.md
 
-bound fix-reader all read 3695
+bound fix-reader all read 3821
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
 #
@@ -120,9 +120,9 @@ open  grounder * 1-ground skills/ground/SKILL.md skills/ground-rules/SKILL.md sk
 open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/code-shape.md
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
-bound grounder all 1-ground 14552
-bound grounder all 3-slice  26173
-bound grounder all 4-emit   28973
+bound grounder all 1-ground 14535
+bound grounder all 3-slice  26156
+bound grounder all 4-emit   28956
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #

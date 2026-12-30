@@ -155,12 +155,12 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Altitude | the diff against the layer each piece belongs in | reads placement and naming, not behaviour — a correct line in the wrong layer passes every other lens |
 | Rules & Conventions *(where a project states rules worth a pass)* | the diff against the project's stated conventions and its gate | reads a rulebook rather than code |
 | Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) |
-| Attacker lens *(where the diff touches sign-in, permissions, money, deleting a person's work, or anything open to the network)* | the running change, as each kind of caller | the only lens that reports nothing but what a call got through |
-| User lens *(where the diff changes a screen or a command a person uses)* | the running change, as an impatient person | the only lens that judges the change by using it |
+| Attacker lens *(where the diff touches sign-in, permissions, money, deleting a person's work, or anything that answers calls from the network)* | the running change, as each kind of caller | the only lens that reports nothing but what a call got through |
+| User lens *(where the diff changes how a screen or a command a person uses behaves)* | the running change, as an impatient person | the only lens that judges the change by using it |
 | Comparing reader *(where the diff changes only colour, wording, assets or a mockup)* | each touched state, before and after | takes the place of the attacker and user lenses, and is the only reader that judges by looking |
 
 **The diff decides which of the last three rows is offered, never the brief's description of the change.** A diff
-that also touches behaviour takes the ordinary rows, and no comparing reader.
+that also touches behaviour takes the attacker and user rows by their own conditions, and no comparing reader.
 
 **Reuse, simplification, efficiency and altitude look mergeable and are not, and merging them spends
 the one thing N readers buy.** When three of them land on the same site by three different routes, that

@@ -27,6 +27,7 @@ Horizon: Wave 1 — the ready sub-issues B, C, D, one slice each
 - Epic branch: yes, per the issue — the W0 schema change leaves the branch half-migrated until B–D land; slices fork from and PR into it
 - Conflicts to merge-resolve: C & D both add a route to src/routes/registry.ts — neither owns it; a central list every slice registers in, so a structural cause as well as a merge order
 - Docs axis: epic, so the shared overview page is F's to write and B–D record ledger entries against it (off an epic this line names the one slice that owns it)
+- Scenarios at boundaries: end of phase 1 (after W1) — <each one, word for word>; close-out — none — <why>
 - Critical path: A → D → E → F
 
 ### Horizon — SLICE DEPTH (grounded against the tree as it stands right now)
@@ -40,7 +41,7 @@ Horizon: Wave 1 — the ready sub-issues B, C, D, one slice each
 - Do NOT touch: any UI under app/ (Wave 2 owns those)
 - Derives: reports/unimported.json — regenerated from the whole tree; report the delta, don't hand-edit
 - Brief: <2–5 sentences>
-- Verify: <acceptance + the guards the Test policy admits, none being a valid answer, incl. the reversal that proves an admitted guard, or the probe, fails pre-change>
+- Verify: <acceptance + the guards the Test policy admits, none being a valid answer, incl. the reversal that proves an admitted guard, or the probe, fails pre-change>; Scenario: <word for word from the issue> (or: none — <why>)
 - Gate: none — preflight + tests by name   (or: after this merges, on the epic tip — a foundational change, or the reach its own tests cannot cover, named)
 
 #### Sub-issue C — <title>   <!-- gate-anchor:enum-4:end -->
@@ -53,6 +54,7 @@ Horizon: Wave 1 — the ready sub-issues B, C, D, one slice each
 - Goal: let a user pick the retention window the W0 schema change made storable
 - Area: the settings UI
 - Why it comes after: it renders the field B adds, so its shape is not decided until B merges
+- Scenario: <word for word from the plan> (or: none — <why>)
 
 #### Leaf F — the epic's closing docs slice
 - Wave: 3   ·   Depends on: B–E
@@ -97,11 +99,12 @@ neither item's `Verify` was ever scored on its own.
 What you do write onto a live umbrella is the cycle's grounding:
 
 1. **Rewrite the umbrella body** into the live overview: the goal, the parallelization plan (waves, conflict
-   map, docs axis, critical path), **the remainder at shape depth** — each beyond-horizon item's goal, area,
-   depends-on and why-it-comes-after, exactly as the in-chat *Beyond the horizon* section above carries them —
-   and a **tracked checklist**, which GitHub renders as progress. **A checklist line carries a number only
-   where a sub-issue exists for it**: `- [ ] #<sub>` at the horizon, and a plain `- [ ] <title>` for a
-   beyond-horizon item, which indexes that item's entry in the remainder rather than replacing it.
+   map, docs axis, each boundary's scenarios or its reason for none, critical path), **the remainder at shape
+   depth** — each beyond-horizon item's goal, area, depends-on, why-it-comes-after, and its scenario or reason
+   where the plan gave one, exactly as the in-chat *Beyond the horizon* section above carries them — and a
+   **tracked checklist**, which GitHub renders as progress. **A checklist line carries a number only where a
+   sub-issue exists for it**: `- [ ] #<sub>` at the horizon, and a plain `- [ ] <title>` for a beyond-horizon
+   item, which indexes that item's entry in the remainder rather than replacing it.
 2. **Give each horizon leaf its number** — a checklist line the plan already carries takes its sub-issue as
    the horizon reaches it, carrying that slice's full brief: scope, do-not-touch, depends-on, skill-to-invoke,
    model hint, verify. **That is one number per leaf and never a number per piece of a leaf**, the leaf being

@@ -10,7 +10,7 @@ Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plu
   then; a run on its own reads one pointer more and works as before.
 - **Each writes down what it has** in one comment of its own on the umbrella, before it starts: pieces, areas,
   files, what joined and what you decided. They message each other directly where the host allows it, and the
-  comment is updated either way.
+  comment is updated either way. Where one goes silent, only you hand its work to the other.
 - **One of the two lands the release**: the one you name, or else the one already at work. It alone rewrites the
   umbrella body, runs every gate (one per wave, over both orchestrators' pieces) and closes out. They take turns
   on the epic branch, each hold carrying a time limit.

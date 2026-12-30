@@ -29,7 +29,7 @@ git_clean() {
   env -i PATH="$PATH" HOME="$COPY/home" GIT_CONFIG_NOSYSTEM=1 GIT_OBJECT_DIRECTORY="$OBJECTS" \
     git --git-dir="$COPY/git" "$@"
 } &&
-git_clean init -q --bare --template= &&
+git_clean init -q --bare --template= --object-format="$(git -C "$SRC" rev-parse --show-object-format)" &&
 git_clean read-tree "$SHA" &&
 git_clean --work-tree="$COPY/tree" checkout-index -a --prefix="$COPY/tree/" &&
 rm -rf "$COPY/git" &&
@@ -43,7 +43,7 @@ chmod 700 "$COPY/run" && echo "MADE" && find "$COPY/tree" -type l -exec ls -l {}
 
 **No `MADE` line means no copy**: tear down the path it printed, and run nothing. The files are read through a git
 directory of the copy's own, so none of the repository's hooks, filters or settings runs; a file kept outside git,
-as LFS does, arrives as its pointer.
+as LFS does, arrives as its pointer, and a partial clone missing the commit's files makes no copy.
 
 - **Keep the printed path and write it out in every later call**, since a shell variable may not survive one.
 - **Delete each symlink it lists whose target lies outside the copy's `tree`.**

@@ -52,9 +52,9 @@ open  implementer *      9-brief-wrong         skills/execute/references/impleme
 bound implementer all     1-2-before-first-edit 6660
 bound implementer all     3-build               14436
 bound implementer all     4-docs                20239
-bound implementer all     7-review              22185
-bound implementer all     8-hand-back           23752
-bound implementer all     9-brief-wrong         25750
+bound implementer all     7-review              22201
+bound implementer all     8-hand-back           23768
+bound implementer all     9-brief-wrong         25766
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -90,11 +90,11 @@ open  review-reader tests read skills/review/references/tests-lens.md skills/glo
 open  review-reader correctness,altitude,tests read skills/procedures/code-shape.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
-bound review-reader goal           read 4093
-bound review-reader correctness    read 8856
+bound review-reader goal           read 4109
+bound review-reader correctness    read 8872
 bound review-reader reuse          read 2802
 bound review-reader simplification read 2802
-bound review-reader efficiency     read 4093
+bound review-reader efficiency     read 4109
 bound review-reader altitude       read 7565
 bound review-reader rules          read 8065
 bound review-reader tests          read 8092
@@ -108,7 +108,7 @@ root  fix-reader skills/execute/references/fix-reader.md
 modes fix-reader all
 open  fix-reader * read skills/ground-rules/SKILL.md skills/procedures/scratch-copy.md
 
-bound fix-reader all read 3821
+bound fix-reader all read 3837
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
 #

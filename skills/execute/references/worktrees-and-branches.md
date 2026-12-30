@@ -295,7 +295,8 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   alone runs `gate`, which already selects every release unit that change reaches. **The close-out report
   names the tier that ran — `gate` or `fullGate` — why, and the reach the project's gate printed**, the
   release units or domains it selected; releasing any one unit stays the project's own mechanism. **Under
-  `"epicMerge": "squash"` that PR's title and body become the arc's one surviving commit message**
+  `"epicMerge": "squash"` that PR's title and body, then the squashed commits' `Assisted-by` trailers, become the arc's one
+  surviving commit message**
   (*Mechanics*), so write them as that.
 
   **The PR opens BEFORE the gate, and the rule that looks like it forbids that does not.** *Gate the
@@ -403,7 +404,8 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
     that check.
   - **The squash commit's message is the close-out PR's, passed explicitly — never the repository's squash
     setting.** `merge-pr` hands `gh pr merge` the PR's title with `(#<n>)` appended as the subject and the
-    PR's body as the body, so the one commit that survives says what the reviewed PR says; left to the
+    PR's body as the body, followed by each distinct `Assisted-by` trailer the squashed commits carry — the PR's
+    own body credits no AI — so the one commit that survives says what the reviewed PR says; left to the
     repository, GitHub's default setting concatenates every commit on the branch into that body, trailers
     included. **A PR whose title or body cannot be read falls back to `merge`**, like an epic tip that cannot
     be captured, since a squash whose message a remote setting decides is the defect this removes.

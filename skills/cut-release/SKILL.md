@@ -129,11 +129,8 @@ say you are asking because there is no precedent.
 
 ## 4. Merge it, and hand back a finished state
 
-⛔ **No AI attribution on anything this flow writes to GitHub in the maintainer's name** — this pass's commit
-message and its PR body name the configured git user alone: no trailer, line, footer or URL naming Claude, the
-assistant, the model, the harness, or the session. The named forms and the named artifacts are both instances
-rather than the extent, since an enumeration of either is satisfied by every member it omits, so leave out
-anything you cannot rule out.
+⛔ **This pass's commit ends with one `Assisted-by: <agent>:<model>` trailer, or none where
+`noAttribution` is `true`, and its PR body credits no AI** — `skills/ground-rules/SKILL.md`, rule 17.
 
 Push and open the PR against the base its route names, then **merge it with `merge-pr.sh`, run from the main
 checkout's directory** — `skills/procedures/worktree-helper.md` carries what that helper does, what it refuses

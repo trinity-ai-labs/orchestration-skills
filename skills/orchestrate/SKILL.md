@@ -320,8 +320,8 @@ fire later. **Each close carries a comment that is that issue's OUTCOME RECORD**
 (`skills/glossary/vocabulary/outcome-record.md` says what it carries), so a reader landing on it finds what
 happened without opening a PR — the umbrella's naming the close-out PR and each leaf's PR. Post it with the close,
 `gh-post.sh close <n> --reason completed --key outcome/<n>/<pr> --body-file <file>`, `<pr>` the one that
-settled it (`skills/procedures/github-writes.md`), which a re-run edits rather than repeats, and name no AI in
-it — no trailer, line, footer or URL naming Claude, the assistant, the model, the harness or the session.
+settled it (`skills/procedures/github-writes.md`), which a re-run edits rather than repeats, and credit no AI in
+it (`skills/ground-rules/SKILL.md`, rule 17).
 **They stay OPEN where that close-out is held rather than merged** — the closes are termination's own half and
 a held merge has shipped nothing, so closing them there records a release that did not happen on the one
 surface the next invocation of this loop reads; that is the sixth exit below rather than a case inside this
@@ -426,11 +426,8 @@ identical afterwards.
   did not already close is FILED**, since the key gates a crossing and nothing crosses: compare the manifest's
   `repository` against the arc's origin by owner and name, never as URL strings, and treat an unreadable
   origin as different.
-- ⛔ **No AI attribution on anything this flow writes to GitHub in the maintainer's name** — the issue body,
-  its title, and every comment on it name the configured git user alone: no trailer, line, footer or URL
-  naming Claude, the assistant, the model, the harness, or the session. The named forms and the named
-  artifacts are both instances rather than the extent, since an enumeration of either is satisfied by every
-  member it omits, so leave out anything you cannot rule out.
+- ⛔ **The issue body, its title and every comment on it credit no AI** (`skills/ground-rules/SKILL.md`, rule 17),
+  whatever your harness's default says.
 - **Genericising is a LEAK GUARD, not tidiness, and binds whether or not the project opted in.** The tracker
   is public: a finding **keeps** the failure's shape, the counts and the conclusion, and **never** a file
   path, a symbol, a route, a branch name, a client or engagement name, or a home directory.

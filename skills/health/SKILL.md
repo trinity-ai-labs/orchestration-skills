@@ -184,10 +184,8 @@ signal as the table names it, `Guidance: monolith`, `Missing tool: <signal>`, `C
 
 **Then refetch the body and confirm it is the markdown, not `@<file>`.**
 
-⛔ **No AI attribution on the issue** — its title, its body and anything written onto it name the configured
-git user alone: no trailer, line, footer or URL naming Claude, the assistant, the model, the harness, or the
-session. The named forms and the named places are both instances rather than the extent, since an
-enumeration of either is satisfied by every member it omits, so leave out anything you cannot rule out.
+⛔ **The issue's title, its body and anything written onto it credit no AI** (`skills/ground-rules/SKILL.md`, rule
+17), whatever your harness's default says.
 
 ## 4. Report and route
 

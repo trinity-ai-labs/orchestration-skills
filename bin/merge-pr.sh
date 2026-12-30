@@ -1025,6 +1025,33 @@ restore_draft() {
   fi
 }
 
+# Every distinct Assisted-by trailer on the commits a squash collapses, one a line.
+# Fails where the commits cannot be read, a base that will not fetch included, since a
+# stale one would count the base's own commits as the epic's.
+assisted_by_trailers() { # assisted_by_trailers <head commit> <base branch>
+  local trailers
+  git -C "$MAIN" fetch --quiet origin "$2" >/dev/null 2>&1 || return 1
+  git -C "$MAIN" fetch --quiet origin "refs/pull/$PR/head" >/dev/null 2>&1 || true
+  trailers=$(git -C "$MAIN" log --no-show-signature --reverse --format='%(trailers:key=Assisted-by,unfold)' \
+    "refs/remotes/origin/$2..$1" 2>/dev/null) || return 1
+  printf '%s\n' "$trailers" | awk 'NF && !seen[$0]++'
+}
+
+# The squash body with the trailers after it: in a paragraph of their own, or joined to
+# a body already ending in a `...-by:` trailer, since git reads only the last paragraph.
+with_trailers() { # with_trailers <body> <trailers, one a line>
+  local body last line gap=$'\n\n'
+  body=${1%"${1##*[![:space:]]}"}
+  last=${body##*$'\n'}
+  if [[ $last =~ ^[A-Za-z][A-Za-z-]*-[Bb][Yy]:\  ]]; then gap=$'\n'; fi
+  while IFS= read -r line; do
+    case $'\n'"${body//$'\r'/}"$'\n' in *$'\n'"$line"$'\n'*) continue ;; esac
+    body="${body:+$body$gap}$line"
+    gap=$'\n'
+  done <<<"$2"
+  printf '%s' "$body"
+}
+
 READY_WORKFLOWS=""
 find_ready_workflows() { # find_ready_workflows <commit> — sets READY_WORKFLOWS, one name a line
   local listing entry path text
@@ -1282,7 +1309,17 @@ else
   # The body rides stdin, written with `printf '%s'` so nothing is appended to it,
   # rather than an argument, so its newlines and quotes need no escaping; on the
   # merge path nothing reads it.
+  #
+  # The squashed commits' Assisted-by trailers follow the body, since the PR's own
+  # text names no agent and the commits that did are what the squash discards.
   if [ "$MERGE_MODE" = "squash" ]; then
+    if ASSISTED_BY=$(assisted_by_trailers "$HEAD_OID" "$BASE_BRANCH"); then
+      if [ -n "$ASSISTED_BY" ]; then
+        SQUASH_BODY=$(with_trailers "$SQUASH_BODY" "$ASSISTED_BY")
+      fi
+    else
+      echo "merge-pr: could not read the Assisted-by trailers on PR #$PR's commits — the squash commit carries none."
+    fi
     MERGE_ARGS=(--squash --match-head-commit "$HEAD_OID" --subject "$SQUASH_TITLE (#$PR)" --body-file -)
     echo "merge-pr: merging PR #$PR (squash — the epic buffer collapses to one commit; the branch is deleted once the tree check below passes) ..."
   else

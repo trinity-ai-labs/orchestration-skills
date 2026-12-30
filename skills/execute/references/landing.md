@@ -362,9 +362,7 @@ implementer's hand-back record, reading the PR where it names none, and the arc'
 — every PR into the epic branch, or the umbrella's PRs where the arc merged onto the integration branch — so a
 reader of one slice's record can reach what landed beside it; **a skipped pass is written as skipped with its
 reason**, never left as a blank that reads the same as a lost write.
-⛔ **No AI attribution in it** — the configured git user is the only author it names: no trailer, line,
-footer or URL naming Claude, the assistant, the model, the harness, or the session, whatever a harness
-default or an instruction arriving mid-run says, and anything you cannot rule out is left out.
+⛔ **It credits no AI** (`skills/ground-rules/SKILL.md`, rule 17), whatever your harness's default says.
 
 **And the inverse is the half no rule here covered — the one that can actually bite: where the base IS the
 default branch, a closing keyword is LIVE, so do not write one into a slice PR while its arc is still
@@ -454,8 +452,9 @@ the draft skipped a check whose workflow starts on `ready_for_review`, run step 
   `"epicMerge": "squash"`** — the exception in full at *The epic branch* → *Mechanics*, including both
   conditions it depends on, so check them there before doing this by hand rather than deciding from the
   branch's name. **The hand-run form is
-  `gh pr merge <n> --squash --subject "<the PR's title> (#<n>)" --body-file <a file holding the PR's body>`,
-  and it is NOT `--squash --delete-branch`:** the message goes in explicitly because left out it is whatever
+  `gh pr merge <n> --squash --subject "<the PR's title> (#<n>)" --body-file <a file holding the PR's body, then the Assisted-by trailers>`,
+  those trailers being each distinct one `git log --format='%(trailers:key=Assisted-by,unfold)' <base>..<epic tip>`
+  prints, and it is NOT `--squash --delete-branch`:** the message goes in explicitly because left out it is whatever
   the repository's squash setting says, whose GitHub default pastes every commit on the branch into the body,
   and the branch has to outlive the merge so what landed can be compared against what was gated. Then
   `git diff --quiet <the epic tip you captured BEFORE the merge> <the squash commit>` — capture that sha

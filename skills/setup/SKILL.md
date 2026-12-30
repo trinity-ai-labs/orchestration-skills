@@ -202,8 +202,8 @@ that has the config open can run it without doing a reconcile. **It reports and 
 because every such key ships with a working fallback and halting an arc over a value that has one costs more
 than it saves.
 
-⚠️ **A key absent on purpose is not a delta to fix.** `upstreamFindings`, `epicMerge`, `install` and
-`envFiles` are all omitted deliberately by projects that mean it, `fullGate` by every project whose `gate` is
+⚠️ **A key absent on purpose is not a delta to fix.** `upstreamFindings`, `noAttribution`, `epicMerge`,
+`install` and `envFiles` are all omitted deliberately by projects that mean it, `fullGate` by every project whose `gate` is
 the full suite, and `integrationBranch` is omitted honestly by a project nobody has confirmed a branch for.
 **The three `autoMerge*` keys are the same case reaching every project at once**, since each ships with a
 default and most projects declare none: `autoMergeOntoIntegration` and `autoMergeOntoEpic` default to `true`,
@@ -287,11 +287,12 @@ clone. **Never write the overrides file, or
 | `frameworkSkills` | `{skill, when}` per area, from the deps imported |
 | `briefConventions` | Pipeline-dispatch facts only — parallel-safety for concurrent gating, how `gate` and `preflight` relate, branch naming, what a PR targets, the order a contract-crossing change lands in. Coding conventions stay the agent guidance's: point at it and state only the gotchas that would cost a run. **Never re-teach how to read the routers and chapters** — every pass reads them itself |
 | `upstreamFindings` | **Consent, not a fact** — the third ask. `true` on an explicit yes, **omit** otherwise |
+| `noAttribution` | `true` only where the project's own rules ban AI attribution, its contributing guide or agent guidance saying so, or the maintainer does; **omit** otherwise, absence meaning each agent-written commit carries an `Assisted-by` trailer |
 | `integrationBranch` | The branch this project's work lands on — a literal name the maintainer confirms, never a pattern and never read off the default branch. **Omit** where they will not confirm one: absence keeps the older behaviour, and a guessed branch is the value here whose error is silent and durable, since every worktree of every later arc forks from it |
 | `bumpFiles` | Every file whose version string moves when a change ships — grounded from the repo, then confirmed as **complete**. **Omit** where nothing hand-edits a version: tag- or commit-derived versioning has tooling that owns it |
 | `changelog` | The one file a new section is prepended to, **or the directory a per-version file is created in** where the project keeps one changelog file per release. Not a member of `bumpFiles` — a different operation |
 | `docsPaths` | `{path, when}` per doc tree: where it lives, and what kind of change makes it stale |
-| `epicMerge` | History policy — **omit** unless the project wants one commit per arc, whose message is then the close-out PR's title and body. Note that without `integrationBranch` it does nothing wherever work lands on the default branch |
+| `epicMerge` | History policy — **omit** unless the project wants one commit per arc, whose message is then the close-out PR's title and body plus its commits' `Assisted-by` trailers. Note that without `integrationBranch` it does nothing wherever work lands on the default branch |
 
 **`sharedResources` is a claim Step 4 has to falsify, which is what fixes its shape.** Each entry is
 `{resource, isolatedBy}`: `resource` names the thing; `isolatedBy` names the project's mechanism *and the
@@ -428,7 +429,8 @@ Commit the config (and the queue scripts) and open a PR the way that repo normal
 per member, the manifest itself having no repo to land in. One exception, stated in the message:
 **the project has an install step**, so a bare worktree has no `node_modules` and every check in it fails in
 the shape of a code bug — commit that first config straight to the integration branch. A **zero-dependency**
-project is not covered.
+project is not covered. **Each commit here ends with one `Assisted-by: <agent>:<model>` trailer, or none where
+`noAttribution` is `true`, and the PR credits no AI** (`skills/ground-rules/SKILL.md`, rule 17).
 
 **A later CHANGE to a config is a different case, not a second exception.** The helper reads the
 **main checkout's working copy**, so such a slice cannot exercise its own change until it lands there, and

@@ -1,0 +1,7 @@
+The daily round, feeds and an animal's history
+
+The round lists the doses due today, ward by ward, and the staff record each
+as they give it. Feeds are logged and come out of the stock. Both can be
+recorded without a connection and are sent when it is back. The wall screen
+shows the round, an animal's medicines say when the next dose is due, and
+the staff can read everything that was done for an animal.

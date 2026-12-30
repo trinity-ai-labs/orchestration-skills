@@ -11,7 +11,7 @@
 # required one would be a gate nobody could run before pushing.
 #
 # What it enforces, and the failure each rule prevents:
-#   1. bin/*.sh and scripts/*.sh lint clean at their declared dialect.
+#   1. bin/*.sh, scripts/*.sh and scripts/review-fixture/*.sh lint clean at their declared dialect.
 #   2. both plugin manifests parse, carry their host's required fields, and
 #      agree on version (Claude Code and Codex each read their own).
 #   3. every skill has the frontmatter Claude Code dispatches on.
@@ -80,12 +80,12 @@ fi
 # --- 1. shell scripts lint at their declared dialect -------------------------
 
 sh_files=''
-for f in bin/*.sh scripts/*.sh; do
+for f in bin/*.sh scripts/*.sh scripts/review-fixture/*.sh; do
 	[ -f "$f" ] || continue
 	sh_files="$sh_files $f"
 done
 if [ -z "$sh_files" ]; then
-	fail "shellcheck: no scripts matched bin/*.sh or scripts/*.sh — this check scanned nothing"
+	fail "shellcheck: no scripts matched bin/*.sh, scripts/*.sh or scripts/review-fixture/*.sh — this check scanned nothing"
 elif shellcheck -S warning $sh_files; then
 	ok "shellcheck clean:$sh_files"
 else

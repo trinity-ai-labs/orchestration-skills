@@ -46,8 +46,9 @@ is a call of its own, and one that fails or cannot be done ends the run: report 
    **Open its pages only in a browser with a fresh profile, holding no login of the user's**, and open
    none where you have no such browser or where the page's own code calls a real service at a written-in address.
 
-8. **Stop each service by its pid and remove the copy, a failed or abandoned run included**: `rm -rf -- "<copy>"`
-   with the literal path. Then check nothing you started still runs and the repository's `git status --porcelain`
+8. **Stop each service by the exact pid you noted, never by a name or a pattern** (`pkill -f`, `killall`), which
+   ends every other run's service too. **Then remove the copy, a failed or abandoned run included**:
+   `rm -rf -- "<copy>"` with the literal path. Then check nothing you started still runs and the repository's `git status --porcelain`
    is as it was.
 
 **Where the user authorized a real key or database**, put that one in step 3 under the name they gave, and keep

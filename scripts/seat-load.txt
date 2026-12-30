@@ -72,8 +72,8 @@ open  dispatcher * 4-land        skills/execute/references/landing.md skills/pro
 bound dispatcher all 0-read-config 16853
 bound dispatcher all 1-set-up      22997
 bound dispatcher all 2-dispatch    35744
-bound dispatcher all 3-judge       46689
-bound dispatcher all 4-land        55660
+bound dispatcher all 3-judge       46709
+bound dispatcher all 4-land        55680
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -92,16 +92,16 @@ open  review-reader correctness,altitude,tests read skills/procedures/code-shape
 open  review-reader goal,correctness,efficiency,user,comparing read skills/procedures/running-a-change.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
-bound review-reader goal           read 3757
-bound review-reader correctness    read 8529
+bound review-reader goal           read 3777
+bound review-reader correctness    read 8549
 bound review-reader reuse          read 3222
 bound review-reader simplification read 3222
-bound review-reader efficiency     read 3757
+bound review-reader efficiency     read 3777
 bound review-reader altitude       read 7994
 bound review-reader rules          read 8556
 bound review-reader tests          read 8521
-bound review-reader user           read 4250
-bound review-reader comparing      read 3983
+bound review-reader user           read 4270
+bound review-reader comparing      read 4003
 
 # --- player — one scenario play, briefed by playing-a-scenario.md --------------
 #

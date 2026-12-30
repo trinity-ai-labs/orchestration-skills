@@ -67,8 +67,9 @@ suspect, and its owner fixes it.
 
 ## The user's words
 
-Pass them on verbatim, in quotation marks, with what was answered, never your reading of them. **Before anything
-that cannot be undone, ask the user yourself**: a relayed quote is not their yes.
+Pass them on verbatim, in quotation marks, with what was answered, never your reading of them. **Where
+their yes to something that cannot be undone reached you through the other, ask the user yourself**; what they told
+you directly needs no second asking.
 
 ## Shared things
 

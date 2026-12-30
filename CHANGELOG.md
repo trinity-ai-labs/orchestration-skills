@@ -14,8 +14,8 @@ Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plu
 - **One of the two lands the release**: the one you name, or else the one already at work. It alone rewrites the
   umbrella body, runs every gate (one per wave, over both orchestrators' pieces) and closes out. They take turns
   on the epic branch, each hold carrying a time limit.
-- **Your words are passed on verbatim**, and before anything that cannot be undone the one about to do it asks you
-  itself.
+- **Your words are passed on verbatim.** Where your yes to something that cannot be undone reached one of them only
+  through the other, it asks you itself; what you told it directly it does not ask again.
 - `skills/procedures/host-tools.md` says how to reach another of your sessions on Claude Code. On Codex that is not
   established, so there the umbrella's comments carry it.
 - **What it rests on:** two orchestrators on one release. Three or more is untried, and no run has followed this

@@ -147,5 +147,5 @@ open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/gl
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 
 bound orchestrate all 0-config    19663
-bound orchestrate all 1-ground    24498
-bound orchestrate all 3-reconcile 30322
+bound orchestrate all 1-ground    24508
+bound orchestrate all 3-reconcile 30332

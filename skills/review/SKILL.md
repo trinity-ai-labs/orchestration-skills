@@ -251,7 +251,7 @@ changes what the code does is a behavior change wearing a cleanup's clothes.
   layout rules** — a new file outside its layer's or its domain's folder, a test outside its subject's
   folder, a registration in a central list (a release unit or component registered by name included), an
   import between release units or pointing up a layer or otherwise the wrong way, shared code placed in the
-  core before a second consumer needs it, a test at the wrong seam, a test with no domain tag where its
+  core before a second consumer needs it (one the user has named counts), a test at the wrong seam, a test with no domain tag where its
   folder cannot say its domain or a tag nothing checks — except
   where the project offers no tag form or no folder-discovered form, which is setup debt `/pipeline:health`
   records once rather than a finding on each diff (`skills/procedures/code-shape.md` names the signals; the terms are

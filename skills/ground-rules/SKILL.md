@@ -174,7 +174,8 @@ the seats here, and a seat that learns to spawn something is one of them the day
 - **Dependencies point one way, down the layers and the project's declared layering**: a release unit never
   imports another, a component never imports another, nothing reaches into a sibling domain, and what two
   share moves down a layer — into a component first, the core only on a second consumer — never one importing
-  the other.
+  the other. **A consumer the user has named as coming counts as existing**, so shared code is placed for it
+  from the start rather than moved later; your own guess that one may come never counts.
 - **Prefer deep modules — much behaviour behind a small interface — and test at the seam a caller crosses, at
   the cheapest level that exercises it, since the interface is the test surface**: callers and tests cross the
   same interface, so a test that has to reach past it says the module is the wrong shape. A browser or

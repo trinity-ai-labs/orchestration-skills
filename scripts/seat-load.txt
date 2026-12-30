@@ -83,14 +83,13 @@ bound dispatcher all 4-land        55660
 # point for also open the steps ground rule 16 names.
 
 root  review-reader skills/review/SKILL.md
-modes review-reader goal correctness reuse simplification efficiency altitude rules tests attacker user comparing
+modes review-reader goal correctness reuse simplification efficiency altitude rules tests user comparing
 open  review-reader * read skills/ground-rules/SKILL.md
-open  review-reader attacker read skills/review/references/attacker-lens.md
 open  review-reader user read skills/review/references/user-lens.md
 open  review-reader comparing read skills/review/references/comparing-reader.md
 open  review-reader tests read skills/review/references/tests-lens.md skills/glossary/vocabulary/test-types.md
 open  review-reader correctness,altitude,tests read skills/procedures/code-shape.md
-open  review-reader goal,correctness,efficiency,attacker,user,comparing read skills/procedures/running-a-change.md
+open  review-reader goal,correctness,efficiency,user,comparing read skills/procedures/running-a-change.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
 bound review-reader goal           read 3757
@@ -101,9 +100,8 @@ bound review-reader efficiency     read 3757
 bound review-reader altitude       read 7994
 bound review-reader rules          read 8556
 bound review-reader tests          read 8521
-bound review-reader attacker       read 4124
 bound review-reader user           read 4250
-bound review-reader comparing      read 3992
+bound review-reader comparing      read 3983
 
 # --- player — one scenario play, briefed by playing-a-scenario.md --------------
 #

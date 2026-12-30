@@ -209,6 +209,8 @@ not what the issue *carries* (Step 3's *Surface*).
   so the Surface names the layer — release unit, component or core — and the domain every new file lands in,
   each test in its subject's folder — and a placement that widens the shared spine or the core, registers in
   a central list, or imports across release units (`skills/glossary/vocabulary/code-shape.md`) says so.
+  **A consumer the user has named counts as existing for that placement, and the body names it** — the umbrella's
+  where there is one — since no later pass reads the conversation it was said in.
 - **Writing about the repository that SHIPS these skills? Ground by the TREE's copy of these rules, not the
   installed one you are reading** — the tree is what the change ships. Read its steps there, `diff` where a
   rule looks wrong, take the tree's, and say which you used.

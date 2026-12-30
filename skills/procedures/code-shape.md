@@ -144,7 +144,7 @@ Stop at the first answer that places it.
 1. **Does the project's own guidance place it?** Yes → there.
 2. **Which layer, before which domain?** → code only one release unit needs stays in that release unit; a
    self-contained piece tested on its own goes in a component; new shared code goes in a component before the
-   core, and moves to the core only when a second component needs it — never a component importing another,
+   core, and moves to the core only when a second component needs it, a consumer the user has named counting as one — never a component importing another,
    and never a release unit importing another.
 3. **Which one domain's behaviour does it change?** → that domain's folder within that layer, beside the code
    there it most resembles.

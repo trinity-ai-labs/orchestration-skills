@@ -74,7 +74,8 @@ comment, so read **the verdict on its ticket in `done/`, not a shell's exit stat
   (`skills/execute/references/dispatcher.md`, *Gate mode*). Take the head with
   `gh pr view <n> --json headRefOid --jq .headRefOid`, and the checks through what `merge-pr` reads,
   `gh pr checks <n> --json name,state,bucket,workflow`, which carries check runs and commit statuses alike;
-  `gh pr checks` erroring `no checks reported` means none has registered yet. Whether a pending check ever
+  `gh pr checks` erroring `no checks reported` means none has registered yet. **A PR-less gate that
+  `gatePreference` places on CI is read by these same rules off its commit's check runs**, the call below. Whether a pending check ever
   started is read off `gh api --paginate repos/<o>/<r>/commits/<sha>/check-runs --jq '.check_runs[] |
   [.name, .status] | @tsv'`:
   - **Green: at least one check actually ran at that head and every check that ran passed** — a skipped
@@ -211,7 +212,9 @@ about the contract a test pins, and a grant made on one is refused by the gate i
 connects back to your grant.
 
 **A hand-back saying it is waiting on a background run has stalled**, by `skills/procedures/host-tools.md`'s
-detached-command row: read its worktree and branch, then finish the push and PR from that tree, or re-dispatch.
+detached-command row: resume that same agent, and only where your host cannot — it refuses the resume, or a
+workflow script started the agent — recover the slice from its worktree, both as
+`skills/execute/references/dispatching.md`'s completed-agent and refused-resume bullets say.
 
 **A hand-back report is evidence about its own half and hearsay about the other.** An implementer can tell you
 what it built; it cannot tell you what its counterpart now expects, because it never saw the counterpart. So
@@ -453,7 +456,8 @@ the last of them lands against the commit being merged. A single summary posted 
 rounds into one verdict and lose the part worth keeping, which is the evidence the diff was reasoned about
 rather than typed.
 
-If it needs changes, **dispatch a FRESH fix agent into that same worktree** (never a fork — it would inherit
+If it needs changes, and the stop on repeated rounds (`skills/execute/references/dispatching.md`) has not
+fired, **dispatch a FRESH fix agent into that same worktree** (never a fork — it would inherit
 your dispatcher conversation), **naming its model tier for THIS round rather than carrying the slice's** — a
 fix round is usually cheaper than the build it corrects, a few named seats with the wording already supplied,
 so the tier the slice was dispatched at is the wrong default and an unstated one hands the agent yours — but

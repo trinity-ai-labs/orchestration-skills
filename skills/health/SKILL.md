@@ -150,7 +150,7 @@ signal as the table names it, `Guidance: monolith`, `Missing tool: <signal>`, `C
   alternatives are a Wave 0 seam hoisted per arc (paid again each arc), or leaving it (a merge conflict on
   every wave that touches it).
 - **The recommendation for `Release-unit imports` and `Upward imports` is moving what is shared down a layer**
-  — into a component, the core on a second consumer — or a descriptor the other unit publishes; its
+  — into a component, the core on a second consumer, one the user has named counting — or a descriptor the other unit publishes; its
   alternatives are declaring the dependency in the layering (each change to one unit then reaches the other),
   or leaving it.
 - **The recommendation for a `Preflight: <what>` item, and for `Preflight cost`, is a preflight built from the

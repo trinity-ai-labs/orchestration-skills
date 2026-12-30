@@ -179,6 +179,8 @@ asks a reviewer to change anything.
   nobody has merged and caught later is its own task.
 - **Where the goal needs it, say so and say exactly where** — the file, the line, and what belongs
   there. It goes in this diff rather than in a list, and the caller is who puts it there.
+- **Compare a new surface — a page, a command, an endpoint, an event — with its siblings**, and report what
+  they all have that it lacks, since a missing state or check appears nowhere in the diff.
 - **A brief is a route to the goal, and a route can be wrong.** Where following it literally would miss
   the point, report that — with what you would do instead, or with what you would need.
 - **Where the slice carries no goal, say so and judge nothing against an inferred one.** A goal
@@ -190,6 +192,8 @@ asks a reviewer to change anything.
 - The change does what the brief actually asked, including the parts that are easy to skip.
 - Edge cases the happy path hides: empty collections, absent optional values, the first and last
   iteration, a failure partway through a multi-step write.
+- Boundary inputs — empty, zero, negative, oversized, malformed, repeated — traced through **every** parser and
+  entry point the diff touches, since one guarded door leaves the others open.
 - Error handling that swallows rather than surfaces — a `catch` that logs and continues past a
   condition the caller needed to know about.
 - **A test this diff adds or changes that cannot fail regardless of what the code under it does**
@@ -228,6 +232,7 @@ asks a reviewer to change anything.
 - Dead code: unused variables, unreachable branches, functions never called.
 - Over-defensive guards for states the surrounding code makes impossible.
 - Nested conditionals that flatten cleanly with early returns.
+- A consumer the user has named counts as a use or a caller here (`skills/ground-rules/SKILL.md`, rule 12).
 
 **Not observable behavior, though**, unless it is a correctness defect you can name. A "cleanup" that
 changes what the code does is a behavior change wearing a cleanup's clothes.
@@ -236,6 +241,8 @@ changes what the code does is a behavior change wearing a cleanup's clothes.
 
 - Repeated lookups or recomputation, work inside a loop that belongs outside it.
 - N+1 or per-item I/O that should be batched.
+- Unbounded data, a missing timeout, a retry without backoff, a missing concurrency limit, a leaked resource —
+  each looked for by name, since each passes on small input and fails under load.
 - Only where the win is real, and say what the win is. Never trade clarity for a micro-gain.
 
 #### Altitude
@@ -251,7 +258,7 @@ changes what the code does is a behavior change wearing a cleanup's clothes.
   layout rules** — a new file outside its layer's or its domain's folder, a test outside its subject's
   folder, a registration in a central list (a release unit or component registered by name included), an
   import between release units or pointing up a layer or otherwise the wrong way, shared code placed in the
-  core before a second consumer needs it, a test at the wrong seam, a test with no domain tag where its
+  core before a second consumer needs it (one the user has named counts), a test at the wrong seam, a test with no domain tag where its
   folder cannot say its domain or a tag nothing checks — except
   where the project offers no tag form or no folder-discovered form, which is setup debt `/pipeline:health`
   records once rather than a finding on each diff (`skills/procedures/code-shape.md` names the signals; the terms are
@@ -278,6 +285,8 @@ reads. Nor
 - **A line of guidance the diff adds or changes, held to that entry's guidance test** — placed where the
   test puts it, stated once, describing no code; a line added to a monolith without its topic moving out,
   or a `CLAUDE.md` the diff touches left holding content, is a finding.
+- **A flag or override the diff adds that makes a tool act as if a missing runtime or platform were there**
+  (`skills/ground-rules/SKILL.md`, rule 8), since every check behind it goes green without having run there.
 - What the project's own gate would say. **Read the gate's rules rather than running it — you were
   dispatched to produce a claim about this diff for the caller to test, so a gate run answers a different
   question, and your brief already carries what the caller ran and what came back** — and report the

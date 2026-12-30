@@ -104,7 +104,7 @@ jobs:
   gate:
     runs-on: [self-hosted, <label>]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: <install>
       - run: <preflight>
       - if: ${{ github.base_ref == '<integration branch>' }}
@@ -112,6 +112,8 @@ jobs:
       - if: ${{ contains(fromJSON('[<promotion bases>]'), github.base_ref) }}
         run: <fullGate>
 ```
+
+**Pin every action by commit SHA**, looked up as you draft (`skills/ground-rules/SKILL.md`, rule 15).
 
 **Choose the step by the PR's base, `github.base_ref`**: `gate` on a PR into the integration branch — the
 boundary — `fullGate` on a promotion PR, and the preflight alone on every other, a slice PR into an epic branch

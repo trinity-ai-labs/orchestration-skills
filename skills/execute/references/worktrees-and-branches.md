@@ -326,7 +326,7 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   own worktree yourself and read its exit status. **Under a remote gate (`skills/procedures/config-keys.md`,
   `gatePreference`) the close-out gate is that PR's own CI at its head** — nothing enqueued and nothing hand-run, the fix round's push re-running it — read, and fallen
   back from only where CI gives no answer, by `skills/execute/references/reviewing.md`, *Reading a gate
-  result*; a `fullGate` the boundary calls for still runs locally, as every `fullGate` this flow runs does.
+  result*; a `fullGate` the boundary calls for runs where that key's entry places a gate with no PR.
 
   **Then one check stands between that green gate and the merge — `autoMergeEpicCloseOut`
   (`skills/procedures/config-keys.md`), read here, after the gate and before the helper.**

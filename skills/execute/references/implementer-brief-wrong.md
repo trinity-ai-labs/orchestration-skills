@@ -24,7 +24,8 @@ stuck.** Your brief needs something that identifies a real thing — an id, a ke
 and it does not exist yet, or you cannot reach it. Nothing errors: a value of the right *shape* is accepted
 everywhere downstream, types satisfied, check green, PR clean. **That is precisely the failure** — a
 fabricated identifier records the wrong fact quietly, every guardrail confirming it. So never invent it:
-surface what you needed and why it was unavailable as rule 13 asks, carry on with what does not depend on it,
+surface what you needed — the tool, access, service or secret by name, never a secret's value, with one line of
+why — and why it was unavailable, as rule 13 asks, carry on with what does not depend on it,
 and hand back once nothing does.
 
 ⚠️ **Narrow in the same way: this covers an input naming a real thing you cannot obtain — not a decision you

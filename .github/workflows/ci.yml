@@ -26,7 +26,7 @@ jobs:
     name: the repo gate (PSScriptAnalyzer must lint here, not SKIP)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: the repo gate (scripts/check.sh)
         run: |
           set -euo pipefail
@@ -71,7 +71,7 @@ jobs:
     name: the helpers actually run on Windows, in both shells
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # `powershell`, not `pwsh`: Windows PowerShell 5.1 is what ships in-box and is
       # therefore the compatibility target these ports are written against. It is
@@ -170,7 +170,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # The one job that needs history.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { fetch-depth: 0 }
       - name: A shipped change must move the version
         # plugin.json sets `version`, so an installed plugin is PINNED to that

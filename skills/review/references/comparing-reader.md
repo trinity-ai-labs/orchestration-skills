@@ -1,13 +1,12 @@
 # Review — the comparing reader
 
-Reference for `skills/review/SKILL.md`, step 2: the brief of the one reader a change judged by looking gets. Its
-findings are advisory.
+Reference for `skills/review/SKILL.md`, step 2: the brief of the one reader a change judged by looking gets.
 
-**First check the diff is only looks** — colour, wording, assets or a mockup. A line that changes what happens on
+**First check the diff is only looks** — colour, spacing, wording, assets or a mockup. A line that changes what happens on
 an action, what is stored, or who sees what makes this the wrong reader: report that line first, so your caller
 sends the user lens, and the attacker lens where the surface is protected.
 
-**Show each touched state before and after**, from the base commit and from the head, one copy each made as
+**Show each touched state before and after**, from the merge-base SHA your brief names and from the head, one copy each made as
 `skills/procedures/running-a-change.md` says, with the same data, size and theme. Touched is every screen that uses
 what changed, not only the one the change was made for, and every state of it the diff reaches: hover, focus,
 disabled, error, empty, dark. Keep each pair of pictures outside the repository and outside the copies.

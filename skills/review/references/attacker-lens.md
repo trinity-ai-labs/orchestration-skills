@@ -1,6 +1,6 @@
 # Review — the attacker lens
 
-Reference for `skills/review/SKILL.md`, step 2: the attacker lens's brief. Its findings are advisory.
+Reference for `skills/review/SKILL.md`, step 2: the attacker lens's brief.
 
 **Get past this change, and report only what a call got through.** Every run is made as
 `skills/procedures/running-a-change.md` says; where that lets nothing run, report the calls you would have made as
@@ -21,7 +21,7 @@ not tried, never as findings.
 
 **A finding carries** the call, who made it, what came back, what it left behind, and its control. **It is serious
 where a caller read, changed or destroyed what the rule keeps from them, moved money, or acted as somebody else.**
-**On your third serious finding, stop and report at once with `STOP: three serious findings` as the first line**,
+**On your third serious finding, tear down, then report at once with `STOP: three serious findings` as the first line**,
 since a surface open in three places needs the user's decision and not a longer list.
 
 **End with** the table from step 1, each cell marked held, got through or not tried with why.

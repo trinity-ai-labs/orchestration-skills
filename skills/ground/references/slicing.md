@@ -110,7 +110,7 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
   - **Say in it whether this slice warrants its own `/pipeline:review` pass before it merges and why** — a slice
     that adds a test runs the tests lens, alone by default, on every branch type, and on an epic branch the rest
     of review runs at review checkpoints over the epic tip and at the close-out; the exceptions are a contract seam later slices
-    build on, security, auth, money, deleting a person's work, anything open to the network, data migration or
+    build on, security, auth, money, deleting a person's work, anything that answers calls from the network, data migration or
     anything irreversible, and substantial work on an arc with no
     epic branch. **With no epic branch, a slice changing a screen or a command runs the user lens, or the comparing
     reader where only its looks change**, no later review being there to use it. **It is a RECOMMENDATION the dispatcher may override with a reason of its own, which is why it

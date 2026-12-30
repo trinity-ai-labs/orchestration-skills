@@ -1,6 +1,6 @@
 # Review — the user lens
 
-Reference for `skills/review/SKILL.md`, step 2: the user lens's brief. Its findings are advisory.
+Reference for `skills/review/SKILL.md`, step 2: the user lens's brief.
 
 **Use this change the way an impatient person would, and report what went wrong for them.** Every run is made as
 `skills/procedures/running-a-change.md` says, over throwaway data you made up or the project seeds.
@@ -25,6 +25,6 @@ repository and outside the copy you remove, and list each path with the state it
 
 **A finding carries** the steps to repeat it, what the person expected, what happened, and its picture.
 
-**End with** every state walked and every one not walked, with why. **Where your host has no browser, call the
+**End with** every state walked and every one not walked, with why. **Where your host has no browser the steps allow, call the
 screen's own requests instead and name each state only a browser shows as not walked** — never infer from the
 markup how a screen looks or behaves.

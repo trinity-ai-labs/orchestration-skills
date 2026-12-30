@@ -71,9 +71,9 @@ open  dispatcher * 4-land        skills/execute/references/landing.md skills/pro
 
 bound dispatcher all 0-read-config 16828
 bound dispatcher all 1-set-up      22826
-bound dispatcher all 2-dispatch    35494
-bound dispatcher all 3-judge       44552
-bound dispatcher all 4-land        53478
+bound dispatcher all 2-dispatch    35528
+bound dispatcher all 3-judge       44586
+bound dispatcher all 4-land        53512
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -101,8 +101,8 @@ bound review-reader efficiency     read 3757
 bound review-reader altitude       read 7994
 bound review-reader rules          read 8556
 bound review-reader tests          read 8521
-bound review-reader attacker       read 4121
-bound review-reader user           read 4089
+bound review-reader attacker       read 4118
+bound review-reader user           read 4088
 bound review-reader comparing      read 3992
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
@@ -116,8 +116,8 @@ open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
 bound grounder all 1-ground 15009
-bound grounder all 3-slice  26682
-bound grounder all 4-emit   29482
+bound grounder all 3-slice  26684
+bound grounder all 4-emit   29484
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #

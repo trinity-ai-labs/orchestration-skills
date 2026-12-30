@@ -157,10 +157,12 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) |
 | Attacker lens *(where the diff touches sign-in, permissions, money, deleting a person's work, or anything that answers calls from the network)* | the running change, as each kind of caller | the only lens that reports nothing but what a call got through |
 | User lens *(where the diff changes how a screen or a command a person uses behaves)* | the running change, as an impatient person | the only lens that judges the change by using it |
-| Comparing reader *(where the diff changes only colour, wording, assets or a mockup)* | each touched state, before and after | takes the place of the attacker and user lenses, and is the only reader that judges by looking |
+| Comparing reader *(where the diff changes only how a screen looks — its colour, spacing, wording or assets — or is a mockup)* | each touched state, before and after | the only reader that judges by looking |
 
-**The diff decides which of the last three rows is offered, never the brief's description of the change.** A diff
-that also touches behaviour takes the attacker and user rows by their own conditions, and no comparing reader.
+**The diff decides which of the last three rows is offered, never the brief's description of the change, and one
+that is offered is dispatched** unless your brief scopes the pass to others, since no other row uses the change.
+A diff judged by looking gets the comparing reader in place of the attacker and user lenses; one that also touches
+behaviour takes those two by their own conditions, and no comparing reader.
 
 **Reuse, simplification, efficiency and altitude look mergeable and are not, and merging them spends
 the one thing N readers buy.** When three of them land on the same site by three different routes, that
@@ -310,7 +312,8 @@ Paste `skills/review/references/tests-lens.md` whole — it is this dimension's 
 #### Attacker lens, user lens, comparing reader
 
 Paste the one file that is this reader's brief, whole: `skills/review/references/attacker-lens.md`,
-`skills/review/references/user-lens.md` or `skills/review/references/comparing-reader.md`.
+`skills/review/references/user-lens.md` or `skills/review/references/comparing-reader.md`. The comparing reader's
+brief also carries the merge-base SHA of the PR's base and head, since the base branch's tip holds other work.
 
 ### The ceiling on every dimension
 
@@ -398,7 +401,8 @@ you have applied the correctness fix spends the edit twice.
 
 **An attacker report opening `STOP: three serious findings` stops the slice**: once every reader has reported,
 apply nothing, post as step 4 says, and put the three under your record's decisions needed as a question for the
-user, since three holes in one surface question its design rather than ask for three patches.
+user, since three holes in one surface question its design rather than ask for three patches. **Your record's
+verdict is blocked on that answer, and the merge waits for it.**
 
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a
 pile of them.** The test is *same site, different reasons*:

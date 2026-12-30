@@ -230,10 +230,10 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   the rest of review moves to the epic tip, at the review checkpoints you plan (*Review checkpoints*,
   `skills/execute/references/worktrees-and-branches.md`) and the close-out panel over the whole diff. A slice's
   full `/pipeline:review` pass over its PR before it merges is the exception, for a contract seam later slices
-  build on, for security, auth, money, deleting a person's work, anything open to the network, data migration or
+  build on, for security, auth, money, deleting a person's work, anything that answers calls from the network, data migration or
   anything irreversible, and for substantial work on an arc with
   no epic branch, where there is no epic tip to review. **There a slice changing a screen or a command also runs the
-  user lens, or the comparing reader where only its looks change**, and the brief names it. Say which in the brief, and record it as
+  user lens, or the comparing reader where only its looks change**, by the paste below. Say which in the brief, and record it as
   `skills/execute/references/reviewing.md` says, **your reason beside it where you went against the
   recommendation**; a slice arriving with none, you decide here. ⚠️ **Name the pipeline skill in the brief** —
   an improvised pass that FORKS its reviewers hands them the implementer's whole brief, *commit, push, open a
@@ -244,7 +244,9 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   brief carries no such line, and you never write one in their place.
 - **The handoff ordering — set by the review decision above.** Every slice commits in logical blocks as the work
   lands, pushes and opens a draft PR, and one running no pass then hands back. For the default paste *"Where
-  your slice adds a test, run `/pipeline:review` on your draft PR with its tests lens alone."* For a review
+  your slice adds a test, run `/pipeline:review` on your draft PR with its tests lens alone."* For a slice given the
+  user lens or the comparing reader, paste *"Run `/pipeline:review` on your draft PR scoped to `<the lens named>`,
+  and its tests lens where your slice adds a test."* For a review
   slice paste this, its `<formatter sentence>` by the `format` row — *"Run `<format>` in WRITE mode before each
   commit."* where the project declares one, and *"This project declares no `format`, so there is no formatter
   step."* where it declares none:

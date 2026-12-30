@@ -1,0 +1,6 @@
+Run the desk from the page
+
+The desk marks a report urgent, which puts it at the top while it is open,
+and hands a report to a colleague with a note. A manager sets how many days
+each kind of report is given, and switches off a person who has left, so
+they no longer see anything of the co-op's reports.

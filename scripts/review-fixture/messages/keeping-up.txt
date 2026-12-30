@@ -1,0 +1,6 @@
+Keep up with a report
+
+Residents correct a report or withdraw it with a reason, and the desk can
+correct one too; two people editing the same report do not overwrite each
+other. Anybody follows a report and sees what others do to it, and the page
+counts the reports they have not seen yet until they mark them as seen.

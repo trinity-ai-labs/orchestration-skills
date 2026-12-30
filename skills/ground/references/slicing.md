@@ -110,8 +110,9 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
   - **Say in it whether this slice warrants its own `/pipeline:review` pass before it merges and why** — a slice
     that adds a test runs the tests lens, alone by default, on every branch type, and on an epic branch the rest
     of review runs at review checkpoints over the epic tip and at the close-out; the exceptions are a contract seam later slices
-    build on, security, auth, data migration or anything irreversible, and substantial work on an arc with no
-    epic branch. **It is a RECOMMENDATION the dispatcher may override with a reason of its own, which is why it
+    build on, security, auth, money, deleting a person's work, anything that answers calls from the network, data migration or
+    anything irreversible, and substantial work on an arc with no
+    epic branch. **With no epic branch, a slice changing a screen or a command runs the UI/UX lens**, no later review being there to use it. **It is a RECOMMENDATION the dispatcher may override with a reason of its own, which is why it
     rides in this field rather than becoming a field of its own** — that seat holds the same facts about the
     wave it raises a tier on. **Write the *no* as explicitly as the *yes*, a one-liner being the clearest *no*
     there is**: a recommendation that only ever says yes is a default yes, which spends on every slice exactly
@@ -158,6 +159,9 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
 - **Verify** — what "done" looks like: the behavior, the guards the *Test policy*
   (`skills/procedures/code-shape.md`) admits, none being a valid answer, and the acceptance check — a probe in it
   running on demand (`skills/glossary/vocabulary/on-demand.md`).
+  - **The slice's scenario (`skills/glossary/vocabulary/scenario.md`) rides here word for word, or the plan's line
+    saying why it has none**. **You never write one**: an item carrying neither is a gap in the plan, reported on
+    the issue as `skills/ground-rules/SKILL.md` rule 13 asks, unless it is work judged by looking.
   - **For a slice that adds a check or fixes a bug, the bar includes proving that the guard the *Test policy*
     admitted, or the probe, fails against the PRE-change code — and names the specific reversal that proves it**: restore the old matcher and
     confirm the new fixture goes red, point the test's mock back at the old symbol, reverse the rename and
@@ -217,8 +221,10 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
 
   The first three need no line; a slice's line names one of the last two, or reads `Gate: none — preflight +
   tests by name`. **A gate runs ONCE, over the combined diff since the previous gate**, on the epic tip and
-  never on a slice's PR. `fullGate` stays at promotion and before a release, placed by
-  `skills/procedures/config-keys.md`, never here.
+  never on a slice's PR. **A boundary's scenarios sit where its gate does**, at a phase's last wave end and at the
+  close-out: carry them beside that boundary in the parallelization plan, never on a slice, and report a
+  boundary with neither a scenario nor a reason as the same gap. `fullGate` stays at promotion and before a
+  release, placed by `skills/procedures/config-keys.md`, never here.
 
 <!-- gate-anchor:enum-3:end -->
 

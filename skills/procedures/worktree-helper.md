@@ -123,9 +123,18 @@ on a different branch, or a different commit, than when it started: a close-out 
 checkout while another session switches it back mid-sync leaves the local base branch pointing at some
 other branch's merge commit, commits of unrelated work and all, while `origin/<branch>` advances
 independently; nothing is pushed, so there is no remote damage and no signal either, until the next
-worktree cut from that branch forks off a poisoned base. Treat any report that the checkout moved, or any
-local branch pointing somewhere you never merged, as a **stop**: re-point it at `origin/<branch>` and
-verify before anything else runs.
+worktree cut from that branch forks off a poisoned base. Treat any report that the checkout moved, unless the
+session that owns its moves (below) made the move, or any local branch pointing somewhere you never merged, as a
+**stop**: re-point it at `origin/<branch>` and verify before anything else runs.
+
+**Another session can OWN a checkout's moves — it is running the product from it, say, and a pull restarts a
+service — and then nobody else advances the branch that checkout stands on.** `merge-pr.sh --no-sync <n>` closes
+a PR out under that condition: every check before the merge and the same order, `origin` fetched and proven to
+carry the merge, and the local base left where it is, the `done` line saying how far behind and reporting a
+checkout its owner moved meanwhile, which exits `0`. It refuses a merge commit while the main checkout stands on
+the PR's own head branch, since deleting that branch would switch it. **The local base is then stale until its
+owner pulls**, so have the owner do it, and read `git -C <repo> rev-list --count <base>..origin/<base>` as `0`
+after a fetch, before anything is cut from it.
 
 ## The config it reads is the MAIN checkout's working copy, as a file on disk
 

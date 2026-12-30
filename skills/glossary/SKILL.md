@@ -74,6 +74,7 @@ ours to decide, so they go wrong by **drifting**: two copies worded differently,
 | promotion PR | `skills/glossary/vocabulary/promotion-pr.md` |
 | release unit | `skills/glossary/vocabulary/code-shape.md` |
 | review checkpoint | `skills/glossary/vocabulary/review-checkpoint.md` |
+| scenario — play, player, worked / did not work / could not be tried | `skills/glossary/vocabulary/scenario.md` |
 | setup debt | `skills/glossary/vocabulary/code-shape.md` |
 | test-type table | `skills/glossary/vocabulary/test-types.md` |
 | tip audit — cold, gives way, charged, environmental | `skills/glossary/vocabulary/tip-audit.md` |

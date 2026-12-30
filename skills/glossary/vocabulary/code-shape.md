@@ -12,7 +12,8 @@ Code sits in three **layers**, dependencies pointing down from the release unit 
 core:
 
 - The **core** is the shared code every release unit is built on — thin, and changed rarely and on purpose.
-  Code enters it only when a second component needs what one component holds.
+  Code enters it only when a second component needs what one component holds, a consumer the user has named
+  counting as one.
 - A **component** is a self-contained piece with its code and all of its tests — unit, integration, browser —
   in its own folder, tested on its own. It depends on the core and never on another component.
 - A **release unit** is what is versioned and shipped on its own: a thin assembly of components plus a shell.

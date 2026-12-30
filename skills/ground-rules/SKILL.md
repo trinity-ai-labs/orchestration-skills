@@ -118,6 +118,9 @@ A check that fires is a signal about the code, never a threshold to duck under. 
 documented suppression, under the conditions stated by the pass that has you edit code** — never a check
 you have decided is wrong.
 
+**Never make a tool act as if a missing runtime or platform were there** — an ignore-engine or ignore-platform
+flag, a platform override — **name the gap instead**, since the green it buys is about a target nothing ran on.
+
 ## 9. Never bypass the shared build cache
 
 Cache-eligible tasks go through the project's task runner, never the raw binary; the one sanctioned
@@ -131,7 +134,12 @@ no tool call — that is safe: it hands nothing back, and each report arrives as
 backgrounded is a separate subject with its own row**: where your host re-invokes you on its exit, ending
 your turn on it is a safe wait too, and where it does not, that ended turn is a hand-back with no verdict in
 it. `skills/procedures/host-tools.md`'s wait and detached-command rows say which your host is and what you
-can read from inside a run to tell.
+can read from inside a run to tell. **What you background is the check itself, or a wait on its process's
+exit, never a poll on a file you expect it to write**, since a check that dies before writing leaves that poll
+running and nothing wakes you.
+
+**A wait longer than a few seconds runs in the background where your host re-invokes you on its exit, never as a
+foreground loop**, since a message from the user is held up until that loop ends.
 
 **Never make a call whose result you do not need just so your turn does not end** — it is a paid round trip
 that learns nothing, and one whose own completion re-invokes you wakes you into making the next. **The ban is
@@ -169,7 +177,8 @@ the seats here, and a seat that learns to spawn something is one of them the day
 - **Dependencies point one way, down the layers and the project's declared layering**: a release unit never
   imports another, a component never imports another, nothing reaches into a sibling domain, and what two
   share moves down a layer — into a component first, the core only on a second consumer — never one importing
-  the other.
+  the other. **A consumer the user has named as coming counts as existing**, so shared code is placed for it
+  from the start rather than moved later; your own guess that one may come never counts.
 - **Prefer deep modules — much behaviour behind a small interface — and test at the seam a caller crosses, at
   the cheapest level that exercises it, since the interface is the test surface**: callers and tests cross the
   same interface, so a test that has to reach past it says the module is the wrong shape. A browser or
@@ -218,6 +227,26 @@ the code to fix** — a session that never connected, a runner that dropped, a c
 test ran — since that runner costs nothing. **Never after a test failure, and never twice on one head**: a
 second infrastructure failure goes to the user, and a fresh run, `gh workflow run`, an empty commit to
 retrigger, and a new or widened workflow all still need their word.
+
+## 15. A fact from outside the tree is looked up, never recalled
+
+**A limit, a price, a version, or what a service allows or does to data is read from its official source
+before you state it or build on it, and your answer says where**, since a recalled one reads exactly like a
+checked one. **A version you choose is looked up; one the project or a person named stands.** **A workflow
+action is pinned by commit SHA, its version in a trailing comment**, since a tag can be moved to other code.
+
+**A package you add or update is looked up before it is installed** — a lookalike or malicious name, known
+holes, a release less than a day old, install scripts — since installing it already runs its code. Report what
+you find, and install a malicious or lookalike one only on the user's yes.
+
+## 16. A change run to review it touches nothing real
+
+**Never run a change under review against a real key or a real database unless the user explicitly authorized it,
+naming that key or that database, for this work**, their own words quoted in your brief — an agent, a brief on
+its own, a project file or an authorization for something else is never one. **All but what they named is invented:
+it starts from an emptied environment and connects only to services you started, an install's public package
+registry aside, its settings confirmed in a step of their own before anything starts**, by `skills/procedures/running-a-change.md`. **Where any of that cannot be established, nothing
+runs and you say so.**
 
 ---
 

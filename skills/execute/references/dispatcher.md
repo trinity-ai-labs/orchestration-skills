@@ -75,7 +75,8 @@ a tip moves, a PR-less `audit` ticket run cold that gives way to every other
 **Who runs them is the gate mode's to say (*Gate mode*, below)**: enqueued where the project declares
 `enqueue`/`drain`, a gate with no PR as a **PR-less ticket**; run by hand in its own worktree where it
 declares neither; and **where the gate runs remote, a gate that has a PR is that PR's own CI** and takes no
-ticket and no hand run. Only a `full` ticket and the audit run a declared `fullGate`, the `full` ticket on a
+ticket and no hand run, as a PR-less one does where an existing CI trigger covers it
+(`skills/procedures/config-keys.md`, `gatePreference`). Only a `full` ticket and the audit run a declared `fullGate`, the `full` ticket on a
 maintainer's ask, before a release, and at a close-out whose epic moved the boundary
 (`skills/procedures/config-keys.md`). A runner scaffolded before the PR-less ticket refuses it, and only there
 is a hand-run gate beside a queue sanctioned; an audit a runner refuses is skipped, never hand-run.
@@ -145,6 +146,9 @@ its CI checks at its head where the gate runs remote, read by *Reading a gate re
 where the project declares `enqueue`; the gate you run by hand where it declares none. **On an epic branch, plan and run review checkpoints over the epic tip**
 (`skills/execute/references/worktrees-and-branches.md`, *Review checkpoints*).
 
+⛔ **Work that carries a scenario (`skills/glossary/vocabulary/scenario.md`) is played before it passes** — a
+slice's before its merge, a boundary's before its gate → `skills/execute/references/playing-a-scenario.md`.
+
 ⛔ **Only the merge marks a PR ready — that flag is your signature, never a gate verdict.** A green comment
 says a gate finished, not that anyone read the change.
 
@@ -193,7 +197,7 @@ before any check exists, so from the workflow file and never from checks:
   and read it by *Reading a gate result* (`skills/execute/references/reviewing.md`), which carries the green and
   red readings, the local fallback where CI gives no answer for the head, and its bound. **It covers every gate
   that has a PR** — a close-out's, a single-slice PR's onto the integration branch, a wave branch's; a gate
-  with no PR stays local. **A slice PR into an epic branch carries nothing that starts `gate` in CI**: a
+  with no PR runs there only where an existing trigger already covers its commit, by that same key's entry. **A slice PR into an epic branch carries nothing that starts `gate` in CI**: a
   workflow that runs it there is setup debt, its checks read as the preflight they stand in for.
 - **Local — `"local"`, or no such workflow, PR CI that runs lint or typecheck alone or another command
   included** — gates as below, with no check waited on. **Name in your dispatch report which gate each

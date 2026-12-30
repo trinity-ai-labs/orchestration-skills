@@ -9,9 +9,9 @@ description: >-
   were dispatched with says to run a review pass for the slice, and whenever you are asked to review,
   tighten, simplify or clean up a change that is already up as a PR. Dispatches one briefed reviewer
   per dimension over that diff — whether the slice's GOAL is met, plus correctness, reuse, simplification,
-  efficiency, altitude, whether each test the diff adds earns its place and a project's stated rules and
-  conventions — then weighs what they report, applies what it judges right, posts its findings onto the PR
-  as a review with one comment beside it per dimension it dispatched, and reports what it rejected.
+  efficiency, altitude, whether each test the diff adds earns its place, a project's stated rules and
+  conventions, and, where a screen or command changes, its UI and UX — then
+  weighs what they report, applies what it judges right, posts its findings onto the PR as a review with one comment beside it per dimension it dispatched, and reports what it rejected.
 ---
 
 # Review — the pass over your own open PR
@@ -30,7 +30,8 @@ caller that still holds the tree and the PR, so `skills/ground-rules/SKILL.md` r
 the floor under every brief you write: spawned FRESH, and dispatching nothing of its own.
 
 **You hold the tree and they hold nothing** — several agents editing one worktree is the collision
-this flow avoids everywhere else, so every reviewer reads and reports and **no reviewer edits**.
+this flow avoids everywhere else, so every reviewer reads and reports, **no reviewer edits**, and one that runs the
+change runs it in a copy of its own (`skills/ground-rules/SKILL.md`, rule 16), never in this tree.
 Which party does is the caller's shape: **a caller that writes code is the only one that edits this
 tree**, and **a caller that cannot — an epic's close-out caller cannot — leaves it unedited until the
 fix agent it dispatches writes, after this pass has already reported.** Either way the DECISION is
@@ -126,7 +127,8 @@ dispatches exactly those** — a slice's run of the tests lens alone is the comm
 default** — a host handed no model gives a reviewer the model YOU are running, which fans your own tier
 out once per dimension at a cost nobody chose. **A reader handed one dimension over one diff is
 standard-tier work**, whatever tier this slice is being built at; a dimension you judge genuinely hard on
-this diff you may still spawn higher, saying so in your report.
+this diff you may still spawn higher, saying so in your report. **A UI/UX lens that compares
+screenshots is top-tier work**, since what it reports rests on reading pictures.
 
 **A spawn your host REFUSES because too many agents are already running is a reader that has not gone out
 yet, never one that failed** — a wave's slices reach this step at about the same moment, so the host's
@@ -146,13 +148,19 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Reviewer | Reads | What makes its reading different |
 |---|---|---|
 | Goal and stragglers | the diff against the slice's goal, and the change's call sites tree-wide | measures completeness against an intent rather than quality against a standard, and is the one lens that reads outside the diff by default |
-| Correctness | the diff and the code it calls into | the only lens hunting failure, and the one that has to execute the code in its head |
+| Correctness | the diff and the code it calls into | the only lens hunting failure in the code itself, and the one that has to execute the code — for real where rule 16 lets it, in its head where not |
 | Reuse | the diff against the helpers, types and patterns already in the codebase | its evidence is mostly *outside* the diff, so it is the lens that comes back empty when it is not given room to search |
 | Simplification | the diff against itself | asks what could be deleted, which is the one question the author is worst placed to ask about their own work |
 | Efficiency | the diff's loops, lookups and I/O | the only lens with a quantity behind its verdict rather than a judgement |
 | Altitude | the diff against the layer each piece belongs in | reads placement and naming, not behaviour — a correct line in the wrong layer passes every other lens |
 | Rules & Conventions *(where a project states rules worth a pass)* | the diff against the project's stated conventions and its gate | reads a rulebook rather than code |
 | Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) |
+| UI/UX lens *(where the diff changes a screen or a command a person uses)* | the running change, walked as an impatient person, or each touched state before and after | the only lens that judges the change by using it or looking at it |
+
+**The diff decides whether the UI/UX lens is offered and which way it works, never the brief's description of the
+change, and where offered it is dispatched** unless your brief scopes the pass to others, since no other row uses
+the change. Where behaviour changes, it walks the change; where looks alone change — colour, spacing, wording,
+assets, a mockup — it compares each touched state before and after. A diff that does both is walked, not compared.
 
 **Reuse, simplification, efficiency and altitude look mergeable and are not, and merging them spends
 the one thing N readers buy.** When three of them land on the same site by three different routes, that
@@ -179,6 +187,8 @@ asks a reviewer to change anything.
   nobody has merged and caught later is its own task.
 - **Where the goal needs it, say so and say exactly where** — the file, the line, and what belongs
   there. It goes in this diff rather than in a list, and the caller is who puts it there.
+- **Compare a new surface — a page, a command, an endpoint, an event — with its siblings**, and report what
+  they all have that it lacks, since a missing state or check appears nowhere in the diff.
 - **A brief is a route to the goal, and a route can be wrong.** Where following it literally would miss
   the point, report that — with what you would do instead, or with what you would need.
 - **Where the slice carries no goal, say so and judge nothing against an inferred one.** A goal
@@ -190,18 +200,24 @@ asks a reviewer to change anything.
 - The change does what the brief actually asked, including the parts that are easy to skip.
 - Edge cases the happy path hides: empty collections, absent optional values, the first and last
   iteration, a failure partway through a multi-step write.
+- Boundary inputs — empty, zero, negative, oversized, malformed, repeated — traced through **every** parser and
+  entry point the diff touches, since one guarded door leaves the others open.
+- **Where the diff touches who may do what, sign-in, money, deleting a person's work or anything that answers calls
+  from the network, try to get through as somebody the rule does not admit** — by running it where rule 16 allows,
+  by reading where not — and pair each refusal with its control, the same call going through for somebody admitted.
 - Error handling that swallows rather than surfaces — a `catch` that logs and continues past a
   condition the caller needed to know about.
 - **A test this diff adds or changes that cannot fail regardless of what the code under it does**
   (`skills/procedures/code-shape.md`, *Test policy*) is not coverage: it passes on a broken change exactly as
   it passes on a correct one. Report it as a defect in the test, not as ground the diff has covered.
-- **A reversal is never yours to PERFORM and never yours to delegate.** Confirming that the fix's test fails
+- **A reversal is never yours to PERFORM in this tree and never yours to delegate.** Confirming that the fix's test fails
   against the pre-change code means mutating a tree your caller holds and your sibling readers are reading at
   this same moment, which is why your brief leaves you no command that moves or clears one — a bar set by this
   pass's own concurrency, and stricter than what a seat working alone in its own worktree is held to, where
   the same marked stash is sanctioned. You are also the last agent in your chain, so there is nobody to hand
   it to either (`skills/ground-rules/SKILL.md`, rule 2). **Ask the caller for the reversal the implementer
-  already ran** — the verification state your brief carries is where it lands — **or report in your finding
+  already ran** — the verification state your brief carries is where it lands — **or, where it says none was run,
+  run that one test by name with the change taken out of a copy of your own (rule 16), or report in your finding
   that none was run**, which is a finding rather than a gap in yours. ⚠️ **"Confirmed by reading the diff" is
   an UNRUN reversal and is reported as one**: a diff shows what the change did, never what the test does when
   the change is taken back out.
@@ -228,6 +244,7 @@ asks a reviewer to change anything.
 - Dead code: unused variables, unreachable branches, functions never called.
 - Over-defensive guards for states the surrounding code makes impossible.
 - Nested conditionals that flatten cleanly with early returns.
+- A consumer the user has named counts as a use or a caller here (`skills/ground-rules/SKILL.md`, rule 12).
 
 **Not observable behavior, though**, unless it is a correctness defect you can name. A "cleanup" that
 changes what the code does is a behavior change wearing a cleanup's clothes.
@@ -236,6 +253,8 @@ changes what the code does is a behavior change wearing a cleanup's clothes.
 
 - Repeated lookups or recomputation, work inside a loop that belongs outside it.
 - N+1 or per-item I/O that should be batched.
+- Unbounded data, a missing timeout, a retry without backoff, a missing concurrency limit, a leaked resource —
+  each looked for by name, since each passes on small input and fails under load.
 - Only where the win is real, and say what the win is. Never trade clarity for a micro-gain.
 
 #### Altitude
@@ -251,7 +270,7 @@ changes what the code does is a behavior change wearing a cleanup's clothes.
   layout rules** — a new file outside its layer's or its domain's folder, a test outside its subject's
   folder, a registration in a central list (a release unit or component registered by name included), an
   import between release units or pointing up a layer or otherwise the wrong way, shared code placed in the
-  core before a second consumer needs it, a test at the wrong seam, a test with no domain tag where its
+  core before a second consumer needs it (one the user has named counts), a test at the wrong seam, a test with no domain tag where its
   folder cannot say its domain or a tag nothing checks — except
   where the project offers no tag form or no folder-discovered form, which is setup debt `/pipeline:health`
   records once rather than a finding on each diff (`skills/procedures/code-shape.md` names the signals; the terms are
@@ -278,6 +297,8 @@ reads. Nor
 - **A line of guidance the diff adds or changes, held to that entry's guidance test** — placed where the
   test puts it, stated once, describing no code; a line added to a monolith without its topic moving out,
   or a `CLAUDE.md` the diff touches left holding content, is a finding.
+- **A flag or override the diff adds that makes a tool act as if a missing runtime or platform were there**
+  (`skills/ground-rules/SKILL.md`, rule 8), since every check behind it goes green without having run there.
 - What the project's own gate would say. **Read the gate's rules rather than running it — you were
   dispatched to produce a claim about this diff for the caller to test, so a gate run answers a different
   question, and your brief already carries what the caller ran and what came back** — and report the
@@ -288,6 +309,12 @@ reads. Nor
 #### Tests lens
 
 Paste `skills/review/references/tests-lens.md` whole — it is this dimension's brief.
+
+#### UI/UX lens
+
+Paste the one file for the way the diff calls for, whole: `skills/review/references/ui-ux-walk.md` where it is
+walked, `skills/review/references/ui-ux-compare.md` where it is compared, whose brief also carries the merge-base
+SHA of the PR's base and head, since the base branch's tip holds other work.
 
 ### The ceiling on every dimension
 
@@ -373,6 +400,9 @@ report clean and gets steadily tidier. Then work down: a correctness fix can int
 simplify, and a simplification can expose a correctness problem, so applying a simplification before
 you have applied the correctness fix spends the edit twice.
 
+**What the UI/UX lens lists under *For the user* goes under your record's decisions needed as it stands**, with its
+pictures' paths, since neither you nor the reader can answer it.
+
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a
 pile of them.** The test is *same site, different reasons*:
 
@@ -396,8 +426,8 @@ cause or revert that edit — never suppress the check.
 
 ⛔ **Never run a full-suite or whole-package test run.** The gate owns that, one run per boundary, every one
 of them the dispatcher's, a declared `fullGate` included — and running it here saturates the machine that run
-needs. Backgrounding a banned run does not make it allowed. **No reviewer runs one either**, which is why no
-brief you write names a test command.
+needs. Backgrounding a banned run does not make it allowed. **No reviewer runs one either, in this tree or in
+a copy**, so no brief you write names one except to ban it.
 
 ⛔ **Never end your turn on a check whose exit cannot wake you — a rule about checks and commands, and NOT
 about the reviewers you dispatched**, ALL of whom you wait on as this step opens by saying, since reading this
@@ -433,7 +463,7 @@ what that reviewer reported running, or that it reported none:
 
 **Findings (as reported)** — <finding> — <path>
 **Disposition** — Applied: <finding> — <reason> · Rejected: <finding> — <why> · Flagged out of scope: <finding> — <why> — <recommendation; alternatives>
-**Reviewer ran** — <what it reported running, or "reported none">
+**Reviewer ran** — <what it reported running, or "reported none"> · **Could not run** — <what, and why, or "none">
 ```
 
 ```sh
@@ -564,7 +594,7 @@ never an option that hands a sub-agent a worktree of its own.
 SHA where your brief named one — the diff, its one dimension, and WHAT YOU HAVE ALREADY RUN with what it
 returned — and none of the handoff imperatives**, since inheriting those imperatives is the whole of what made
 a fork dangerous and a fresh agent handed them by hand is a fork with extra steps. **That sixth item is what
-leaves a reader no reason to reach for a command of its own** — name the preflight and its result, the one
+leaves a reader no reason to repeat a command you ran** — name the preflight and its result, the one
 targeted test run — the project's `targetedTest` where declared, else single test files, each run singly — by
 what it ran and its result, and **whether the verify bar's reversal ran, by which mechanic, and what it
 showed** — since a reviewer handed no verification state has a live reason to go and establish some, and one
@@ -573,9 +603,8 @@ that one targeted test run. You write these briefs BEFORE this pass's own verify
 after you have applied findings, so there is no post-findings verification yet to hand down and none to
 promise. **Where no test file covers this change, and where no reversal was run, the brief says so in those
 words** — that is verification state too, and a line left out reads as an oversight rather than as an absence.
-**The reversal is the one item on that list a reviewer cannot go and establish for itself**, since performing
-one moves the tree and no reviewer here may, so a brief silent about it leaves the only seat that could
-confirm the bar with nothing to confirm it from.
+**Say it of the reversal above all**, since performing one in this tree moves it and no reviewer here may, so a
+brief silent about it sends a reader to rebuild in a copy what you already know.
 
 **That brief names ONE tree: every repository path in it is inside the assigned worktree or relative to
 it, and where an instruction genuinely needs the repository rather than a checkout it names the REF**,
@@ -594,10 +623,16 @@ pass leaves every other reader describing a change none of them was briefed on. 
 the deliverable positively rather than as a list of
 prohibitions**: you investigate, your deliverable is a report, and nothing else you do counts.
 
+**A reviewer may run the change where a run settles a point better than reading, and rule 16 of
+`skills/ground-rules/SKILL.md` binds it.** So every brief has the reviewer read that file first, and carries the head SHA to copy, the path of
+`skills/procedures/running-a-change.md`, and the user's authorization of a real key or database quoted word for
+word from your own brief, or the line *no real key or database is authorized* — never your summary of one, since a
+reviewer handed anything but the user's words refuses.
+
 **That positive frame has to reach the END OF THE CHAIN as well as the deliverable, or a budget
 written as the tools a reviewer may use reads as a limit on its own hands and leaves delegating them
 outside it** — so the brief says *you are the last agent here, and every finding you report is one you
-established yourself, by reading, grepping and running git*. A reviewer dispatches nothing: not a
+established yourself, by reading, grepping, running git, and running the change as rule 16 allows*. A reviewer dispatches nothing: not a
 fork, not a fresh agent, not a read-only searcher of its own. **One reader per dimension is the
 count this pass sized**, and a reviewer that fans out re-sizes it from inside, where nothing you do
 with the reports can weigh what its children actually read.
@@ -623,7 +658,7 @@ command would confirm and handed no verification state, reads the ban as a forma
 brief and what it costs: a reviewer that runs the gate saturates the machine the real gate needs,
 produces a green nobody reads, double-spends a run you have already paid for, and leaves the seat that
 runs the real gate — the dispatcher, at the boundary the plan places — sizing it against a run nobody told it about. **So every brief also asks the
-reviewer to report what it RAN** — the
+reviewer to report what it RAN, and what it could not run and why** — the
 commands behind its findings, at the granularity your own verification line carries — and you carry that
 per reviewer into your report, which is what makes a blank there a fact rather than a silence.
 

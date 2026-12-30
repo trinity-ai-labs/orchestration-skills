@@ -148,6 +148,9 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   way to see that the route is wrong. **Where the breakdown handed you no goal, write one and say that you
   did**; where you genuinely cannot, say that too, rather than leaving it to be inferred from the brief by the
   two parties downstream who then score that brief against itself.
+- **The slice's scenario, word for word, where its `Verify` carries one**
+  (`skills/glossary/vocabulary/scenario.md`), with one sentence beside it: *build to this; a fresh player tries
+  it after you hand back, and you do not*. Where it carries a reason for none, the brief says nothing.
 - **Scope + hard do-not-touch boundaries.** The other slices'/phases' core files this task must NOT edit.
   **And where the scope is an enumeration — the consumers, the call sites, the declarations of a chain — say
   in the brief that the list is a FLOOR on what the change must reach, while the fence stays the CEILING on
@@ -230,16 +233,23 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   the rest of review moves to the epic tip, at the review checkpoints you plan (*Review checkpoints*,
   `skills/execute/references/worktrees-and-branches.md`) and the close-out panel over the whole diff. A slice's
   full `/pipeline:review` pass over its PR before it merges is the exception, for a contract seam later slices
-  build on, for security, auth, data migration or anything irreversible, and for substantial work on an arc with
-  no epic branch, where there is no epic tip to review. Say which in the brief, and record it as
+  build on, for security, auth, money, deleting a person's work, anything that answers calls from the network, data migration or
+  anything irreversible, and for substantial work on an arc with
+  no epic branch, where there is no epic tip to review. **There a slice changing a screen or a command also runs the
+  UI/UX lens**, by the paste below. Say which in the brief, and record it as
   `skills/execute/references/reviewing.md` says, **your reason beside it where you went against the
   recommendation**; a slice arriving with none, you decide here. ⚠️ **Name the pipeline skill in the brief** —
   an improvised pass that FORKS its reviewers hands them the implementer's whole brief, *commit, push, open a
   PR, hand back* included, which they then execute; **the tell is the worktree rather than the hand-back**, so
   read `git log` on the branch for commits, a push or a PR its reviewers left before you read the report.
+- **What the user authorized for running the change** — where they named a real key or database for this work, quote
+  their words in the brief, and nowhere else is it one (`skills/ground-rules/SKILL.md`, rule 16); otherwise the
+  brief carries no such line, and you never write one in their place.
 - **The handoff ordering — set by the review decision above.** Every slice commits in logical blocks as the work
   lands, pushes and opens a draft PR, and one running no pass then hands back. For the default paste *"Where
-  your slice adds a test, run `/pipeline:review` on your draft PR with its tests lens alone."* For a review
+  your slice adds a test, run `/pipeline:review` on your draft PR with its tests lens alone."* For a slice given the
+  UI/UX lens, paste *"Run `/pipeline:review` on your draft PR scoped to its UI/UX lens,
+  and its tests lens where your slice adds a test."* For a review
   slice paste this, its `<formatter sentence>` by the `format` row — *"Run `<format>` in WRITE mode before each
   commit."* where the project declares one, and *"This project declares no `format`, so there is no formatter
   step."* where it declares none:
@@ -255,7 +265,8 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   whose report does — since one sentence carrying the second as an exception to the first lets a command
   pass as the exception. **Its long-check sentence carries both host branches**, the common case being a
   long preflight. **A notice that a slice stopped with background work of its own still
-  running is interim: read the slice as still working, never as handed back.**
+  running is interim: read the slice as still working, never as handed back** — unless that work is only a
+  sleep or a poll, the completed-agent bullet's stall below.
   **Its second paragraph is the wait on the slice's own sub-agents, written for a host that re-invokes an
   agent as each child reports, and it leads with that safe case** — where `skills/procedures/host-tools.md`
   does not give yours as an ended turn, put your host's blocking wait in its place, and **where it gives
@@ -263,7 +274,7 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   hand-back with nothing coming to re-invoke it, so the slice reports on what has landed and names the
   children still out.
 
-  > **End your turn only at the hand-back, or on a check whose exit will wake you.** **Where `skills/procedures/host-tools.md` says a backgrounded command's exit re-invokes you, run a long check with the shell tool's background flag and end your turn; its completion resumes you.** **Otherwise run every check and command in the FOREGROUND, raising the call's timeout to its limit**: there a command you started does not re-invoke you when it exits, so a turn you end on one IS your hand-back, with no verdict in it, and past the limit you detach it with `EXIT=` written into its own log and poll that log in this same turn, only where your host keeps a detached command alive (host-tools has the form).
+  > **End your turn only at the hand-back, or on a check whose exit will wake you.** **Where `skills/procedures/host-tools.md` says a backgrounded command's exit re-invokes you, run a long check with the shell tool's background flag — the check itself, never a poll on a file it should write — and end your turn; its completion resumes you.** **Otherwise run every check and command in the FOREGROUND, raising the call's timeout to its limit**: there a command you started does not re-invoke you when it exits, so a turn you end on one IS your hand-back, with no verdict in it, and past the limit you detach it with `EXIT=` written into its own log and poll that log in this same turn, only where your host keeps a detached command alive (host-tools has the form).
   >
   > **Sub-agents you spawned are a different case, and a safe one: their reports DO re-invoke you, so ending your turn with no tool call is how you wait on them** — it hands nothing back, and each report arrives as a new turn. **Never make a call whose result you do not need just so your turn does not end.** **Where this host gives you neither a re-invocation as each child reports nor a call that blocks until one does, do not wait silently — hand back on what has landed and name which children are still out.**
 - **The stash-before-the-tree-moves rule — it goes in EVERY brief**, since the wrong move — a bare
@@ -502,6 +513,8 @@ because the answer comes back on this tick. Each tick, snapshot what each agent 
   already stated nearby** (*A stop is not the safe default* above, and the INFRA-stall case below) **— never a
   stop and never a re-dispatch**: resume the SAME agent, since the tree's work is intact and only the
   hand-back is missing, and re-dispatching would discard a full build for a hand-back alone.
+  **A slice stopped with only a sleep or a poll of its own still alive is this case too, even where the notice
+  is interim**, since the check it watches may already be dead: resume it, saying to run the check itself.
   **A report reading `Review: PARKED` is the one this instrument reads instead of the tree**: that slice's
   review pass found its readers refused by the host's concurrent ceiling with none of its own left out, and
   its tree carries the FINISHED shape — commits past `$FP`, a remote branch, a draft PR — so the marker in
@@ -515,7 +528,7 @@ because the answer comes back on this tick. Each tick, snapshot what each agent 
   cannot fire on the nested sub-agent wait above, because that agent is LIVE, never reported COMPLETED** — the
   two are separated by agent STATE, never by what the tree looks like, since an uncommitted worktree with no
   remote branch is that wait's normal shape too.
-- **⛔ An agent your host REFUSES to resume leaves you no lever on the agent, so recover the SLICE from its
+- **⛔ An agent your host REFUSES to resume, or one a workflow script started, leaves you no lever on the agent, so recover the SLICE from its
   worktree — never from that agent's last report.** Read the state yourself: `git -C <wt> status`,
   `git -C <wt> log --oneline $FP..HEAD`, the stash entries carrying that slice's
   `pipeline-stash/<branch-leaf>/` marker, whether the branch is on the remote, and whether
@@ -537,8 +550,8 @@ because the answer comes back on this tick. Each tick, snapshot what each agent 
   stall costs one more tick, where resuming an agent mid-edit spends its run and leaves a correct agent
   indistinguishable from a diverging one. **The terminal step is the tick AFTER that message** — the same
   digest again, and either no answer or one naming a wait nothing will re-invoke, resumes it;
-  **a reported wait on a check or command it started is that shape by construction**, since it waits on a
-  process. **A slice you told to run `/pipeline:review` has a WINDOW where an unchanged digest is its
+  **a reported wait on a sleep, a poll or a file is that shape by construction**, and so is one on a command
+  whose exit cannot re-invoke it (`skills/procedures/host-tools.md`). **A slice you told to run `/pipeline:review` has a WINDOW where an unchanged digest is its
   specified state** — its brief freezes the tree from the moment its reviewers go out until the last report
   lands — so *my reviewers are out* is the answer that clears this tick, expiring at the next one rather than
   exempting the slice. **And an absent reading is checked against the instrument before it is treated as a
@@ -550,6 +563,13 @@ because the answer comes back on this tick. Each tick, snapshot what each agent 
   refused-resume bullet above recovers the slice instead. **That is the same preference the correction
   lever states above, and this is the case where it is least ambiguous** — nothing about the slice changed, so
   there is nothing a new agent could be told that the live one does not already know.
+- **⛔ Past three fix rounds on one slice, or at the same failure line twice, stop the slice** — no further
+  round and no resume until you have found the cause yourself, from the failure, the brief and the diff — since
+  another round on the same brief pays full price for the same result. Then correct the brief, re-cut the slice,
+  or take the fork to the user.
+- **A need a blocked slice reports — a tool, an access, a service, a secret — is yours to act on**: supply it, or
+  ask the user for what only they can give, then resume that agent, since a need nobody answers leaves the slice
+  blocked. A secret is set where the project reads it, never written into a message, a brief or a comment.
 
 Carry each agent's last-known on-scope file set into the next wakeup prompt, so a jump in surface area is
 obvious tick-over-tick. **Carry any live correction's expected value and its instrument beside it**, since the
@@ -640,6 +660,9 @@ way**. It is a one-shot pass, so the tick re-invokes it.
 - **Reconcile the local integration branch on every tick.** A dropped sync leaves it behind the remote and the
   next worktree forks off a stale HEAD. One anchored fast-forward, idempotent and near-instant:
   `git -C <main-checkout> fetch origin && git -C <main-checkout> pull --prune --ff-only`.
+  **While a session you can name owns that checkout's moves, run the `fetch` and not the `pull`**, which would
+  change files under it, and before the next cut confirm the owner has brought the base current
+  (`skills/execute/references/worktrees-and-branches.md`, invariant 2).
 - **Sweep for outstanding stashed work on the same tick:**
   ```sh
   git stash list --format='%gd %gs' | grep -F 'pipeline-stash/'

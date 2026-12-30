@@ -6,7 +6,7 @@ other slices, so the branch that now carries all of them **may** be carrying a t
 **A merge into an epic branch takes no integration gate** — a slice's, or the tick's merge of the integration
 branch — since the epic's own gates cover its combined diff: **each wave's end, and a slice a Gate line places, gate the
 epic tip in the epic worktree** — a PR-less ticket where the project has a queue, by hand where it has none,
-the worktree frozen to slice merges while that ticket is outstanding — and a red is searched among the merges
+neither where an existing CI trigger covers that commit (below), the worktree frozen to slice merges while that ticket is outstanding — and a red is searched among the merges
 since the previous gate and fixed on top; the close-out gates last (*The epic branch* → *Mechanics*).
 Every merge this check reads makes a real merge commit, so every one has a second parent — with the single
 exception the closing-merge paragraph below takes up, an epic → integration merge in a project that declared
@@ -19,8 +19,9 @@ git diff --name-only <merge-commit>^2 <merge-commit>
 
 **Non-empty ⇒ the merge produced content no gate has seen**, and the merged result needs ONE `gate` run —
 **enqueued** in a project whose runner takes the ticket, and run by hand where there is no queue or the runner
-refuses it (*Enqueue it rather than running it*, below) — **local whatever `gatePreference` says**, since the
-merged tree has no PR for CI to attach to. Exactly two things cause it: a
+refuses it (*Enqueue it rather than running it*, below) — **on this machine unless an
+existing CI trigger already covers that commit** (`skills/procedures/config-keys.md`, `gatePreference`), since
+the merged tree has no PR for CI to attach to. Exactly two things cause it: a
 **conflict resolution**, whose resolved tree is new content by definition; and a
 **sibling branch that merged in between**, where this branch was cut before it and gated without it — the
 parallel case the reasoning above is really about.
@@ -53,7 +54,8 @@ all of them. Run the project's own regenerator against the merged tip **in the t
 — cut one for this even where no gate follows — and never in the main checkout; commit what it writes where
 that tree is the epic worktree, and from a throwaway gate tree send the delta back as a fix instead, since
 nothing merges that branch. The breakdown names these per slice in its `Derives` field, so the list arrives
-with it rather than being reconstructed here.
+with it rather than being reconstructed here. **Then look for a migration number or a changelog line two
+slices both added**, since git can merge both without a conflict.
 
 **Gate the integrated whole in a tree only you write to, and that is never the main checkout** — in either
 gate mode, whether you run the gate or a runner does, since the main checkout is the one piece of shared
@@ -217,6 +219,13 @@ least-witnessed gate in the flow.
 Reference for `skills/execute/references/dispatcher.md`. **Read it before you merge a slice PR** — the steps
 have exactly one correct order, and syncing the local integration branch is the one nothing forces.
 
+**Before a merge that changes or relies on something another arc still in flight made, read that arc's diff or
+ask its owner, and say in your posted verdict which you did**, since each arc is green alone and only the pair
+breaks.
+
+**A PR whose work carries a scenario is merged, or held for a flag, only once an answer that lets it pass covers
+its head** (`skills/execute/references/playing-a-scenario.md`, *Act on the answer*).
+
 **One check stands in front of everything below, and it is a NEW step rather than a change to any of them:
 whether this merge is yours to make at all.** Take the key off the branch this PR TARGETS, which is what each
 key is named for (`skills/procedures/config-keys.md`): **`autoMergeOntoEpic`** where it targets an **epic
@@ -256,7 +265,8 @@ instruction handled like any other — `merge-pr.sh <pr-number>` runs completely
 this file applies unchanged from there. ⚠️ **A hold is unbounded, so treat the base as having MOVED when you
 come back to it**: `merge-pr.sh` checks mergeability and stops cleanly on a conflict, but a gate verdict
 older than the base it is now merging into is a verdict about a tree nobody holds, so re-gate before you
-merge where the integration branch has moved since that comment was last written — into an epic branch the
+merge where the integration branch has moved since that comment was last written, and where it carries a scenario
+merge that base in and play it again first — into an epic branch the
 close-out gate reads it instead.
 
 The steps below have exactly one correct order, and syncing the local integration branch is the one with
@@ -290,6 +300,15 @@ after it lands on a merged PR with no draft left to review, and the reasoning ha
 signature it explains. It's idempotent (a re-run finishes a half-done close-out) and it's the reason a
 hand-run sync can't get dropped: don't split these steps back out by hand unless the helper can't handle a
 case.
+
+**Another session owning the checkout's moves is a case it handles: `merge-pr.sh --no-sync <pr-number>`** runs
+every check before the merge, in the same order, and leaves the local base unmoved. **Pass it only where you can
+name that owner and the checkout it holds is standing on this PR's base, or on its head**, where the flag
+refuses rather than let the merge switch it. Anywhere else the ordinary sync never touches that checkout and
+skipping it only leaves a stale base behind; where that run exits `1` because the owner moved the checkout
+meanwhile, the PR is merged, so confirm the base is synced rather than re-running. **Your merge report names the
+owner and says the local base was left behind**, and nothing is cut from that base until the owner has pulled it
+(`skills/execute/references/worktrees-and-branches.md`, invariant 2).
 
 **Of the steps below, the one the helper cannot do is closing the issues the work resolved — and it is the one
 that silently goes missing.** `merge-pr.sh` knows the PR, not which issues it settled — and whether GitHub
@@ -453,7 +472,8 @@ the draft skipped a check whose workflow starts on `ready_for_review`, run step 
    `git -C <main-checkout> fetch origin` then `git -C <main-checkout> branch -f <base> origin/<base>` — for
    the reason the shared-main-checkout hazard gives: switching a checkout other sessions share is what
    corrupted a release branch. When the base **is** the checked-out branch there is nothing to switch, so:
-   `git -C <main-checkout> pull --prune --ff-only`. ⚠️ Do NOT hand-run the old
+   `git -C <main-checkout> pull --prune --ff-only` — unless a named session owns that checkout's moves, when you
+   only `fetch` and report the base as left behind, as `--no-sync` does. ⚠️ Do NOT hand-run the old
    `git checkout <integration> && git pull` form: with no `-C` anchor it assumes your shell is in the main
    checkout, but the dispatcher's cwd is usually inside a worktree — there `git checkout <integration>` fails
    with `already used by worktree at …`, and the `&&` swallows the `git pull` so the sync silently never

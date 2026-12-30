@@ -50,7 +50,9 @@ you):
    equality:** after the fetch, `git -C <repo> rev-list --count <base>..origin/<base>` answers *how far behind
    is the base I just forked from*, which is the question this invariant is actually asking, and anything but
    `0` is the same STOP. Equality cannot answer it, because it compares two refs that go stale together; the
-   count is checkable where equality is not. **The fetch is a step rather than an assumption because the rule
+   count is checkable where equality is not. **Where the base is behind because another session owns the moves of
+   the checkout standing on it** (`merge-pr.sh --no-sync`, or a tick that only fetched), ask that owner to pull
+   and re-read the count before you cut, never pull it yourself. **The fetch is a step rather than an assumption because the rule
    reads as though it had already gone to the remote** — *compare against `origin/<base>`* names one, and
    nothing in that phrase says the cache behind it is cold. **And the cost does not stop at the dispatch**:
    the same unfetched checkout is then read for facts about the project, where a stale working copy is
@@ -222,7 +224,8 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   **Resolve a conflicted tick before you walk away** — resolve, commit, push.
   **The seat holding the merges already writes here — the conflicted tick above, a merge-reconcile commit, a
   regenerated derived artifact — and a review checkpoint or the close-out panel adds the one DISPATCHED
-  writer: the fix agent its findings send in** (*Review checkpoints*). **Every one of them commits and pushes
+  writer: the fix agent its findings, or a boundary's scenario that did not work, send in** (*Review
+  checkpoints*). **Every one of them commits and pushes
   before walking away**, which is the whole of what this bullet asks, and no fresh worktree is cut for
   any of them.
 - **A module-resolution failure in the epic worktree is a stale install until proven otherwise, not a defect
@@ -270,22 +273,30 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
 - **A change to `.agents/worktree.json` has its config-read window end at THIS branch's close-out, not at the
   slice merge inside it.** That merge is not where the helper's lookup lands, so every worktree the arc cuts
   afterwards is provisioned the old way and you hand-apply. *Worktree creation* is the authoritative copy.
+- **Where the phase map puts scenarios at a phase's end, play them on the epic tip once that phase's last wave has
+  merged** — before that wave's gate, and before the next phase's first slice forks, the last phase's being left to the close-out
+  (`skills/execute/references/playing-a-scenario.md`). One that did not work goes to one fix agent in the epic
+  worktree, as a checkpoint's findings do; while one waits on the user, cut only slices that do not depend on that
+  phase. **On an arc merging as it goes, play each phase's on the integration tip, the last one's included**, in a
+  throwaway tree cut from it (`skills/execute/references/landing.md`), and land a fix as a slice of its own.
 - **Close-out is one gate plus one ordinary PR, and the ledger has to be empty before its panel runs** (*Docs
   land at the end*). Once the last slice merges, merge the integration branch into the epic one final time
   **in the epic's own worktree**, then **open the epic → integration PR as a DRAFT where no review checkpoint
   has opened it, run one full `/pipeline:review` panel against its whole diff, land any fix round it earns,
-  and only THEN enqueue the gate against it — in that order**, naming the epic worktree as the ticket's
-  worktree. **The close-out gate is `gate` over the epic's combined diff against the integration branch** — a
-  split gate's union of every domain the epic touched, its changed files diffed by that gate
-  (`skills/procedures/code-shape.md`, *The shape of a split gate*) — **or, where that diff moves the boundary
-  (`skills/glossary/vocabulary/code-shape.md`), one `fullGate` run in its place, as a `full` ticket**, since
-  it covers everything `gate` would run. **For a structure-selected gate only a change to its selection
-  machinery moves the boundary** — the gate itself, the manifests' discovery, the exception list and its
-  checks, the toolchain or a lockfile — and a change to shared code or the core alone runs `gate`, which
-  already selects every release unit that change reaches. **The close-out report names the tier that ran —
-  `gate` or `fullGate` — why, and the reach the project's gate printed**, the release units or domains it
-  selected; releasing any one unit stays the project's own mechanism. **Under `"epicMerge": "squash"` that PR's title and body become the
-  arc's one surviving commit message** (*Mechanics*), so write them as that.
+  play the close-out's scenarios where the phase map puts any there
+  (`skills/execute/references/playing-a-scenario.md`), and only THEN enqueue the gate against it — in that
+  order**, naming the epic worktree as the ticket's worktree. **The close-out gate is `gate` over the epic's
+  combined diff against the integration branch** — a split gate's union of every domain the epic touched, its
+  changed files diffed by that gate (`skills/procedures/code-shape.md`, *The shape of a split gate*) — **or,
+  where that diff moves the boundary (`skills/glossary/vocabulary/code-shape.md`), one `fullGate` run in its
+  place, as a `full` ticket**, since it covers everything `gate` would run. **For a structure-selected gate
+  only a change to its selection machinery moves the boundary** — the gate itself, the manifests' discovery,
+  the exception list and its checks, the toolchain or a lockfile — and a change to shared code or the core
+  alone runs `gate`, which already selects every release unit that change reaches. **The close-out report
+  names the tier that ran — `gate` or `fullGate` — why, and the reach the project's gate printed**, the
+  release units or domains it selected; releasing any one unit stays the project's own mechanism. **Under
+  `"epicMerge": "squash"` that PR's title and body become the arc's one surviving commit message**
+  (*Mechanics*), so write them as that.
 
   **The PR opens BEFORE the gate, and the rule that looks like it forbids that does not.** *Gate the
   integrated whole* states its precondition over the **merge**: a draft PR puts nothing on the shared branch,
@@ -324,7 +335,7 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   own worktree yourself and read its exit status. **Under a remote gate (`skills/procedures/config-keys.md`,
   `gatePreference`) the close-out gate is that PR's own CI at its head** — nothing enqueued and nothing hand-run, the fix round's push re-running it — read, and fallen
   back from only where CI gives no answer, by `skills/execute/references/reviewing.md`, *Reading a gate
-  result*; a `fullGate` the boundary calls for still runs locally, as every `fullGate` this flow runs does.
+  result*; a `fullGate` the boundary calls for runs where that key's entry places a gate with no PR.
 
   **Then one check stands between that green gate and the merge — `autoMergeEpicCloseOut`
   (`skills/procedures/config-keys.md`), read here, after the gate and before the helper.**
@@ -336,26 +347,26 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   **Where it is `true`**, merge it with `merge-pr.sh` like any other — the one PR with no implementer behind it,
   so no hand-back to promote. **Where it is held**, post **one comment** on the close-out PR, keyed
   `merge-held/<pr>` as *Merge & cleanup*'s is, saying the pipeline is satisfied — ledger empty, panel review
-  landed, any fix round in, gate green — and that `autoMergeEpicCloseOut`, with the value it resolved to
-  (*absent → `false` → held*), is holding the merge, and stop there.
-  ⛔ **That PR stays a DRAFT: never call `gh pr ready` on it and never call `merge-pr.sh`**, the ready flip
-  happening only inside the run that merges precisely so a PR can never sit around wearing a review it has outgrown
-  (*Merge & cleanup*). Nothing after the merge runs either — the epic worktree stays up, the epic branch
-  stays, the local integration branch is not synced, and the arc's issues stay open. **Say in your own report
-  which PR is held and what approving it takes**, the comment being on a draft nobody is watching. The arc is
-  not finished and says so: a close-out whose merge has not happened is not green, so the loop's termination
-  check is unsatisfied.
-  ⚠️ **One item on that list is NOT benign, and it is the `transient-red/<epic-slug>` marker**: left standing
-  it relaxes the next unrelated slice's compile check for as long as the hold lasts (*Deleting the epic
-  branch*), and a hold is unbounded — so on a knowingly-red epic, delete the marker when you post the holding
-  comment rather than at the merge, and cut it again if the window has to reopen.
-  ⚠️ **And re-run the close-out cadence when the approval finally arrives, before you invoke the helper.**
-  `merge-pr.sh <n>` then runs completely unmodified, squash and all where the project declared one — but under
-  `"epicMerge": "squash"` it compares the epic tip against the squash commit's tree and refuses to delete the
-  branch when they differ (*Mechanics*), and those trees are equal only while the epic still contains
-  everything the integration branch has. A hold of any length is exactly the window in which that stops being
-  true, so merge the integration branch into the epic one more time, re-gate, and only then merge — which is
-  the same ordering *Gate the integrated whole* already asks for, arriving late.
+  landed, any fix round in, each scenario played, gate green — and that `autoMergeEpicCloseOut`, with the
+  value it resolved to (*absent → `false` → held*), is holding the merge, and stop there. ⛔ **That PR stays a
+  DRAFT: never call `gh pr ready` on it and never call `merge-pr.sh`**, the ready flip happening only inside
+  the run that merges precisely so a PR can never sit around wearing a review it has outgrown (*Merge &
+  cleanup*). Nothing after the merge runs either — the epic worktree stays up, the epic branch stays, the
+  local integration branch is not synced, and the arc's issues stay open. **Say in your own report which PR is
+  held and what approving it takes**, the comment being on a draft nobody is watching. The arc is not finished
+  and says so: a close-out whose merge has not happened is not green, so the loop's termination check is
+  unsatisfied. ⚠️ **One item on that list is NOT benign, and it is the `transient-red/<epic-slug>` marker**:
+  left standing it relaxes the next unrelated slice's compile check for as long as the hold lasts (*Deleting
+  the epic branch*), and a hold is unbounded — so on a knowingly-red epic, delete the marker when you post the
+  holding comment rather than at the merge, and cut it again if the window has to reopen. ⚠️ **And re-run the
+  close-out cadence when the approval finally arrives, before you invoke the helper.** `merge-pr.sh <n>` then
+  runs completely unmodified, squash and all where the project declared one — but under `"epicMerge":
+  "squash"` it compares the epic tip against the squash commit's tree and refuses to delete the branch when
+  they differ (*Mechanics*), and those trees are equal only while the epic still contains everything the
+  integration branch has. A hold of any length is exactly the window in which that stops being true, so merge
+  the integration branch into the epic one more time, play its scenarios again where that merge brought in
+  more than tests or docs, re-gate, and only then merge — which is the same ordering *Gate the integrated
+  whole* already asks for, arriving late.
 - **This closing merge is the ONE merge a project may collapse, and it is an option a project declares — never
   a judgement anyone makes at merge time.** Every other merge here is a real merge commit with no opt-out. A
   project on a long-lived release branch may prefer one commit per arc for this scaffolding branch, and says

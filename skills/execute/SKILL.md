@@ -106,7 +106,8 @@ you get stuck, or your dispatcher writes to you, open
    (`skills/glossary/vocabulary/hand-back-record.md`), which names that comment's address —
    `skills/execute/references/implementer-hand-back.md` lists what goes where.
    ⛔ **Never end your turn on a check or command whose exit cannot wake you** — where your host re-invokes
-   you on a backgrounded command's exit, background a long check and end your turn; elsewhere that ended turn
+   you on a backgrounded command's exit, background the long check itself, never a poll on a file it should
+   write, and end your turn; elsewhere that ended turn
    is your hand-back with no verdict in it, so the check runs in the foreground, its call's timeout raised to
    the limit (`skills/procedures/host-tools.md` has the detach-and-poll fallback). A sub-agent you spawned is
    the safe case — its report re-invokes you (`skills/execute/references/implementer-review.md`).

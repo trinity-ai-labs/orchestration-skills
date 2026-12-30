@@ -2,6 +2,44 @@
 
 Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, which must agree — the repo's gate fails when they do not. Because that field is set, an installed plugin only picks up changes when it **changes** — pushing to `main` alone ships nothing. CI enforces the bump.
 
+## 5.34.0
+
+- **Review uses the change, not only reads it.** Where a diff changes a screen or a command a person uses,
+  `/pipeline:review` offers a **UI/UX lens**: where behaviour changes it walks the change as an impatient person
+  would (twice, two windows, halfway, a bad connection, narrow, keyboard only), and where only looks change it
+  compares each touched state before and after. With no epic branch it runs on the slice itself.
+- **Correctness tries to get through** where a diff touches who may do what, sign-in, money, deleting a person's
+  work or anything that answers calls from the network, pairing each refusal with its control. It also traces
+  boundary inputs through every entry point, efficiency looks for unbounded data, missing timeouts and leaks by
+  name, the goal reader compares a new surface with its siblings, and each reviewer reports what it could not run.
+- **A change run to review it touches nothing real.** No real key or database unless you authorized that one by
+  name; it runs in a copy, from an emptied environment, its settings checked before anything starts (new ground
+  rule 16 and `skills/procedures/running-a-change.md`).
+- **Scenarios.** A plan may give a slice or a boundary a scenario: where a person starts, what they do, what
+  they should see. A fresh agent plays it against a release build before the work passes and answers *worked*,
+  *did not work* or *could not be tried*; the last holds the work until you supply what was missing, try it, or
+  let it through. Most work has none.
+- **Stalls and blocks surface sooner.** A slice stops after three fix rounds or the same failure twice; a
+  blocked agent names the tool, access, service or secret it needs; a background wait is on the check itself,
+  never a poll on its output; and an agent left waiting on a sleep or a poll is resumed.
+- **Honest results.** A hand-back says what is not proven; no tool is told a missing runtime or platform is
+  there; limits, prices, versions and packages are looked up and workflow actions pinned by commit SHA (new
+  ground rule 15).
+- **`merge-pr --no-sync`** closes a PR out without advancing the local base branch, for when another session
+  owns the moves of the checkout standing on it. It is refused where a merge commit would switch the main
+  checkout off the PR's head branch.
+- **A gate with no PR can run on your CI** where a trigger you already have runs that gate's command at that
+  commit, except on local CI; otherwise it runs on this machine, one at a time.
+- **A consumer you have named counts as existing** when shared code is placed. Before a merge that leans on
+  another arc still in flight, the dispatcher reads its diff or asks its owner, and it checks merged slices for
+  a migration number or changelog line added twice.
+- **What the blind test showed, and did not.** On a purpose-built app with planted faults, the UI/UX walk found
+  one that no ordinary reader did (text typed while a slow message sends is wiped), in two of three runs, with
+  no false alarms, at about ten minutes a run. A separate lens for getting past access rules found nothing the
+  ordinary readers did not, and is not shipped. Comparing looks, and correctness's new line on access, are not
+  measured.
+- Contributor-only: the review fixture those comparisons ran on is in `scripts/review-fixture/`.
+
 ## 5.33.0
 
 - **Gates sit at boundaries the plan names, never on every slice.** A slice runs no `gate` in any mode: it runs

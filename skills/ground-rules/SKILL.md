@@ -131,7 +131,9 @@ no tool call — that is safe: it hands nothing back, and each report arrives as
 backgrounded is a separate subject with its own row**: where your host re-invokes you on its exit, ending
 your turn on it is a safe wait too, and where it does not, that ended turn is a hand-back with no verdict in
 it. `skills/procedures/host-tools.md`'s wait and detached-command rows say which your host is and what you
-can read from inside a run to tell.
+can read from inside a run to tell. **What you background is the check itself, or a wait on its process's
+exit, never a poll on a file you expect it to write**, since a check that dies before writing leaves that poll
+running and nothing wakes you.
 
 **Never make a call whose result you do not need just so your turn does not end** — it is a paid round trip
 that learns nothing, and one whose own completion re-invokes you wakes you into making the next. **The ban is

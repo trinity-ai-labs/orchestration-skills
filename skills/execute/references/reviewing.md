@@ -211,7 +211,9 @@ about the contract a test pins, and a grant made on one is refused by the gate i
 connects back to your grant.
 
 **A hand-back saying it is waiting on a background run has stalled**, by `skills/procedures/host-tools.md`'s
-detached-command row: read its worktree and branch, then finish the push and PR from that tree, or re-dispatch.
+detached-command row: resume that same agent, and only where your host cannot — it refuses the resume, or a
+workflow script started the agent — recover the slice from its worktree, both as
+`skills/execute/references/dispatching.md`'s completed-agent and refused-resume bullets say.
 
 **A hand-back report is evidence about its own half and hearsay about the other.** An implementer can tell you
 what it built; it cannot tell you what its counterpart now expects, because it never saw the counterpart. So

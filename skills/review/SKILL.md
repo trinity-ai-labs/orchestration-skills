@@ -399,9 +399,10 @@ report clean and gets steadily tidier. Then work down: a correctness fix can int
 simplify, and a simplification can expose a correctness problem, so applying a simplification before
 you have applied the correctness fix spends the edit twice.
 
-**An attacker report opening `STOP: three serious findings` stops the slice**: once every reader has reported,
-apply nothing, post as step 4 says, and put the three under your record's decisions needed as a question for the
-user, since three holes in one surface question its design rather than ask for three patches. **Your record's
+**An attacker report opening `SERIOUS: <count> findings, the user decides` holds the merge, never the reading**: once
+every reader has reported in full, apply nothing, post as step 4 says, and put every serious finding under your
+record's decisions needed as one question for the user, since three or more holes in one surface question its design
+rather than ask for a patch each. **Your record's
 verdict is blocked on that answer, and the merge waits for it.**
 
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a

@@ -49,12 +49,12 @@ open  implementer *      7-review              skills/execute/references/impleme
 open  implementer *      8-hand-back           skills/procedures/github-writes.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/implementer-hand-back.md
 open  implementer *      9-brief-wrong         skills/execute/references/implementer-brief-wrong.md
 
-bound implementer all     1-2-before-first-edit 6960
-bound implementer all     3-build               14728
-bound implementer all     4-docs                20602
-bound implementer all     7-review              21149
-bound implementer all     8-hand-back           22735
-bound implementer all     9-brief-wrong         24745
+bound implementer all     1-2-before-first-edit 6984
+bound implementer all     3-build               14752
+bound implementer all     4-docs                20626
+bound implementer all     7-review              21173
+bound implementer all     8-hand-back           22759
+bound implementer all     9-brief-wrong         24769
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -69,11 +69,11 @@ open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
 open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/playing-a-scenario.md skills/glossary/vocabulary/scenario.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16706
-bound dispatcher all 1-set-up      22843
-bound dispatcher all 2-dispatch    35467
-bound dispatcher all 3-judge       45759
-bound dispatcher all 4-land        54722
+bound dispatcher all 0-read-config 16696
+bound dispatcher all 1-set-up      22840
+bound dispatcher all 2-dispatch    35464
+bound dispatcher all 3-judge       45765
+bound dispatcher all 4-land        54736
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -119,7 +119,7 @@ open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
 bound grounder all 1-ground 14852
-bound grounder all 3-slice  26589
+bound grounder all 3-slice  26577
 bound grounder all 4-emit   29438
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
@@ -134,11 +134,11 @@ bound grounder all 4-emit   29438
 root  orchestrate skills/orchestrate/SKILL.md
 modes orchestrate all
 open  orchestrate * 0-config    skills/orchestrate/SKILL.md skills/ground-rules/SKILL.md skills/procedures/config-keys.md skills/glossary/vocabulary/integration-branch.md skills/procedures/agent-guidance-layout.md skills/glossary/vocabulary/agent-guidance.md skills/glossary/vocabulary/code-shape.md skills/procedures/worktree-helper.md
-open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/glossary/vocabulary/outcome-record.md skills/glossary/vocabulary/hand-back-record.md skills/glossary/vocabulary/adjacent.md
+open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/glossary/vocabulary/outcome-record.md skills/glossary/vocabulary/hand-back-record.md skills/glossary/vocabulary/scenario.md skills/glossary/vocabulary/adjacent.md
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
-bound orchestrate all 0-config    19334
-bound orchestrate all 1-ground    20616
-bound orchestrate all 3-reconcile 26431
-bound orchestrate all 5-close-out 27064
+bound orchestrate all 0-config    19457
+bound orchestrate all 1-ground    21057
+bound orchestrate all 3-reconcile 26872
+bound orchestrate all 5-close-out 27505

@@ -168,10 +168,10 @@ same way** — re-author them as one leaf at issue altitude through `/pipeline:w
 checklist lines to its one line, ground it as one slice, and carry on into this cycle.
 **Never by briefing one implementer on two issues**, which is one PR closing two tracked items.
 **The report that an item or a boundary carries neither a scenario (`skills/glossary/vocabulary/scenario.md`) nor
-a reason for none is yours here too**: answer it through `/pipeline:write-issue`, where none is the ordinary
-answer, write it into the plan, and carry on into this cycle.
-**And a phase's end whose scenarios have no answer on the umbrella that lets it pass comes before any leaf of the
-next phase**: play them first, or, where one waits on the user, ground only what does not wait on that phase.
+a reason for none is yours here too**: answer it by that entry's two places, none being the ordinary answer, as
+one line in the plan or a comment on a standalone issue, re-authoring and filing nothing, and carry on.
+**Ground no leaf of the next phase until each scenario at the ended phase's end has been played and passed**; where
+one waits on the user, ground only what does not depend on that phase.
 
 **A cycle resuming an arc this loop left held takes one read BEFORE the grounding above, and it decides
 which leaves the horizon even has** (the sixth exit, in *Repeat, or close out*): the hold left that leaf's
@@ -188,6 +188,12 @@ check on it, running `gate` where it is non-empty, since a merge made outside th
 gate.
 **Still open and held** and nothing has landed: report which PR is still held exactly as the exit that left
 it there has you report it, leave that leaf where it is, and run the cycle on whatever else is ready.
+
+**Held on a scenario that could not be tried** — a slice's, a close-out's, or a phase end's, which has no PR and is
+read off its `scenario/` comment — and what the user has said since comes first: supplied what was missing, play
+it; tried it or let it through, record their words there. **Merged by the user after that hold put the untried
+scenario to them, it is let through**, recorded so; merged with a scenario never answered at all, play it on the
+tip it landed on before that leaf closes.
 
 **An epic's close-out hold is the other shape and it has no leaf at all** — every leaf merged, the plan
 emptied, and what the hold suspended is termination's own half. **Merged since, and that half IS this
@@ -228,18 +234,17 @@ and is yours to decide**: that pass recommends one and states the evidence it ho
 the queue, what is already live and what this host can take, recording your reason where you depart from it.
 
 ⛔ **This step is not finished when the agents are dispatched — it is finished when they have merged, and you
-owe a divergence tick roughly every 10 minutes in between.** **Where a checkpoint's flag holds a slice's
-merge instead, the step ends AT that hold** — the merge it would otherwise wait on is not coming, and the
-cycle takes the sixth exit (*Repeat, or close out*) rather than ticking against an agent that finished. Arm
-it with whatever self-paced timer your host gives you, at ≈600s, callable right here rather than only from a
-looping command. **Arming it is part of dispatching, not something you reach for once something looks wrong**
-— a dispatch
-report not naming the armed tick is a step still open — and **arm it LAST, after the implementers are
-launched.** Interval, purpose and requirement are settled **here**, because an instruction reached only by a
-pointer is one a reader can skip while satisfying every step in front of them, and
-**no reading of the timer tool's own description reaches this requirement**, its polling warning being about
-polling for completion. What each tick reads, what it drains, answers and syncs, and the two levers it feeds —
-the message before the stop — are that pass's own, and you are in it.
+owe a divergence tick roughly every 10 minutes in between.** **Where a checkpoint's flag, or a scenario that
+could not be tried, holds a slice's merge instead, the step ends AT that hold** — the merge it would otherwise
+wait on is not coming, and the cycle takes the sixth exit (*Repeat, or close out*) rather than ticking against
+an agent that finished. Arm it with whatever self-paced timer your host gives you, at ≈600s, callable right
+here rather than only from a looping command. **Arming it is part of dispatching, not something you reach for
+once something looks wrong** — a dispatch report not naming the armed tick is a step still open — and **arm it
+LAST, after the implementers are launched.** Interval, purpose and requirement are settled **here**, because
+an instruction reached only by a pointer is one a reader can skip while satisfying every step in front of
+them, and **no reading of the timer tool's own description reaches this requirement**, its polling warning
+being about polling for completion. What each tick reads, what it drains, answers and syncs, and the two
+levers it feeds — the message before the stop — are that pass's own, and you are in it.
 
 ## 3. Reconcile against the merged tree → `skills/orchestrate/references/reconciling.md`
 
@@ -251,19 +256,20 @@ the tree.
 Run the checklist there — all of it, every cycle, in order — **after the increment has MERGED and against the
 MERGED tree** rather than the PR diffs: the tree the next increment forks from is the only one that can
 falsify anything. **Which is why a cycle whose own increment merged NOTHING — every PR it dispatched left
-held by a checkpoint's flag — runs neither this step nor step 4**: there is no merged tree, which is the
-checklist's own precondition rather than a case inside it
-(`skills/orchestrate/references/reconciling.md`), and both run at the cycle that lands those PRs.
-**An epic's close-out hold is not that case and never reaches this step** — it fires at step 5, after this
-cycle's increment has merged into the epic branch and this checklist has already run against it.
+held by a checkpoint's flag or by a scenario that could not be tried — runs neither this step nor step 4**:
+there is no merged tree, which is the checklist's own precondition rather than a case inside it
+(`skills/orchestrate/references/reconciling.md`), and both run at the cycle that lands those PRs. **An epic's
+close-out hold is not that case and never reaches this step** — it fires at step 5, after this cycle's
+increment has merged into the epic branch and this checklist has already run against it.
 
 ## 4. Rewrite the remaining plan → `skills/orchestrate/references/reconciling.md`
 
 Everything the checklist produced is dispositioned by that file's *Fold vs. file*, placed by its *Where folded
 work goes*, and written back as its *Rewriting the plan* says — **the remaining plan is rewritten in place,
 not amended**, and it lives with the arc's contract-seam map in the umbrella issue body, as state rather than
-history, at the depth *Two grounding depths* assigns. **Every rewrite carries the scenarios forward word for word, each
-item's and each boundary's**, and a leaf you add takes its scenario or its reason for none as you write it.
+history, at the depth *Two grounding depths* assigns. **Every rewrite carries the scenarios forward word for
+word, each item's and each boundary's**, and a leaf you add takes its scenario or its reason for none as you
+write it.
 
 ## 5. Repeat, or close out
 
@@ -299,8 +305,9 @@ raises yourself** — you write no code at any step of this loop — so green al
 from that panel was applied and pushed by a fix agent BEFORE that gate ran, never after it and never by you,
 and that each tests-lens finding, which binds, is closed by its class (`skills/procedures/code-shape.md`,
 *Test policy*).
-**And a close-out whose boundary carries scenarios is green only once each has *worked*, or the user's own word
-let through one that could not be tried** — one nobody played is a close-out still open.
+**And no arc terminates with a scenario nobody played**: each at its last boundary has *worked*, or the user's own
+word let through one that could not be tried — on the close-out PR, or, where no epic branch was cut, on the
+integration tip.
 **A finding the umbrella body still carries that no checklist line, linked issue, recorded settle or
 setup-debt item carried for `/pipeline:health` owns is a remaining plan that is NOT empty**, since closing
 that umbrella is the loop's last act and nothing reads a closed issue again. **And the arc's issues are closed

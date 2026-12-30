@@ -69,19 +69,16 @@ sits at rather than grounding**: it asks how big a piece is, never which files i
 **Decide it here, for each item and each boundary, and write the answer down** — a scenario
 (`skills/glossary/vocabulary/scenario.md`), or `Scenario: none — <why>` — since no later seat adds one, and a
 blank reads as a question nobody asked. **None is the ordinary answer**: each one costs a release build and an
-agent, and one you write is always played before its work passes. **Work judged by looking** — colour, wording,
-assets — has none and owes no line.
+agent, and one you write is always played before its work passes. That entry says where one sits and which work
+owes no line at all.
 
-- **On an item**, only where that slice alone changes something a person does and a bug there would really hurt.
-  Where the person's path runs on into another item, it belongs to the boundary where the two meet.
-- **At a boundary** — a phase's end, and the epic's close-out, the last phase's end being that same one — write
-  the longer path that crosses its slices, and **where a boundary has any, make at least one go wrong on
-  purpose**.
+- **Boundaries are the main place.** Where a person's path runs on from one item into another, the scenario
+  belongs to the boundary where they meet, never to either item. The last phase's end and the close-out are one
+  boundary, so write it once.
+- **Where a boundary has any, make at least one go wrong on purpose.**
 - **Plan a "goes wrong" only where the tools at hand can do it**: wrong input, done twice, left halfway,
   restarted, connection cut. Any other that matters would end as *could not be tried*, so put it to the user as
   you file.
-- **Write its three parts — where they start, what they do, what they should see at the end — in the product's
-  words**, so somebody who has never read the code can play it.
 - **An issue you group without touching its report** carries its answer beside its checklist line in the
   umbrella, and so does an item that is only a line so far.
 

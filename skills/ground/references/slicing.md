@@ -159,9 +159,8 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
   (`skills/procedures/code-shape.md`) admits, none being a valid answer, and the acceptance check — a probe in it
   running on demand (`skills/glossary/vocabulary/on-demand.md`).
   - **The slice's scenario (`skills/glossary/vocabulary/scenario.md`) rides here word for word, or the plan's line
-    saying why it has none**, marked as played by a fresh agent and never by the implementer. **You never write
-    one**: an item carrying neither is a gap in the plan, reported on the issue as `skills/ground-rules/SKILL.md`
-    rule 13 asks, unless it is work judged by looking.
+    saying why it has none**. **You never write one**: an item carrying neither is a gap in the plan, reported on
+    the issue as `skills/ground-rules/SKILL.md` rule 13 asks, unless it is work judged by looking.
   - **For a slice that adds a check or fixes a bug, the bar includes proving that the guard the *Test policy*
     admitted, or the probe, fails against the PRE-change code — and names the specific reversal that proves it**: restore the old matcher and
     confirm the new fixture goes red, point the test's mock back at the old symbol, reverse the rename and
@@ -223,8 +222,8 @@ For **each horizon** slice — one ready issue, ground as the one slice it alrea
   tests by name`. **A gate runs ONCE, over the combined diff since the previous gate**, on the epic tip and
   never on a slice's PR. **A boundary's scenarios sit where its gate does**, at a phase's last wave end and at the
   close-out: carry them beside that boundary in the parallelization plan, never on a slice, and report a
-  boundary with neither a scenario nor a reason as the same gap. `fullGate` stays at promotion and before a release, placed by
-  `skills/procedures/config-keys.md`, never here.
+  boundary with neither a scenario nor a reason as the same gap. `fullGate` stays at promotion and before a
+  release, placed by `skills/procedures/config-keys.md`, never here.
 
 <!-- gate-anchor:enum-3:end -->
 

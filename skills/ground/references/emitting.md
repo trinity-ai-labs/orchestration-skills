@@ -54,6 +54,7 @@ Horizon: Wave 1 — the ready sub-issues B, C, D, one slice each
 - Goal: let a user pick the retention window the W0 schema change made storable
 - Area: the settings UI
 - Why it comes after: it renders the field B adds, so its shape is not decided until B merges
+- Scenario: <word for word from the plan> (or: none — <why>)
 
 #### Leaf F — the epic's closing docs slice
 - Wave: 3   ·   Depends on: B–E
@@ -98,11 +99,12 @@ neither item's `Verify` was ever scored on its own.
 What you do write onto a live umbrella is the cycle's grounding:
 
 1. **Rewrite the umbrella body** into the live overview: the goal, the parallelization plan (waves, conflict
-   map, docs axis, each boundary's scenarios or its reason for none, critical path), **the remainder at shape depth** — each beyond-horizon item's goal, area,
-   depends-on, why-it-comes-after, and its scenario or reason where the plan gave one, exactly as the in-chat *Beyond the horizon* section above carries them —
-   and a **tracked checklist**, which GitHub renders as progress. **A checklist line carries a number only
-   where a sub-issue exists for it**: `- [ ] #<sub>` at the horizon, and a plain `- [ ] <title>` for a
-   beyond-horizon item, which indexes that item's entry in the remainder rather than replacing it.
+   map, docs axis, each boundary's scenarios or its reason for none, critical path), **the remainder at shape
+   depth** — each beyond-horizon item's goal, area, depends-on, why-it-comes-after, and its scenario or reason
+   where the plan gave one, exactly as the in-chat *Beyond the horizon* section above carries them — and a
+   **tracked checklist**, which GitHub renders as progress. **A checklist line carries a number only where a
+   sub-issue exists for it**: `- [ ] #<sub>` at the horizon, and a plain `- [ ] <title>` for a beyond-horizon
+   item, which indexes that item's entry in the remainder rather than replacing it.
 2. **Give each horizon leaf its number** — a checklist line the plan already carries takes its sub-issue as
    the horizon reaches it, carrying that slice's full brief: scope, do-not-touch, depends-on, skill-to-invoke,
    model hint, verify. **That is one number per leaf and never a number per piece of a leaf**, the leaf being

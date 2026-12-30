@@ -138,6 +138,9 @@ can read from inside a run to tell. **What you background is the check itself, o
 exit, never a poll on a file you expect it to write**, since a check that dies before writing leaves that poll
 running and nothing wakes you.
 
+**A wait longer than a few seconds runs in the background where your host re-invokes you on its exit, never as a
+foreground loop**, since a message from the user is held up until that loop ends.
+
 **Never make a call whose result you do not need just so your turn does not end** — it is a paid round trip
 that learns nothing, and one whose own completion re-invokes you wakes you into making the next. **The ban is
 on the call's PURPOSE, not its tool**: a host call that blocks until a child reports is that host's wait, and

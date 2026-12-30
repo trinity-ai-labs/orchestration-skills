@@ -1,0 +1,9 @@
+.round th:nth-child(1), .round td:nth-child(1) { width: 8rem; font-variant-numeric: tabular-nums; }
+.round th:nth-child(4), .round td:nth-child(4) { width: 40%; }
+.missed { padding: 0.25rem 1rem 1rem; margin: 1rem 0; background: var(--red-pale); border-radius: 0.5rem; }
+.waiting { margin: 0; }
+.waiting:not(:empty) { padding: 0.4rem 1rem; color: var(--amber); background: var(--amber-pale); }
+
+@media (max-width: 40rem) {
+  .round th:nth-child(1), .round td:nth-child(1) { width: auto; }
+}

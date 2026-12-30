@@ -1,0 +1,13 @@
+.talk { display: grid; gap: 0.5rem; margin: 1rem 0; padding: 0; list-style: none; }
+.talk li { justify-self: start; max-width: 85%; padding: 0.5rem 0.75rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; }
+.talk li.mine { justify-self: end; background: #e4efe6; }
+.talk p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.say { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; padding: 0.5rem; background: #fff; border: 1px solid #83938a; border-radius: 0.6rem; }
+.say textarea { flex: 1 1 14rem; min-height: 3.5rem; border: 0; outline: none; }
+.say:focus-within { border-color: var(--ring); box-shadow: 0 0 0 2px var(--ring); }
+.say .problem { flex: 1 0 100%; margin: 0; }
+
+@media (max-width: 40rem) {
+  .placements tr > :nth-child(4) { display: none; }
+}

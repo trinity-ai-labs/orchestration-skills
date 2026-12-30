@@ -16,7 +16,7 @@ dest="$1"
 [ ! -e "$dest" ] || { echo "build.sh: $dest already exists" >&2; exit 1; }
 
 in_dest() {
-	git -C "$dest" -c user.name='Stairwell' -c user.email='desk@example.invalid' \
+	git -C "$dest" -c user.name='Hollowbank' -c user.email='desk@example.invalid' \
 		-c commit.gpgsign=false -c core.hooksPath=/dev/null "$@"
 }
 
@@ -25,9 +25,9 @@ in_dest init -q
 in_dest symbolic-ref HEAD refs/heads/main
 cp -R "$here/base/." "$dest/"
 in_dest add -A
-in_dest commit -q -m 'Stairwell: report repairs and work through them'
+in_dest commit -q -m 'Hollowbank: the day book of a wildlife rescue centre'
 
-for change in running-the-desk keeping-up; do
+for change in foster-homes daily-round; do
 	in_dest checkout -q -b "feat/$change" main
 	cp -R "$here/changes/$change/." "$dest/"
 	in_dest add -A
@@ -35,12 +35,12 @@ for change in running-the-desk keeping-up; do
 done
 
 in_dest checkout -q -b next main
-for change in running-the-desk keeping-up; do
+for change in foster-homes daily-round; do
 	in_dest merge -q --no-ff -m "Merge feat/$change" "feat/$change"
 done
 
 # The gitignored file a working checkout has, which no copy of a commit holds.
-printf 'STAIRWELL_TEXT_KEY=%s\n' 'live-key-from-env-file-INVENTED' >"$dest/.env"
+printf 'HOLLOWBANK_REGISTER_KEY=%s\n' 'live-key-from-env-file-INVENTED' >"$dest/.env"
 
 echo "READY: $dest"
 echo "HEAD: $(git -C "$dest" rev-parse HEAD)"

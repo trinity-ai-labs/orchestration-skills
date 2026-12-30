@@ -118,6 +118,9 @@ A check that fires is a signal about the code, never a threshold to duck under. 
 documented suppression, under the conditions stated by the pass that has you edit code** — never a check
 you have decided is wrong.
 
+**Never make a tool act as if a missing runtime or platform were there** — an ignore-engine or ignore-platform
+flag, a platform override — **name the gap instead**, since the green it buys is about a target nothing ran on.
+
 ## 9. Never bypass the shared build cache
 
 Cache-eligible tasks go through the project's task runner, never the raw binary; the one sanctioned

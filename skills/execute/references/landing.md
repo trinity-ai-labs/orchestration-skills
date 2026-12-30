@@ -6,7 +6,7 @@ other slices, so the branch that now carries all of them **may** be carrying a t
 **A merge into an epic branch takes no integration gate** — a slice's, or the tick's merge of the integration
 branch — since the epic's own gates cover its combined diff: **each wave's end, and a slice a Gate line places, gate the
 epic tip in the epic worktree** — a PR-less ticket where the project has a queue, by hand where it has none,
-the worktree frozen to slice merges while that ticket is outstanding — and a red is searched among the merges
+neither where an existing CI trigger covers that commit (below), the worktree frozen to slice merges while that ticket is outstanding — and a red is searched among the merges
 since the previous gate and fixed on top; the close-out gates last (*The epic branch* → *Mechanics*).
 Every merge this check reads makes a real merge commit, so every one has a second parent — with the single
 exception the closing-merge paragraph below takes up, an epic → integration merge in a project that declared
@@ -55,7 +55,7 @@ all of them. Run the project's own regenerator against the merged tip **in the t
 that tree is the epic worktree, and from a throwaway gate tree send the delta back as a fix instead, since
 nothing merges that branch. The breakdown names these per slice in its `Derives` field, so the list arrives
 with it rather than being reconstructed here. **Then look for a migration number or a changelog line two
-slices both added**, since git merges two such files, or two such lines, without a conflict.
+slices both added**, since git can merge both without a conflict.
 
 **Gate the integrated whole in a tree only you write to, and that is never the main checkout** — in either
 gate mode, whether you run the gate or a runner does, since the main checkout is the one piece of shared

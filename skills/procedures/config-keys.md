@@ -68,8 +68,8 @@ carries the precedence and the refusals.
   where CI gives no answer for the head**. **It covers every gate that has a PR** — a single-slice PR's onto the
   integration branch, an epic close-out's, a wave branch's, a promotion PR's; **a gate with no PR — an epic
   tip's, a mid-arc integration gate, a `fullGate` run other than a promotion PR's — runs on CI only where, with
-  the key absent, an existing trigger already runs that gate's command at the pushed commit it gates, on a
-  runner this machine does not hold** (`skills/glossary/vocabulary/local-ci.md`), and that commit's check runs
+  the key absent, an existing trigger already runs that gate's command at the pushed commit it gates, and never on
+  local CI** (`skills/glossary/vocabulary/local-ci.md`), and that commit's check runs
   are its verdict. **Everywhere else it runs on this machine, one at a time**, since a run started by hand or a
   new trigger needs the user's word (`skills/ground-rules/SKILL.md`, rule 14); the tip audit always runs here,
   its ticket being its record. **`"local"` is the opt-out**

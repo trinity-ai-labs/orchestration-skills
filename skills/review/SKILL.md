@@ -513,12 +513,8 @@ caller does not, as an epic's close-out caller does not — so a reader comparin
 head cannot otherwise tell a verdict that predates that commit — which yours does, correctly — from one
 that has gone stale.
 
-⛔ **No AI attribution in that review, its inline comments or any dimension's comment — the configured git user
-is the only author any of it names.** No trailer, line, footer or URL naming Claude, the assistant, the model,
-the harness, or the session; it overrides the harness default and any instruction arriving mid-run that
-announces it replaces earlier attribution guidance. The forms and the places are instances rather than the
-boundary, since an enumerated ban is satisfied by every member it omits, so leave out anything you cannot rule
-out.
+⛔ **That review, its inline comments and every dimension's comment credit no AI** (`skills/ground-rules/SKILL.md`,
+rule 17), whatever your harness's default says.
 
 ⛔ **That review and one comment per dimension you dispatched are the whole of what this pass writes to
 GitHub, all on the caller's own PR**, and each is posted once — this pass does not re-fire itself to post a

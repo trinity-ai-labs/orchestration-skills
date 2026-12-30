@@ -23,6 +23,7 @@
   "drain": "pnpm gate:drain",
   "format": "pnpm format",
   "upstreamFindings": false,
+  "noAttribution": false,
   "epicMerge": "merge",
   "autoMergeOntoIntegration": true,
   "autoMergeOntoEpic": true,

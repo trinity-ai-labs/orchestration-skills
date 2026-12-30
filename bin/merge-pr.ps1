@@ -1213,6 +1213,25 @@ function Restore-DraftFlag {
     }
 }
 
+function Get-AssistedByTrailer {
+    # Every distinct Assisted-by trailer on the commits a squash collapses, or $null
+    # where the commits cannot be read. The fetch is best-effort: what decides is
+    # whether the log can then walk from the head to the base.
+    param(
+        [Parameter(Mandatory = $true)] [string] $Commit,
+        [Parameter(Mandatory = $true)] [string] $Base
+    )
+    $ErrorActionPreference = 'Continue'
+    $null = Test-GitSuccess @('-C', $Main, 'fetch', '--quiet', 'origin', $Base, "refs/pull/$Pr/head")
+    $lines = & git -C $Main log --reverse '--format=%(trailers:key=Assisted-by,unfold)' "refs/remotes/origin/$Base..$Commit" 2>$null
+    if ($LASTEXITCODE -ne 0) { return $null }
+    $seen = @()
+    foreach ($line in @($lines)) {
+        if ($line -and $line.Trim() -and $seen -cnotcontains $line) { $seen += $line }
+    }
+    return ($seen -join "`n")
+}
+
 $script:ReadyWorkflows = @()
 function Find-ReadyWorkflow {
     # Fills $script:ReadyWorkflows with the name of each workflow at <commit> whose
@@ -1496,8 +1515,19 @@ if ($State -eq 'MERGED') {
     # rather than through a pipe, since Windows PowerShell 5.1 encodes what it pipes
     # to a native command as ASCII and would turn every non-ASCII character in it
     # into '?'. The subject is an argument, quoted by ConvertTo-NativeArgument below.
+    #
+    # The squashed commits' Assisted-by trailers follow the body, since the PR's own
+    # text names no agent and the commits that did are what the squash discards.
     $bodyFile = ''
     if ($MergeMode -eq 'squash') {
+        $assistedBy = Get-AssistedByTrailer -Commit $HeadOid -Base $BaseBranch
+        if ($null -eq $assistedBy) {
+            Write-Output "merge-pr: could not read the Assisted-by trailers on PR #$Pr's commits - the squash commit carries none."
+        } elseif ($assistedBy) {
+            $SquashBody = $SquashBody.TrimEnd("`n")
+            if ($SquashBody) { $SquashBody += "`n`n" }
+            $SquashBody += $assistedBy
+        }
         $bodyFile = [System.IO.Path]::GetTempFileName()
         [System.IO.File]::WriteAllText($bodyFile, $SquashBody, (New-Object System.Text.UTF8Encoding $false))
         $MergeArgs = @('--squash', '--match-head-commit', $HeadOid, '--subject', "$SquashTitle (#$Pr)", '--body-file', $bodyFile)

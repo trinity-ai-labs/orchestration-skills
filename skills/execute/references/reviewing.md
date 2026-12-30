@@ -358,23 +358,16 @@ placed against, so a triage you decline is a triage nobody in the run can do.
 
 **Everything this flow writes to GitHub in the maintainer's name sits outside the diff — the commit messages,
 the PR body, the review you post on this PR with its inline comments, and any issue you file or comment on —
-and attribution is the one thing that lives in exactly that class. Read every one of them before you flip it
-ready.** `git diff` shows the code and none of them, so nothing you read *for* the diff can catch attribution
-and it has to be its own read — the gate judges a tree, the docs check works from the diff, the SHA comparison
-works from a comment, and not one of them opens any of them. Read for the **class** on both axes and not for
-the strings or the artifacts any brief happened to name — a trailer, line, footer or URL naming Claude, the
-assistant, the model, the harness, or the session the work ran in, wherever this flow published it — because
-the harness's set of strings is extended from outside any repository's control and this flow's set of
-artifacts grows with the flow, so the brief that briefed this implementer may have been written before the
-form, or the place, it was handed mid-run existed. **A clean PR body and a PR body nobody opened are the same
-blank page, which is why this is a read you perform rather than an absence you notice** — nothing about
-compliance reports itself, and there is no artifact anywhere whose presence would tell you the question was
-asked. **The one PR where you are both author and reviewer is the one that most needs this**: the epic →
-integration close-out has no implementer behind it (*The epic branch* → *Mechanics*), so no brief ever carried
-the ban to the party that wrote its body, and that party is you. Timing is the whole value of catching it
-here: before the merge this is a fix-agent round trip on a branch nothing else has been built on, and after it
-a trailer is permanent history in a flow that never rebases, while a PR body or a posted review in a public
-repository has already been published.
+and attribution lives in exactly that class. Read every one of them before you flip it ready**, against
+`skills/ground-rules/SKILL.md` rule 17: each commit an agent wrote carries its one `Assisted-by` trailer, or none
+where the config sets `noAttribution`, and nothing else on any of them credits an AI. `git diff` shows the code
+and none of them, and neither the gate nor the docs check opens one, so this has to be its own read — **read for
+the class rather than for the strings a brief happened to name**, the harness's set growing without notice.
+**The one PR where you are both author and reviewer needs it most**: the epic → integration close-out has no
+implementer behind it (*The epic branch* → *Mechanics*), so no brief carried the rule to the party that wrote
+its body. **Fix a PR body, a review or a comment in place, and send a slice commit carrying a
+banned line back to a fix agent before the merge makes it permanent. A commit only missing its trailer is named
+in your report and left as it is.**
 
 **A fence grant you made mid-build sits in exactly that class, and only you can supply it — post every grant
 this slice worked under onto its PR, headed `## Dispatcher grant`, before you post this round's review**,

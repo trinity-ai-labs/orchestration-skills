@@ -456,7 +456,8 @@ the last of them lands against the commit being merged. A single summary posted 
 rounds into one verdict and lose the part worth keeping, which is the evidence the diff was reasoned about
 rather than typed.
 
-If it needs changes, **dispatch a FRESH fix agent into that same worktree** (never a fork — it would inherit
+If it needs changes, and the stop on repeated rounds (`skills/execute/references/dispatching.md`) has not
+fired, **dispatch a FRESH fix agent into that same worktree** (never a fork — it would inherit
 your dispatcher conversation), **naming its model tier for THIS round rather than carrying the slice's** — a
 fix round is usually cheaper than the build it corrects, a few named seats with the wording already supplied,
 so the tier the slice was dispatched at is the wrong default and an unstated one hands the agent yours — but

@@ -553,6 +553,13 @@ because the answer comes back on this tick. Each tick, snapshot what each agent 
   refused-resume bullet above recovers the slice instead. **That is the same preference the correction
   lever states above, and this is the case where it is least ambiguous** — nothing about the slice changed, so
   there is nothing a new agent could be told that the live one does not already know.
+- **⛔ Past three fix rounds on one slice, or at the same failure line twice, stop the slice** — no further
+  round and no resume until you have found the cause yourself, from the failure, the brief and the diff — since
+  another round on the same brief pays full price for the same result. Then correct the brief, re-cut the slice,
+  or take the fork to the user.
+- **A need a blocked slice reports — a tool, an access, a service, a secret — is yours to act on**: supply it, or
+  ask the user for what only they can give, then resume that agent, since a need nobody answers leaves the slice
+  blocked. A secret is set where the project reads it, never written into a message, a brief or a comment.
 
 Carry each agent's last-known on-scope file set into the next wakeup prompt, so a jump in surface area is
 obvious tick-over-tick. **Carry any live correction's expected value and its instrument beside it**, since the

@@ -1,0 +1,5 @@
+{
+  "database_url": "https://hollowbank-live.example.invalid/shared/hollowbank.sqlite3",
+  "port": 8140,
+  "register_key": ""
+}

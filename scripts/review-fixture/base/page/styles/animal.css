@@ -1,0 +1,9 @@
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0 1rem; }
+.facts dt { color: var(--quiet); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0 2rem; }
+.halves > * { min-width: 0; }
+.chart { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); }
+.chart polyline { fill: none; stroke: var(--green); stroke-width: 2; }
+.chart circle { fill: var(--green); }
+.chart text { fill: var(--quiet); font-size: 11px; }

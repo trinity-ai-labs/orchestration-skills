@@ -1,0 +1,7 @@
+.day { padding: 0 1rem 1rem; margin-bottom: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.5rem; }
+.day.today { border-color: var(--green); }
+.day h2 { margin-top: 0.75rem; }
+.shifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0.5rem 1.5rem; }
+.shift { min-width: 0; }
+.shift h3 { margin: 0.25rem 0; font-size: 1rem; }
+.shift p { margin: 0.5rem 0; }

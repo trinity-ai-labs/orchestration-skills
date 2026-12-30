@@ -54,7 +54,8 @@ all of them. Run the project's own regenerator against the merged tip **in the t
 — cut one for this even where no gate follows — and never in the main checkout; commit what it writes where
 that tree is the epic worktree, and from a throwaway gate tree send the delta back as a fix instead, since
 nothing merges that branch. The breakdown names these per slice in its `Derives` field, so the list arrives
-with it rather than being reconstructed here.
+with it rather than being reconstructed here. **Then look for a migration number or a changelog line two
+slices both added**, since git merges two such files, or two such lines, without a conflict.
 
 **Gate the integrated whole in a tree only you write to, and that is never the main checkout** — in either
 gate mode, whether you run the gate or a runner does, since the main checkout is the one piece of shared
@@ -217,6 +218,10 @@ least-witnessed gate in the flow.
 
 Reference for `skills/execute/references/dispatcher.md`. **Read it before you merge a slice PR** — the steps
 have exactly one correct order, and syncing the local integration branch is the one nothing forces.
+
+**Before a merge that changes or relies on something another arc still in flight made, read that arc's diff or
+ask its owner, and say in your posted verdict which you did**, since each arc is green alone and only the pair
+breaks.
 
 **One check stands in front of everything below, and it is a NEW step rather than a change to any of them:
 whether this merge is yours to make at all.** Take the key off the branch this PR TARGETS, which is what each

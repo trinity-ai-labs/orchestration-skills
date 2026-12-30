@@ -2,6 +2,25 @@
 
 Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, which must agree — the repo's gate fails when they do not. Because that field is set, an installed plugin only picks up changes when it **changes** — pushing to `main` alone ships nothing. CI enforces the bump.
 
+## 5.35.0
+
+- **Two orchestrators can work toward one release**, on one machine or two, without redoing, undoing or blocking
+  each other's work. Tell each that the other is there; it also looks for the other's entry on the umbrella every
+  cycle. What changes is in one new reference, `skills/orchestrate/references/sharing-a-release.md`, opened only
+  then; a run on its own reads one pointer more and works as before.
+- **Each writes down what it has** in one comment of its own on the umbrella, before it starts: pieces, areas,
+  files, what joined and what you decided. They message each other directly where the host allows it, and the
+  comment is updated either way.
+- **One of the two lands the release**: the one you name, or else the one already at work. It alone rewrites the
+  umbrella body, runs every gate (one per wave, over both orchestrators' pieces) and closes out. They take turns
+  on the epic branch, each hold carrying a time limit.
+- **Your words are passed on verbatim**, and before anything that cannot be undone the one about to do it asks you
+  itself.
+- `skills/procedures/host-tools.md` says how to reach another of your sessions on Claude Code. On Codex that is not
+  established, so there the umbrella's comments carry it.
+- **What it rests on:** two orchestrators on one release. Three or more is untried, and no run has followed this
+  text yet.
+
 ## 5.34.0
 
 - **Review uses the change, not only reads it.** Where a diff changes a screen or a command a person uses,

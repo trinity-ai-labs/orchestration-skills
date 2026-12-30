@@ -50,7 +50,9 @@ you):
    equality:** after the fetch, `git -C <repo> rev-list --count <base>..origin/<base>` answers *how far behind
    is the base I just forked from*, which is the question this invariant is actually asking, and anything but
    `0` is the same STOP. Equality cannot answer it, because it compares two refs that go stale together; the
-   count is checkable where equality is not. **The fetch is a step rather than an assumption because the rule
+   count is checkable where equality is not. **Where the base is behind because another session owns the moves of
+   the checkout standing on it** (`merge-pr.sh --no-sync`, or a tick that only fetched), ask that owner to pull
+   and re-read the count before you cut, never pull it yourself. **The fetch is a step rather than an assumption because the rule
    reads as though it had already gone to the remote** — *compare against `origin/<base>`* names one, and
    nothing in that phrase says the cache behind it is cold. **And the cost does not stop at the dispatch**:
    the same unfetched checkout is then read for facts about the project, where a stale working copy is

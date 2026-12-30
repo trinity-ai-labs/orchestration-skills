@@ -640,6 +640,9 @@ way**. It is a one-shot pass, so the tick re-invokes it.
 - **Reconcile the local integration branch on every tick.** A dropped sync leaves it behind the remote and the
   next worktree forks off a stale HEAD. One anchored fast-forward, idempotent and near-instant:
   `git -C <main-checkout> fetch origin && git -C <main-checkout> pull --prune --ff-only`.
+  **While a session you can name owns that checkout's moves, run the `fetch` and not the `pull`**, which would
+  change files under it, and before the next cut confirm the owner has brought the base current
+  (`skills/execute/references/worktrees-and-branches.md`, invariant 2).
 - **Sweep for outstanding stashed work on the same tick:**
   ```sh
   git stash list --format='%gd %gs' | grep -F 'pipeline-stash/'

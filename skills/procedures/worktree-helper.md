@@ -127,6 +127,14 @@ worktree cut from that branch forks off a poisoned base. Treat any report that t
 local branch pointing somewhere you never merged, as a **stop**: re-point it at `origin/<branch>` and
 verify before anything else runs.
 
+**Another session can OWN a checkout's moves — it is running the product from it, say, and a pull restarts a
+service — and then nobody else advances the branch that checkout stands on.**
+`merge-pr.sh --no-sync <n>` closes a PR out under that condition: every check and the same order, `origin`
+fetched and proven to carry the merge, and the local base left where it is, the `done` line saying how far
+behind. It refuses while the main checkout stands on the PR's own head branch, since deleting that branch would
+switch it. **The local base is then stale until its owner pulls**, so have the owner do it, and read
+`git -C <repo> rev-list --count <base>..origin/<base>` as `0` after a fetch, before anything is cut from it.
+
 ## The config it reads is the MAIN checkout's working copy, as a file on disk
 
 **Which is why a change to that config cannot be exercised by the tree it is written in.** The helper

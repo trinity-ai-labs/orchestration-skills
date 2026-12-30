@@ -69,11 +69,11 @@ open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
 open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16133
-bound dispatcher all 1-set-up      22089
-bound dispatcher all 2-dispatch    34407
-bound dispatcher all 3-judge       43403
-bound dispatcher all 4-land        52083
+bound dispatcher all 0-read-config 16261
+bound dispatcher all 1-set-up      22258
+bound dispatcher all 2-dispatch    34615
+bound dispatcher all 3-judge       43611
+bound dispatcher all 4-land        52409
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -127,7 +127,7 @@ open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/gl
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
-bound orchestrate all 0-config    18622
-bound orchestrate all 1-ground    19895
-bound orchestrate all 3-reconcile 25710
-bound orchestrate all 5-close-out 26343
+bound orchestrate all 0-config    18750
+bound orchestrate all 1-ground    20023
+bound orchestrate all 3-reconcile 25838
+bound orchestrate all 5-close-out 26471

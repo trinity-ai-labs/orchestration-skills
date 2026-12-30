@@ -291,6 +291,13 @@ signature it explains. It's idempotent (a re-run finishes a half-done close-out)
 hand-run sync can't get dropped: don't split these steps back out by hand unless the helper can't handle a
 case.
 
+**Another session owning the checkout's moves is a case it handles: `merge-pr.sh --no-sync <pr-number>`** runs
+every check and step above and leaves the local base unmoved. **Pass it only where you can name that owner and
+the checkout it holds is standing on this PR's base**, since anywhere else the ordinary sync never touches that
+checkout and skipping it only leaves a stale base behind. **Your merge report names the owner and says the local
+base was left behind**, and nothing is cut from that base until the owner has pulled it
+(`skills/execute/references/worktrees-and-branches.md`, invariant 2).
+
 **Of the steps below, the one the helper cannot do is closing the issues the work resolved — and it is the one
 that silently goes missing.** `merge-pr.sh` knows the PR, not which issues it settled — and whether GitHub
 closes them on its own turns on where that PR was based. Closing keywords in a PR description "are interpreted
@@ -453,7 +460,8 @@ the draft skipped a check whose workflow starts on `ready_for_review`, run step 
    `git -C <main-checkout> fetch origin` then `git -C <main-checkout> branch -f <base> origin/<base>` — for
    the reason the shared-main-checkout hazard gives: switching a checkout other sessions share is what
    corrupted a release branch. When the base **is** the checked-out branch there is nothing to switch, so:
-   `git -C <main-checkout> pull --prune --ff-only`. ⚠️ Do NOT hand-run the old
+   `git -C <main-checkout> pull --prune --ff-only` — unless a named session owns that checkout's moves, when you
+   only `fetch` and report the base as left behind, as `--no-sync` does. ⚠️ Do NOT hand-run the old
    `git checkout <integration> && git pull` form: with no `-C` anchor it assumes your shell is in the main
    checkout, but the dispatcher's cwd is usually inside a worktree — there `git checkout <integration>` fails
    with `already used by worktree at …`, and the `&&` swallows the `git pull` so the sync silently never

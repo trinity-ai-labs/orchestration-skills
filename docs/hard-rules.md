@@ -25,8 +25,10 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   always the defensible one and a silent downgrade leaves no artifact at all — the hand-back names no tier and
   the diff carries none. The same pass's brief also **recommends** how a slice is reviewed, on
   the same reading: the tests lens alone on any slice that adds a test, and on an epic branch review
-  checkpoints over the epic tip for the rest by default, and a per-slice panel for seams, security, auth, data or
-  irreversible changes, or substantial work with no epic branch; the dispatcher may override it with a reason
+  checkpoints over the epic tip for the rest by default, and a per-slice panel for contract seams, security, auth,
+  money, deleting a person's work, anything that answers calls from the network, data migration or anything
+  irreversible, or substantial work with no epic branch, where a slice changing a screen or a command also runs
+  the UI/UX lens; the dispatcher may override it with a reason
   of its own; whichever way it decides, the
   decision and its reason are written into the review it posts on that slice's PR and into the issue's closing
   comment, so a PR with no panel review reads as a recorded skip rather than a blank. It is a recommendation
@@ -59,7 +61,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   health's `Prune candidates` lists what is already committed against it. **The folder
   is the unit**: where your project declares or shows a layering, code sits in three layers — the core, components and release units, the parts that ship on
   their own — with dependencies pointing down, so a release unit never imports another, a component never
-  imports another, and code moves into the core only when a second component needs it; a release unit or a
+  imports another, and code moves into the core only when a second component needs it, a consumer you have named as coming counting as one; a release unit or a
   component declares itself in a manifest in its own folder rather than in a central list. Every test lives
   in its subject's folder, which names its domain, so a domain tag carries only what the folder cannot say,
   and a tag nothing checks counts as a guess. **Your project's own layout
@@ -89,9 +91,11 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   none was picked up within the dispatcher's bound, and the dispatch report says which gate each boundary got and
   why. Because `merge-pr` passes a PR with no checks, the dispatcher calls it only after it has seen a check
   run and pass at that head. On a promotion PR — one whose base is a branch beyond the integration branch —
-  the gate command CI must run is `fullGate` where you declare one. A gate with no PR — the mid-arc
-  integration gate, the tip audit, a `fullGate` run other than a promotion PR's — stays local, and so does the
-  preflight wherever it is required.
+  the gate command CI must run is `fullGate` where you declare one. A gate with no PR — an epic tip's, the mid-arc
+  integration gate, a `fullGate` run other than a promotion PR's — runs on CI only where, with the key absent,
+  a trigger you already have runs that gate's command at that pushed commit, and never on a runner on your own
+  machine; everywhere else it runs on this machine, one at a time. The tip audit always runs here, and so does
+  the preflight wherever it is required.
 - **A finding is settled where that is cheap and within reach, and surfaced — with a recommendation — where it
   is not.** Nothing is dropped silently, and nothing reaches you, a dispatcher or a caller as a bare list or a
   bare question: whatever an agent surfaces carries its recommendation and why, two or three alternatives each
@@ -108,7 +112,10 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   the call's timeout at its limit, since a turn ended on a running command there IS the agent's hand-back,
   with no verdict in it ([`skills/procedures/host-tools.md`](../skills/procedures/host-tools.md) has each
   host's row). An agent a workflow script started with `agent()` is never re-invoked by a backgrounded
-  command's exit, so it too runs every check in the foreground, whatever its brief says. This rule is about commands, not the sub-agents the agent spawned — waiting on those is the
+  command's exit, so it too runs every check in the foreground, whatever its brief says. What is backgrounded is the check itself, or a wait on its process's exit, never a poll on a file it should
+  write, since a check that dies first leaves that poll running; and where the host re-invokes, any wait longer
+  than a few seconds is backgrounded rather than looped in the foreground, so your messages get through. This
+  rule is about commands, not the sub-agents the agent spawned — waiting on those is the
   next rule — and a dispatcher's detached drain is neither, since its turn ends on a tick and hands nothing
   back.
 - **An agent waiting on sub-agents it dispatched ends its turn with no tool call wherever its host re-invokes
@@ -130,6 +137,30 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   the evidence one is. The dispatcher reads that report rather than the tree, and resumes parked slices on
   capacity — the next hand-back or tick, one parked slice per event, in the order they parked. Nobody reads a
   refused dimension in its place: the author is the party worst placed to ask what its own diff could lose.
+- **A change run to review it touches nothing real.** No reviewer or player runs it against a real key or a real
+  database unless you authorized that one, by name, for this work, your words quoted in its brief. It runs in a
+  copy of the commit, from an emptied environment, against services the agent started, its settings checked in a
+  step of their own before anything starts
+  ([`skills/procedures/running-a-change.md`](../skills/procedures/running-a-change.md)). Where that cannot be
+  established, nothing runs and the report says so.
+- **Work that carries a scenario does not pass unplayed.** A
+  [scenario](../skills/glossary/vocabulary/scenario.md) is what a person does to see that a piece of work works:
+  where they start, what they do, what they see at the end. The plan puts one on a slice or a phase boundary
+  only where it earns it, and most work has none. A fresh agent that neither built nor read the change plays it
+  against a build made the way a release is, and answers *worked*, *did not work*, which sends the work back, or
+  *could not be tried*, which holds the work until you supply what was missing, try it yourself, or let it
+  through in your own words ([`playing-a-scenario.md`](../skills/execute/references/playing-a-scenario.md)).
+- **A slice stops after three fix rounds, or at the same failure twice.** The dispatcher finds the cause itself
+  before anything else is spent on it. A slice blocked for want of a tool, an access, a service or a secret says
+  which; the dispatcher supplies it or asks you, and a secret is set where the project reads it, never written
+  into a message.
+- **Before a merge that leans on another arc still in flight**, the dispatcher reads that arc's diff or asks its
+  owner, and says in its verdict which it did.
+- **A hand-back says what is not proven** — what the change reaches that nothing ran on, and why — and no agent
+  makes a tool act as if a missing runtime or platform were there.
+- **A fact from outside your tree is looked up, never recalled** — a limit, a price, a version, what a service
+  does to data — from its official source, and the answer says where. A package is looked up before it is
+  installed, and a workflow action is pinned by commit SHA.
 - **Never ground beyond the horizon.** Only the increment about to be dispatched gets real paths, owned files,
   boundaries and a model tier; everything past it stays at shape depth until the horizon reaches it. Grounding
   more of the arc is indistinguishable from grounding it better right up until a wave lands and moves the
@@ -155,7 +186,7 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   seed worktrees at a **stale base** and put them in the wrong place. Only `setup-worktree.sh` makes
   worktrees.
 - **The integrated whole is gated in a tree only the dispatcher writes to, and never in the main checkout** —
-  in either gate mode, whether the dispatcher runs that gate or a runner does, since every session's close-out
+  in either gate mode, whether the dispatcher runs that gate or a runner does, since a session's close-out
   fast-forwards the main checkout, so nobody can hold it frozen for a gate, and whatever a project keys on the
   checkout path — a per-tree test database, a cache, a generated artifact — is shared by every agent gating
   there at once, so two gates that overlap there corrupt each other's runs in both directions and neither
@@ -422,8 +453,9 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   reaches whoever is reading that run and the tracker is what the next invocation reads, so a hold recorded only
   in the report is one a later run cannot see, and one recorded in the body reads there as a plan that is not
   empty. A human merges it on GitHub or says to go ahead, and the command below then runs unmodified, **after a
-  re-gate where the base has moved under the hold**, which is unbounded in length.
-- **Close out with one command** — `merge-pr.sh <n>` runs the whole sequence in its one correct order:
+  re-gate where the base has moved under the hold**, which is unbounded in length, and, where the work carries
+  a scenario, after that base is merged in and the scenario played again.
+- **Close out with one command** — `merge-pr.sh [--no-sync] <n>` runs the whole sequence in its one correct order:
   check that the PR can actually merge and that no CI check on its head is failing or pending — a red or
   pending check refuses with the worktree intact and the PR still a draft, naming each check and its run URL,
   on a pending one `merge-pr.sh` is re-run once it settles rather than waiting on it — the one wait being on CI its
@@ -434,7 +466,10 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   squashes instead, with the close-out PR's title and body as the commit's message rather than whatever the
   repository's squash setting says, holds the branch back from `--delete-branch`, and deletes it only once the
   landed tree matches the epic tip that was gated — which is a further reason to prefer the helper over a
-  hand-run close-out, since that comparison has to be set up *before* the merge. Then close the issues that PR
+  hand-run close-out, since that comparison has to be set up *before* the merge. `--no-sync` leaves the local base
+  branch where it is, for the one case where a session you can name owns the moves of the checkout standing on
+  it: every check and the merge order stand, the report names the owner, and nothing is cut from that base until
+  they have pulled. Then close the issues that PR
   settled yourself, one `gh-post` close each, which posts a comment on each that is its **outcome record**
   before closing it — what it carries is in [The mental model](mental-model.md#the-mental-model) — its line
   on the arc's other PRs taken off the slice PR's own body, which the implementer writes listing the arc's

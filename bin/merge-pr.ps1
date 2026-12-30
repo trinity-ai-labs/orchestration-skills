@@ -1215,21 +1215,42 @@ function Restore-DraftFlag {
 
 function Get-AssistedByTrailer {
     # Every distinct Assisted-by trailer on the commits a squash collapses, or $null
-    # where the commits cannot be read. The fetch is best-effort: what decides is
-    # whether the log can then walk from the head to the base.
+    # where the commits cannot be read, a base that will not fetch included, since a
+    # stale one would count the base's own commits as the epic's.
     param(
         [Parameter(Mandatory = $true)] [string] $Commit,
         [Parameter(Mandatory = $true)] [string] $Base
     )
     $ErrorActionPreference = 'Continue'
-    $null = Test-GitSuccess @('-C', $Main, 'fetch', '--quiet', 'origin', $Base, "refs/pull/$Pr/head")
-    $lines = & git -C $Main log --reverse '--format=%(trailers:key=Assisted-by,unfold)' "refs/remotes/origin/$Base..$Commit" 2>$null
+    if (-not (Test-GitSuccess @('-C', $Main, 'fetch', '--quiet', 'origin', $Base))) { return $null }
+    $null = Test-GitSuccess @('-C', $Main, 'fetch', '--quiet', 'origin', "refs/pull/$Pr/head")
+    $lines = & git -C $Main log --no-show-signature --reverse '--format=%(trailers:key=Assisted-by,unfold)' "refs/remotes/origin/$Base..$Commit" 2>$null
     if ($LASTEXITCODE -ne 0) { return $null }
     $seen = @()
     foreach ($line in @($lines)) {
         if ($line -and $line.Trim() -and $seen -cnotcontains $line) { $seen += $line }
     }
     return ($seen -join "`n")
+}
+
+function Join-Trailer {
+    # The squash body with the trailers after it: in a paragraph of their own, or
+    # joined to a body already ending in a `...-by:` trailer, since git reads only the
+    # last paragraph.
+    param(
+        [Parameter(Mandatory = $true)] [AllowEmptyString()] [string] $Body,
+        [Parameter(Mandatory = $true)] [string] $Trailers
+    )
+    $text = $Body.TrimEnd()
+    $gap = "`n`n"
+    if (($text -split "`n")[-1] -match '^[A-Za-z][A-Za-z-]*-by: ') { $gap = "`n" }
+    foreach ($line in ($Trailers -split "`n")) {
+        if (($text -split "`r?`n") -ccontains $line) { continue }
+        if ($text) { $text += $gap }
+        $text += $line
+        $gap = "`n"
+    }
+    return $text
 }
 
 $script:ReadyWorkflows = @()
@@ -1524,9 +1545,7 @@ if ($State -eq 'MERGED') {
         if ($null -eq $assistedBy) {
             Write-Output "merge-pr: could not read the Assisted-by trailers on PR #$Pr's commits - the squash commit carries none."
         } elseif ($assistedBy) {
-            $SquashBody = $SquashBody.TrimEnd("`n")
-            if ($SquashBody) { $SquashBody += "`n`n" }
-            $SquashBody += $assistedBy
+            $SquashBody = Join-Trailer -Body $SquashBody -Trailers $assistedBy
         }
         $bodyFile = [System.IO.Path]::GetTempFileName()
         [System.IO.File]::WriteAllText($bodyFile, $SquashBody, (New-Object System.Text.UTF8Encoding $false))

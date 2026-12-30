@@ -129,8 +129,8 @@ say you are asking because there is no precedent.
 
 ## 4. Merge it, and hand back a finished state
 
-⛔ **This pass's commit ends with one `Assisted-by: <agent>:<model>` trailer, or none where the config sets
-`noAttribution`, and its PR body credits no AI** — `skills/ground-rules/SKILL.md`, rule 17.
+⛔ **This pass's commit ends with one `Assisted-by: <agent>:<model>` trailer, or none where
+`noAttribution` is `true`, and its PR body credits no AI** — `skills/ground-rules/SKILL.md`, rule 17.
 
 Push and open the PR against the base its route names, then **merge it with `merge-pr.sh`, run from the main
 checkout's directory** — `skills/procedures/worktree-helper.md` carries what that helper does, what it refuses

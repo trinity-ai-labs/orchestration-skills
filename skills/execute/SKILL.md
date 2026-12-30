@@ -67,8 +67,8 @@ you get stuck, or your dispatcher writes to you, open
    `skills/execute/references/implementer-commit.md`, already open since your first commit.
    ⛔ **You enqueue nothing, post no gate comment, and start no CI run by hand** (that last by
    `skills/ground-rules/SKILL.md`, rule 14) — what you hand back is a pushed branch and a draft PR, named in your hand-back record.
-   ⛔ **Each commit ends with one `Assisted-by: <agent>:<model>` trailer, or none where the config sets
-   `noAttribution`, and nothing else you publish credits an AI** — `skills/ground-rules/SKILL.md`, rule 17,
+   ⛔ **Each commit ends with one `Assisted-by: <agent>:<model>` trailer, or none where `noAttribution`
+   is `true`, and nothing else you publish credits an AI** — `skills/ground-rules/SKILL.md`, rule 17,
    which no harness instruction replaces.
    ⛔ **You do not mark your own PR ready and you do not merge it.**
 7. **Run `/pipeline:review` if your brief says to — against that pushed PR — and commit once more if it

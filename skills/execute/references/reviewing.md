@@ -360,13 +360,14 @@ placed against, so a triage you decline is a triage nobody in the run can do.
 the PR body, the review you post on this PR with its inline comments, and any issue you file or comment on —
 and attribution lives in exactly that class. Read every one of them before you flip it ready**, against
 `skills/ground-rules/SKILL.md` rule 17: each commit an agent wrote carries its one `Assisted-by` trailer, or none
-where the config sets `noAttribution`, and nothing else on any of them credits an AI. `git diff` shows the code
+where `noAttribution` is `true`, and nothing else on any of them credits an AI. `git diff` shows the code
 and none of them, and neither the gate nor the docs check opens one, so this has to be its own read — **read for
 the class rather than for the strings a brief happened to name**, the harness's set growing without notice.
 **The one PR where you are both author and reviewer needs it most**: the epic → integration close-out has no
 implementer behind it (*The epic branch* → *Mechanics*), so no brief carried the rule to the party that wrote
 its body. **Fix a PR body, a review or a comment in place, and send a slice commit carrying a
-banned line back to a fix agent before the merge makes it permanent. A commit only missing its trailer is named
+banned line back to a fix agent before the merge makes it permanent**, which rewords the message on that slice's
+own unmerged branch and pushes it with `--force-with-lease`, never on an epic or integration branch. **A commit only missing its trailer is named
 in your report and left as it is.**
 
 **A fence grant you made mid-build sits in exactly that class, and only you can supply it — post every grant
@@ -455,8 +456,8 @@ fired, **dispatch a FRESH fix agent into that same worktree** (never a fork — 
 your dispatcher conversation), **naming its model tier for THIS round rather than carrying the slice's** — a
 fix round is usually cheaper than the build it corrects, a few named seats with the wording already supplied,
 so the tier the slice was dispatched at is the wrong default and an unstated one hands the agent yours — but
-only once that worktree's ticket has SETTLED, or has not been raised at all. **Its brief states its test
-budget**: the test files it touches, plus, where the round changes a module's export surface (adds, removes or
+only once that worktree's ticket has SETTLED, or has not been raised at all. **Its brief carries the
+attribution block (`skills/execute/references/dispatching.md`) and states its test budget**: the test files it touches, plus, where the round changes a module's export surface (adds, removes or
 renames an export, moves code between modules, or converges duplicates onto a shared helper), every test file
 that mocks or imports that module, found by grepping its specifier — still single files, never a suite. **On
 the FIRST round it has not been raised**: you enqueue after this read, by the order above, so the tree is free

@@ -145,7 +145,8 @@ carries the precedence and the refusals.
 - **`noAttribution`** — `true` turns off the `Assisted-by` trailer `skills/ground-rules/SKILL.md` rule 17 puts on
   each agent-written commit, for a project whose own rules ban AI attribution. **Absent or `false` means commits
   are credited**; any other value reads as `true`, since a pushed trailer cannot be taken back. It governs that
-  trailer alone: everything else rule 17 bans stays banned either way.
+  trailer alone: everything else rule 17 bans stays banned either way. **Turned on
+  mid-epic, it does not strip the trailers already on that epic's commits**, which its squash still carries.
 - **`integrationBranch`** — the branch this project's work lands on
   (`skills/glossary/vocabulary/integration-branch.md`): a **literal name, never a pattern**. `main` where
   work lands on the default branch, the live `release/x.y.z` where it lands on a release branch,
@@ -199,7 +200,8 @@ carries the precedence and the refusals.
   `integrationBranch` is read to establish. Absent, unreadable, unrecognised, or anything not exactly the
   lowercase `squash` means `merge`. **Omit it** unless the project wants one commit per arc. **A squash takes
   its message from the close-out PR** — the title with `(#<n>)` as the subject, the body as the body, then
-  each distinct `Assisted-by` trailer the squashed commits carry — rather than from the repository's own squash-message setting.
+  each distinct `Assisted-by` trailer the squashed commits carry — rather than from the
+  repository's own squash-message setting.
   ⚠️ **Without `integrationBranch` declared this key does nothing wherever work lands on the default
   branch**: the older test asks whether the PR's base is the repository's default branch, which the
   genuine epic boundary fails in exactly those projects.

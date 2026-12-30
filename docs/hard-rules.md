@@ -471,8 +471,8 @@ this page is the per-stance half, which is restated in whichever pass acts on it
   one), real merge commit with `--delete-branch`, then fast-forward the local base branch — the step with no
   forcing feedback, and the one a hand-run close-out drops. At the one boundary the rule above names it
   squashes instead, with the close-out PR's title and body as the commit's message, plus the squashed commits'
-  `Assisted-by` trailers, rather than whatever the repository's squash setting says, holds the branch back from `--delete-branch`, and deletes it only once the
-  landed tree matches the epic tip that was gated — which is a further reason to prefer the helper over a
+  `Assisted-by` trailers, rather than whatever the repository's squash setting says, holds the branch
+  back from `--delete-branch`, and deletes it only once the landed tree matches the epic tip that was gated — which is a further reason to prefer the helper over a
   hand-run close-out, since that comparison has to be set up *before* the merge. `--no-sync` leaves the local base
   branch where it is, for the one case where a session you can name owns the moves of the checkout standing on
   it: every check and the merge order stand, the report names the owner, and nothing is cut from that base until

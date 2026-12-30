@@ -1026,14 +1026,30 @@ restore_draft() {
 }
 
 # Every distinct Assisted-by trailer on the commits a squash collapses, one a line.
-# Fails where the commits cannot be read. The fetch is best-effort: what decides is
-# whether the log can then walk from the head to the base.
+# Fails where the commits cannot be read, a base that will not fetch included, since a
+# stale one would count the base's own commits as the epic's.
 assisted_by_trailers() { # assisted_by_trailers <head commit> <base branch>
   local trailers
-  git -C "$MAIN" fetch --quiet origin "$2" "refs/pull/$PR/head" >/dev/null 2>&1 || true
-  trailers=$(git -C "$MAIN" log --reverse --format='%(trailers:key=Assisted-by,unfold)' \
+  git -C "$MAIN" fetch --quiet origin "$2" >/dev/null 2>&1 || return 1
+  git -C "$MAIN" fetch --quiet origin "refs/pull/$PR/head" >/dev/null 2>&1 || true
+  trailers=$(git -C "$MAIN" log --no-show-signature --reverse --format='%(trailers:key=Assisted-by,unfold)' \
     "refs/remotes/origin/$2..$1" 2>/dev/null) || return 1
   printf '%s\n' "$trailers" | awk 'NF && !seen[$0]++'
+}
+
+# The squash body with the trailers after it: in a paragraph of their own, or joined to
+# a body already ending in a `...-by:` trailer, since git reads only the last paragraph.
+with_trailers() { # with_trailers <body> <trailers, one a line>
+  local body last line gap=$'\n\n'
+  body=${1%"${1##*[![:space:]]}"}
+  last=${body##*$'\n'}
+  if [[ $last =~ ^[A-Za-z][A-Za-z-]*-[Bb][Yy]:\  ]]; then gap=$'\n'; fi
+  while IFS= read -r line; do
+    case $'\n'"${body//$'\r'/}"$'\n' in *$'\n'"$line"$'\n'*) continue ;; esac
+    body="${body:+$body$gap}$line"
+    gap=$'\n'
+  done <<<"$2"
+  printf '%s' "$body"
 }
 
 READY_WORKFLOWS=""
@@ -1299,8 +1315,7 @@ else
   if [ "$MERGE_MODE" = "squash" ]; then
     if ASSISTED_BY=$(assisted_by_trailers "$HEAD_OID" "$BASE_BRANCH"); then
       if [ -n "$ASSISTED_BY" ]; then
-        SQUASH_BODY=$(printf '%s' "$SQUASH_BODY")
-        SQUASH_BODY="${SQUASH_BODY:+$SQUASH_BODY$'\n\n'}$ASSISTED_BY"
+        SQUASH_BODY=$(with_trailers "$SQUASH_BODY" "$ASSISTED_BY")
       fi
     else
       echo "merge-pr: could not read the Assisted-by trailers on PR #$PR's commits — the squash commit carries none."

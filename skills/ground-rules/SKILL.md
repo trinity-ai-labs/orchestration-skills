@@ -250,10 +250,11 @@ runs and you say so.**
 
 ## 17. A commit credits its agent in one trailer, and nothing else credits one
 
-**End every commit message you write, a merge commit's included, with exactly one
+**End every commit you make, a `git merge` you run included, with exactly one
 `Assisted-by: <agent>:<model>` trailer** — the host you run in and the exact id of the model you run on, as in
-`Assisted-by: Claude Code:claude-opus-5-6` — **unless the project's config sets `noAttribution`
-(`skills/procedures/config-keys.md`), where a commit carries none.** Where your host does not tell you that id,
+`Assisted-by: Claude Code:claude-opus-5-6` — **unless the project's `noAttribution`
+(`skills/procedures/config-keys.md`) is `true`, where a commit carries none.** The merge commit GitHub writes for a
+PR carries none, and an epic squashed into one keeps each distinct trailer of its commits. Where your host does not tell you that id,
 leave the trailer off and say so rather than guess one.
 
 **Nothing else you publish credits the assistant, the model, the harness or the session** — no `Co-Authored-By`,

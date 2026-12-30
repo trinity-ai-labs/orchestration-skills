@@ -122,7 +122,9 @@ resolves.
   nothing about it** — most stories and operations never raise it — **and CI the project already runs is
   followed as it stands, not re-litigated.**
 - **YAGNI, out loud.** Cut what the stated goal does not need from every approach you present — before a thing
-  is designed is the cheapest moment it will ever be to remove it.
+  is designed is the cheapest moment it will ever be to remove it. **A consumer the user has named is not
+  speculation**: it counts as existing (`skills/ground-rules/SKILL.md`, rule 12), so shape shared code for it and
+  write it into the design, since a later pass never sees the conversation it was said in.
 - Aim at purpose, constraints and success criteria. A gap an existing pattern or the repo's own conventions
   settles is not a question: adopt the answer, say you did, move on. **That covers a gap, not a BLOCKER, and
   citing the same pattern for both hides the difference**: adopting its answer settles what nobody had

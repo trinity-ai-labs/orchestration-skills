@@ -224,6 +224,17 @@ test ran — since that runner costs nothing. **Never after a test failure, and 
 second infrastructure failure goes to the user, and a fresh run, `gh workflow run`, an empty commit to
 retrigger, and a new or widened workflow all still need their word.
 
+## 15. A fact from outside the tree is looked up, never recalled
+
+**A limit, a price, a version, or what a service allows or does to data is read from its official source
+before you state it or build on it, and your answer says where**, since a recalled one reads exactly like a
+checked one. **A version you choose is looked up; one the project or a person named stands.** **A workflow
+action is pinned by commit SHA, its version in a trailing comment**, since a tag can be moved to other code.
+
+**A package you add or update is looked up before it is installed** — a lookalike or malicious name, known
+holes, a release less than a day old, install scripts — since installing it already runs its code. Report what
+you find, and install a malicious or lookalike one only on the user's yes.
+
 ---
 
 **A pass that restates one of these at your seat is stating the same rule, and a pass that states

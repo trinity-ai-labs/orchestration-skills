@@ -202,6 +202,9 @@ asks a reviewer to change anything.
   iteration, a failure partway through a multi-step write.
 - Boundary inputs — empty, zero, negative, oversized, malformed, repeated — traced through **every** parser and
   entry point the diff touches, since one guarded door leaves the others open.
+- **Where the diff touches who may do what, sign-in, money, deleting a person's work or anything that answers calls
+  from the network, try to get through as somebody the rule does not admit** — by running it where rule 16 allows,
+  by reading where not — and pair each refusal with its control, the same call going through for somebody admitted.
 - Error handling that swallows rather than surfaces — a `catch` that logs and continues past a
   condition the caller needed to know about.
 - **A test this diff adds or changes that cannot fail regardless of what the code under it does**

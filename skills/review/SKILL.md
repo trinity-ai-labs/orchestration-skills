@@ -30,7 +30,8 @@ caller that still holds the tree and the PR, so `skills/ground-rules/SKILL.md` r
 the floor under every brief you write: spawned FRESH, and dispatching nothing of its own.
 
 **You hold the tree and they hold nothing** — several agents editing one worktree is the collision
-this flow avoids everywhere else, so every reviewer reads and reports and **no reviewer edits**.
+this flow avoids everywhere else, so every reviewer reads and reports, **no reviewer edits**, and one that runs the
+change runs it in a copy of its own (`skills/ground-rules/SKILL.md`, rule 16), never in this tree.
 Which party does is the caller's shape: **a caller that writes code is the only one that edits this
 tree**, and **a caller that cannot — an epic's close-out caller cannot — leaves it unedited until the
 fix agent it dispatches writes, after this pass has already reported.** Either way the DECISION is
@@ -146,7 +147,7 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Reviewer | Reads | What makes its reading different |
 |---|---|---|
 | Goal and stragglers | the diff against the slice's goal, and the change's call sites tree-wide | measures completeness against an intent rather than quality against a standard, and is the one lens that reads outside the diff by default |
-| Correctness | the diff and the code it calls into | the only lens hunting failure, and the one that has to execute the code in its head |
+| Correctness | the diff and the code it calls into | the only lens hunting failure, and the one that has to execute the code — for real where rule 16 lets it, in its head where not |
 | Reuse | the diff against the helpers, types and patterns already in the codebase | its evidence is mostly *outside* the diff, so it is the lens that comes back empty when it is not given room to search |
 | Simplification | the diff against itself | asks what could be deleted, which is the one question the author is worst placed to ask about their own work |
 | Efficiency | the diff's loops, lookups and I/O | the only lens with a quantity behind its verdict rather than a judgement |
@@ -405,8 +406,8 @@ cause or revert that edit — never suppress the check.
 
 ⛔ **Never run a full-suite or whole-package test run.** The gate owns that, one run per boundary, every one
 of them the dispatcher's, a declared `fullGate` included — and running it here saturates the machine that run
-needs. Backgrounding a banned run does not make it allowed. **No reviewer runs one either**, which is why no
-brief you write names a test command.
+needs. Backgrounding a banned run does not make it allowed. **No reviewer runs one either, in this tree or in
+a copy**, so no brief you write names one except to ban it.
 
 ⛔ **Never end your turn on a check whose exit cannot wake you — a rule about checks and commands, and NOT
 about the reviewers you dispatched**, ALL of whom you wait on as this step opens by saying, since reading this
@@ -442,7 +443,7 @@ what that reviewer reported running, or that it reported none:
 
 **Findings (as reported)** — <finding> — <path>
 **Disposition** — Applied: <finding> — <reason> · Rejected: <finding> — <why> · Flagged out of scope: <finding> — <why> — <recommendation; alternatives>
-**Reviewer ran** — <what it reported running, or "reported none">
+**Reviewer ran** — <what it reported running, or "reported none"> · **Could not run** — <what, and why, or "none">
 ```
 
 ```sh
@@ -573,7 +574,7 @@ never an option that hands a sub-agent a worktree of its own.
 SHA where your brief named one — the diff, its one dimension, and WHAT YOU HAVE ALREADY RUN with what it
 returned — and none of the handoff imperatives**, since inheriting those imperatives is the whole of what made
 a fork dangerous and a fresh agent handed them by hand is a fork with extra steps. **That sixth item is what
-leaves a reader no reason to reach for a command of its own** — name the preflight and its result, the one
+leaves a reader no reason to repeat a command you ran** — name the preflight and its result, the one
 targeted test run — the project's `targetedTest` where declared, else single test files, each run singly — by
 what it ran and its result, and **whether the verify bar's reversal ran, by which mechanic, and what it
 showed** — since a reviewer handed no verification state has a live reason to go and establish some, and one
@@ -603,10 +604,16 @@ pass leaves every other reader describing a change none of them was briefed on. 
 the deliverable positively rather than as a list of
 prohibitions**: you investigate, your deliverable is a report, and nothing else you do counts.
 
+**A reviewer may run the change where a run settles a point better than reading, and rule 16 of
+`skills/ground-rules/SKILL.md` binds it.** So every brief carries the head SHA to copy, the path of
+`skills/procedures/running-a-change.md`, and the user's authorization of a real key or database quoted word for
+word from your own brief, or the line *no real key or database is authorized* — never your summary of one, since a
+reviewer handed anything but the user's words refuses.
+
 **That positive frame has to reach the END OF THE CHAIN as well as the deliverable, or a budget
 written as the tools a reviewer may use reads as a limit on its own hands and leaves delegating them
 outside it** — so the brief says *you are the last agent here, and every finding you report is one you
-established yourself, by reading, grepping and running git*. A reviewer dispatches nothing: not a
+established yourself, by reading, grepping, running git, and running the change as rule 16 allows*. A reviewer dispatches nothing: not a
 fork, not a fresh agent, not a read-only searcher of its own. **One reader per dimension is the
 count this pass sized**, and a reviewer that fans out re-sizes it from inside, where nothing you do
 with the reports can weigh what its children actually read.

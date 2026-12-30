@@ -2,11 +2,12 @@
 name: procedures
 description: >-
   The steps this pipeline OWNS, stated once: the worktree helpers' command-line contract, the GitHub-write
-  helper's, the meaning of every key a project declares, the host tool that spawns, times, watches and
+  helper's, running a change with nothing real in reach, the meaning of every key a project declares, the host tool that spawns, times, watches and
   stops an agent, how a project's agent guidance is read, checked, written and split, and how its code
   shape is read, measured and placed into. Open an entry
   whenever you are about to run one of those — before you call a helper, before you read a project's
   config, before you spawn or time or stop an agent, before you comment, review, close or link on GitHub,
+  before you run a change under review,
   before you read or add a line of agent guidance, before you place new code or a test or take a
   code-shape signal — and whenever a pass cites one at the step you have
   reached. Every pass may cite these entries and they cite nothing back. An entry carries a PROCEDURE whose
@@ -30,6 +31,7 @@ GitHub and the `gh` CLI behave, true whether or not this pipeline exists — is 
 |---|---|
 | `skills/procedures/worktree-helper.md` | `setup-worktree` and its siblings: the arguments, the recovery form, what a run creates, the two lines it prints, and what it refuses rather than reporting a false success |
 | `skills/procedures/github-writes.md` | `gh-post`: the four GitHub writes it makes safe to re-run — comment, review, close, sub-issue link — the key that names a post, the three lines it prints, and what stays a raw `gh api` call |
+| `skills/procedures/running-a-change.md` | Running a commit with nothing real in reach: the copy, the overrides, the settings check that stands alone before the start, and the teardown |
 | `skills/procedures/config-keys.md` | Every key in the project's config — `<repo>/.agents/worktree.json` overlaid by its gitignored `.agents/worktree.overrides.json` — and the two a workspace declares in `.agents/workspace.json`: what each one means, and what its absence means |
 | `skills/procedures/host-tools.md` | The host tool behind each capability this flow needs, the tier-to-model table, and the two questions to answer before calling a helper |
 | `skills/procedures/agent-guidance-layout.md` | Reading a project's agent guidance for one piece of work, checking its shape for a monolith, the four-question test that places a line, and the steps of a split |

@@ -49,12 +49,12 @@ open  implementer *      7-review              skills/execute/references/impleme
 open  implementer *      8-hand-back           skills/procedures/github-writes.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/implementer-hand-back.md
 open  implementer *      9-brief-wrong         skills/execute/references/implementer-brief-wrong.md
 
-bound implementer all     1-2-before-first-edit 6911
-bound implementer all     3-build               14679
-bound implementer all     4-docs                20553
-bound implementer all     7-review              21100
-bound implementer all     8-hand-back           22686
-bound implementer all     9-brief-wrong         24696
+bound implementer all     1-2-before-first-edit 7021
+bound implementer all     3-build               14789
+bound implementer all     4-docs                20663
+bound implementer all     7-review              21210
+bound implementer all     8-hand-back           22796
+bound implementer all     9-brief-wrong         24806
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -69,33 +69,35 @@ open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
 open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16671
-bound dispatcher all 1-set-up      22669
-bound dispatcher all 2-dispatch    35248
-bound dispatcher all 3-judge       44306
-bound dispatcher all 4-land        53232
+bound dispatcher all 0-read-config 16781
+bound dispatcher all 1-set-up      22779
+bound dispatcher all 2-dispatch    35409
+bound dispatcher all 3-judge       44467
+bound dispatcher all 4-land        53393
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
 # A reader is handed a brief, not the pass, so the pass is its root and is not
 # counted. The modes are the dimensions; each opens what its own paragraph in
-# the pass cites as the bar it judges against.
+# the pass cites as the bar it judges against. The dimensions a run can settle a
+# point for also open the steps ground rule 16 names.
 
 root  review-reader skills/review/SKILL.md
 modes review-reader goal correctness reuse simplification efficiency altitude rules tests
 open  review-reader * read skills/ground-rules/SKILL.md
 open  review-reader tests read skills/review/references/tests-lens.md skills/glossary/vocabulary/test-types.md
 open  review-reader correctness,altitude,tests read skills/procedures/code-shape.md
+open  review-reader goal,correctness,efficiency read skills/procedures/running-a-change.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
-bound review-reader goal           read 3065
-bound review-reader correctness    read 7837
-bound review-reader reuse          read 3065
-bound review-reader simplification read 3065
-bound review-reader efficiency     read 3065
-bound review-reader altitude       read 7837
-bound review-reader rules          read 8399
-bound review-reader tests          read 8364
+bound review-reader goal           read 3617
+bound review-reader correctness    read 8389
+bound review-reader reuse          read 3175
+bound review-reader simplification read 3175
+bound review-reader efficiency     read 3617
+bound review-reader altitude       read 7947
+bound review-reader rules          read 8509
+bound review-reader tests          read 8474
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
 #
@@ -107,9 +109,9 @@ open  grounder * 1-ground skills/ground/SKILL.md skills/ground-rules/SKILL.md sk
 open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/code-shape.md
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
-bound grounder all 1-ground 14852
-bound grounder all 3-slice  26482
-bound grounder all 4-emit   29282
+bound grounder all 1-ground 14962
+bound grounder all 3-slice  26592
+bound grounder all 4-emit   29392
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #
@@ -127,7 +129,7 @@ open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/gl
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
-bound orchestrate all 0-config    19131
-bound orchestrate all 1-ground    20413
-bound orchestrate all 3-reconcile 26228
-bound orchestrate all 5-close-out 26861
+bound orchestrate all 0-config    19241
+bound orchestrate all 1-ground    20523
+bound orchestrate all 3-reconcile 26338
+bound orchestrate all 5-close-out 26971

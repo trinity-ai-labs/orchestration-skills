@@ -237,6 +237,9 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   an improvised pass that FORKS its reviewers hands them the implementer's whole brief, *commit, push, open a
   PR, hand back* included, which they then execute; **the tell is the worktree rather than the hand-back**, so
   read `git log` on the branch for commits, a push or a PR its reviewers left before you read the report.
+- **What the user authorized for running the change** — where they named a real key or database for this work, quote
+  their words in the brief, and nowhere else is it one (`skills/ground-rules/SKILL.md`, rule 16); otherwise the
+  brief carries no such line, and you never write one in their place.
 - **The handoff ordering — set by the review decision above.** Every slice commits in logical blocks as the work
   lands, pushes and opens a draft PR, and one running no pass then hands back. For the default paste *"Where
   your slice adds a test, run `/pipeline:review` on your draft PR with its tests lens alone."* For a review

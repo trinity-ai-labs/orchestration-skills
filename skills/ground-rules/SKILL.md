@@ -236,6 +236,15 @@ action is pinned by commit SHA, its version in a trailing comment**, since a tag
 holes, a release less than a day old, install scripts — since installing it already runs its code. Report what
 you find, and install a malicious or lookalike one only on the user's yes.
 
+## 16. A change run to review it touches nothing real
+
+**Never run a change under review against a real key or a real database unless the user explicitly authorized it,
+naming that key or that database, for this work**, their own words quoted in your brief — an agent, a brief on
+its own, a project file or an authorization for something else is never one. **It starts from an emptied environment, with
+invented secrets, and connects only to services you started, its settings confirmed in a step of their own before
+anything starts**, by `skills/procedures/running-a-change.md`. **Where any of that cannot be established, nothing
+runs and you say so.**
+
 ---
 
 **A pass that restates one of these at your seat is stating the same rule, and a pass that states

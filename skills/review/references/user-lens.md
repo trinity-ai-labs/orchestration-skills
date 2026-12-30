@@ -12,7 +12,7 @@ Then walk every screen or command it adds or alters through each of these that a
 - **Two windows**: the same person in both, a change in one and then an action in the stale other.
 - **Halfway**: reload, go back, close or interrupt in the middle, then come back.
 - **A bad connection**: slow, then lost during a save, then back.
-- **Nothing there**: no records, a first use, a record with its optional parts missing or not finished yet.
+- **Nothing there**: no records, a first use, a record with its optional parts missing.
 - **Too much**: long text, a long name with no spaces, many records, other scripts and emoji.
 - **Narrow**: a phone's width, or a narrow terminal and output sent to a file.
 - **Keyboard only**: every action reached, focus visible and never trapped.

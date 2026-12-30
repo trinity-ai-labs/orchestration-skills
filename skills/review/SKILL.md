@@ -9,9 +9,9 @@ description: >-
   were dispatched with says to run a review pass for the slice, and whenever you are asked to review,
   tighten, simplify or clean up a change that is already up as a PR. Dispatches one briefed reviewer
   per dimension over that diff — whether the slice's GOAL is met, plus correctness, reuse, simplification,
-  efficiency, altitude, whether each test the diff adds earns its place and a project's stated rules and
-  conventions — then weighs what they report, applies what it judges right, posts its findings onto the PR
-  as a review with one comment beside it per dimension it dispatched, and reports what it rejected.
+  efficiency, altitude, whether each test the diff adds earns its place, a project's stated rules and
+  conventions, and, where the diff earns one, an attacker, a user or a before-and-after comparison — then
+  weighs what they report, applies what it judges right, posts its findings onto the PR as a review with one comment beside it per dimension it dispatched, and reports what it rejected.
 ---
 
 # Review — the pass over your own open PR
@@ -148,7 +148,7 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Reviewer | Reads | What makes its reading different |
 |---|---|---|
 | Goal and stragglers | the diff against the slice's goal, and the change's call sites tree-wide | measures completeness against an intent rather than quality against a standard, and is the one lens that reads outside the diff by default |
-| Correctness | the diff and the code it calls into | the only lens hunting failure, and the one that has to execute the code — for real where rule 16 lets it, in its head where not |
+| Correctness | the diff and the code it calls into | the only lens hunting failure in the code itself, and the one that has to execute the code — for real where rule 16 lets it, in its head where not |
 | Reuse | the diff against the helpers, types and patterns already in the codebase | its evidence is mostly *outside* the diff, so it is the lens that comes back empty when it is not given room to search |
 | Simplification | the diff against itself | asks what could be deleted, which is the one question the author is worst placed to ask about their own work |
 | Efficiency | the diff's loops, lookups and I/O | the only lens with a quantity behind its verdict rather than a judgement |

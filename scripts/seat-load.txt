@@ -101,8 +101,8 @@ bound review-reader efficiency     read 3654
 bound review-reader altitude       read 7984
 bound review-reader rules          read 8546
 bound review-reader tests          read 8511
-bound review-reader attacker       read 4025
-bound review-reader user           read 3990
+bound review-reader attacker       read 4018
+bound review-reader user           read 3986
 bound review-reader comparing      read 3889
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------

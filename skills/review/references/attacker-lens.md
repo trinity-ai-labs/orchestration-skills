@@ -11,9 +11,8 @@ not tried, never as findings.
    each action the change adds or alters. Take it from what the project says the rule is, never from the code that
    enforces it, and report where it says nothing.
 2. **Call the real handler, endpoint or command for each cell**, through the entry an outsider reaches. Vary
-   what the caller controls: somebody else's identifier, values at and past each limit, a number that sorts
-   differently as text, a missing, repeated or extra field, the same call twice and at once, steps out of order,
-   input that ends up in a query, a path, a command or a page.
+   what the caller controls: somebody else's identifier, values at and past each limit, a missing, repeated or
+   extra field, the same call twice and at once, steps out of order, input that ends up in a query, a path, a command or a page.
 3. **Pair every refusal with a control**: the same call by someone allowed, which must succeed. A refusal whose
    control also fails is a broken call, and proves nothing.
 4. **Check that everyone allowed still gets in**: a change that locks out a person the rule admits is a finding too.

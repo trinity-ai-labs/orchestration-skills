@@ -230,8 +230,10 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   the rest of review moves to the epic tip, at the review checkpoints you plan (*Review checkpoints*,
   `skills/execute/references/worktrees-and-branches.md`) and the close-out panel over the whole diff. A slice's
   full `/pipeline:review` pass over its PR before it merges is the exception, for a contract seam later slices
-  build on, for security, auth, data migration or anything irreversible, and for substantial work on an arc with
-  no epic branch, where there is no epic tip to review. Say which in the brief, and record it as
+  build on, for security, auth, money, deleting a person's work, anything open to the network, data migration or
+  anything irreversible, and for substantial work on an arc with
+  no epic branch, where there is no epic tip to review. **There a slice changing a screen or a command also runs the
+  user lens, or the comparing reader where only its looks change**, and the brief names it. Say which in the brief, and record it as
   `skills/execute/references/reviewing.md` says, **your reason beside it where you went against the
   recommendation**; a slice arriving with none, you decide here. ⚠️ **Name the pipeline skill in the brief** —
   an improvised pass that FORKS its reviewers hands them the implementer's whole brief, *commit, push, open a

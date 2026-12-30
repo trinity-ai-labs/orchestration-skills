@@ -127,7 +127,8 @@ dispatches exactly those** — a slice's run of the tests lens alone is the comm
 default** — a host handed no model gives a reviewer the model YOU are running, which fans your own tier
 out once per dimension at a cost nobody chose. **A reader handed one dimension over one diff is
 standard-tier work**, whatever tier this slice is being built at; a dimension you judge genuinely hard on
-this diff you may still spawn higher, saying so in your report.
+this diff you may still spawn higher, saying so in your report. **A user lens or comparing reader that will judge
+screenshots is top-tier work**, since what it reports rests on reading pictures; one with only a command or requests to walk is not.
 
 **A spawn your host REFUSES because too many agents are already running is a reader that has not gone out
 yet, never one that failed** — a wave's slices reach this step at about the same moment, so the host's
@@ -154,6 +155,12 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Altitude | the diff against the layer each piece belongs in | reads placement and naming, not behaviour — a correct line in the wrong layer passes every other lens |
 | Rules & Conventions *(where a project states rules worth a pass)* | the diff against the project's stated conventions and its gate | reads a rulebook rather than code |
 | Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) |
+| Attacker lens *(where the diff touches sign-in, permissions, money, deleting a person's work, or anything open to the network)* | the running change, as each kind of caller | the only lens that reports nothing but what a call got through |
+| User lens *(where the diff changes a screen or a command a person uses)* | the running change, as an impatient person | the only lens that judges the change by using it |
+| Comparing reader *(where the diff changes only colour, wording, assets or a mockup)* | each touched state, before and after | takes the place of the attacker and user lenses, and is the only reader that judges by looking |
+
+**The diff decides which of the last three rows is offered, never the brief's description of the change.** A diff
+that also touches behaviour takes the ordinary rows, and no comparing reader.
 
 **Reuse, simplification, efficiency and altitude look mergeable and are not, and merging them spends
 the one thing N readers buy.** When three of them land on the same site by three different routes, that
@@ -299,6 +306,11 @@ reads. Nor
 
 Paste `skills/review/references/tests-lens.md` whole — it is this dimension's brief.
 
+#### Attacker lens, user lens, comparing reader
+
+Paste the one file that is this reader's brief, whole: `skills/review/references/attacker-lens.md`,
+`skills/review/references/user-lens.md` or `skills/review/references/comparing-reader.md`.
+
 ### The ceiling on every dimension
 
 **Every finding a reviewer reports carries what `skills/ground-rules/SKILL.md` rule 13 asks of anything
@@ -382,6 +394,10 @@ and none of them asks whether it achieved anything, so a diff aimed at the wrong
 report clean and gets steadily tidier. Then work down: a correctness fix can introduce something to
 simplify, and a simplification can expose a correctness problem, so applying a simplification before
 you have applied the correctness fix spends the edit twice.
+
+**An attacker report opening `STOP: three serious findings` stops the slice**: once every reader has reported,
+apply nothing, post as step 4 says, and put the three under your record's decisions needed as a question for the
+user, since three holes in one surface question its design rather than ask for three patches.
 
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a
 pile of them.** The test is *same site, different reasons*:

@@ -71,9 +71,9 @@ open  dispatcher * 4-land        skills/execute/references/landing.md skills/pro
 
 bound dispatcher all 0-read-config 16818
 bound dispatcher all 1-set-up      22816
-bound dispatcher all 2-dispatch    35446
-bound dispatcher all 3-judge       44504
-bound dispatcher all 4-land        53430
+bound dispatcher all 2-dispatch    35484
+bound dispatcher all 3-judge       44542
+bound dispatcher all 4-land        53468
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -83,11 +83,14 @@ bound dispatcher all 4-land        53430
 # point for also open the steps ground rule 16 names.
 
 root  review-reader skills/review/SKILL.md
-modes review-reader goal correctness reuse simplification efficiency altitude rules tests
+modes review-reader goal correctness reuse simplification efficiency altitude rules tests attacker user comparing
 open  review-reader * read skills/ground-rules/SKILL.md
+open  review-reader attacker read skills/review/references/attacker-lens.md
+open  review-reader user read skills/review/references/user-lens.md
+open  review-reader comparing read skills/review/references/comparing-reader.md
 open  review-reader tests read skills/review/references/tests-lens.md skills/glossary/vocabulary/test-types.md
 open  review-reader correctness,altitude,tests read skills/procedures/code-shape.md
-open  review-reader goal,correctness,efficiency read skills/procedures/running-a-change.md
+open  review-reader goal,correctness,efficiency,attacker,user,comparing read skills/procedures/running-a-change.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
 bound review-reader goal           read 3654
@@ -98,6 +101,9 @@ bound review-reader efficiency     read 3654
 bound review-reader altitude       read 7984
 bound review-reader rules          read 8546
 bound review-reader tests          read 8511
+bound review-reader attacker       read 4025
+bound review-reader user           read 3990
+bound review-reader comparing      read 3889
 
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
 #
@@ -110,8 +116,8 @@ open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
 bound grounder all 1-ground 14999
-bound grounder all 3-slice  26629
-bound grounder all 4-emit   29429
+bound grounder all 3-slice  26672
+bound grounder all 4-emit   29472
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #

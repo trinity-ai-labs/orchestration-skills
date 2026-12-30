@@ -15,11 +15,13 @@ is a call of its own, and one that fails or cannot be done ends the run: report 
 
 2. **List every key and address the command can reach**, from the settings code, its defaults and the modules it
    calls. **An address written into the code cannot be overridden, so a command that reaches it does not run**, and
-   neither does one that goes round the environment: a path into the user's home, an OS keychain, a cloud metadata
+   neither does one that goes round the environment: a path into the user's home (step 3's toolchain directory aside), an OS keychain, a cloud metadata
    address, a machine-wide service already holding data. Other commands still may.
 
 3. **Write every override into one file**, an invented value for each key, and for each address a file under the
-   copy or a free port you will serve yourself:
+   copy or a free port you will serve yourself. A toolchain that finds itself through `HOME` may be pointed at by its
+   own variable, such as `RUSTUP_HOME`, naming the directory that holds only the toolchain, never one that may hold a
+   login or a registry token, as `CARGO_HOME` can:
 
    ```sh
    cat >"<copy>/run" <<'RUN'

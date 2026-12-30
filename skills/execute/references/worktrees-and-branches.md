@@ -274,7 +274,7 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   slice merge inside it.** That merge is not where the helper's lookup lands, so every worktree the arc cuts
   afterwards is provisioned the old way and you hand-apply. *Worktree creation* is the authoritative copy.
 - **Where the phase map puts scenarios at a phase's end, play them on the epic tip once that phase's last wave has
-  merged** — before that wave's gate, and before the next phase's first slice forks
+  merged** — before that wave's gate, and before the next phase's first slice forks, the last phase's being left to the close-out
   (`skills/execute/references/playing-a-scenario.md`). One that did not work goes to one fix agent in the epic
   worktree, as a checkpoint's findings do; while one waits on the user, cut only slices that do not depend on that
   phase. **On an arc merging as it goes, play each phase's on the integration tip, the last one's included**, in a

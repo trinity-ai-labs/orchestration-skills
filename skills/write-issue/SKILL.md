@@ -266,7 +266,7 @@ Write the body in this order. Small issues collapse to goal + surface + verify.
   and ratchets will accept for the files it names, since a bar can be expressible, reachable and still ask for
   something that project refuses.
 - **Scenario** (`skills/glossary/vocabulary/scenario.md`) — every item and every boundary carries one or a line
-  saying why it has none, **none being the ordinary answer**: an item's in its `Verify`, a boundary's beside it
+  saying why it has none, **none being the ordinary answer** (work judged by looking carries neither): an item's in its `Verify`, a boundary's beside it
   in the map → `skills/write-issue/references/arc-planning.md`, *Which work gets a scenario*.
 - **Constraints** — the project conventions that bind it, from those routers and chapters, each named by its
   file: compat policy, comment style, the rest.

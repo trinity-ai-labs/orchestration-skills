@@ -73,8 +73,7 @@ agent, and one you write is always played before its work passes. That entry say
 owes no line at all.
 
 - **Boundaries are the main place.** Where a person's path runs on from one item into another, the scenario
-  belongs to the boundary where they meet, never to either item. The last phase's end and the close-out are one
-  boundary, so write it once.
+  belongs to the boundary where they meet, never to either item.
 - **Where a boundary has any, make at least one go wrong on purpose.**
 - **Plan a "goes wrong" only where the tools at hand can do it**: wrong input, done twice, left halfway,
   restarted, connection cut. Any other that matters would end as *could not be tried*, so put it to the user as

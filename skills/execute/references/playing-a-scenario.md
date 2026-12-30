@@ -11,17 +11,16 @@ the phase map. Work that carries none needs nothing here, and you never add one.
   push already started, at the head you will merge. Never while a ticket holds the tree frozen.
 - **What it plays: what ships.** Build it the way the project's release does, read off its agent guidance and
   scripts, and make and start that build by `skills/procedures/running-a-change.md`, in its copy of the head and
-  never in the tree that holds the work, whose env files the build would pick up. Hand over how to start the
+  never in the tree that holds the work, whose env files the build would pick up. A port those steps have you serve runs the real software, such as a database
+  or a queue, never a stand-in, and a step only a stand-in could answer is *could not be tried*. Hand over how to start the
   result, and remove the copy once the player has reported. Where those steps let no release build run, the answer is *could not be tried*, never a play on anything else.
 - **Who: one fresh agent, never the builder, a reviewer, a fix agent or an earlier player of this work**, as each of
   those already knows what it expects to see. This pass declares it. It is of
   `skills/procedures/host-tools.md`'s dispatched reader type, its tier named at the spawn, and one player takes
   every scenario of that slice or boundary.
-- **What you hand it: the scenarios word for word, how to start the product, and a scratchpad** — never the diff,
+- **What you hand it: the scenarios word for word, how to start the product, a scratchpad, and the
+  user's authorization of a real key or database quoted word for word, or the line *no real key or database is authorized*** — never the diff,
   the slice's brief, the PR or your own expectation.
-
-**The player is held to `skills/ground-rules/SKILL.md` rule 16**, so hand it nothing that starts against a real key
-or a real database unless that rule allows it.
 
 ## The brief — paste it, filling the brackets
 
@@ -29,8 +28,10 @@ or a real database unless that rule allows it.
 >
 > **Start it:** `<the command, address or path, and the state it starts in>`
 > **Try each of these, in order:** `<the scenarios, word for word>`
+> **Real keys and databases:** `<the user's words authorizing one, quoted, or: no real key or database is authorized>`
 >
 > - Do what a person would, through what the product shows them, and go by what you see. Open no source file, diff, issue or PR, and never reach past the product into its code or its stored data.
+> - Open pages only in a browser with a fresh profile, holding no login of the user's. With none to be had, a scenario that needs a page could not be tried.
 > - Edit nothing, commit nothing, post nothing and file nothing. Put screenshots and logs in `<scratchpad>`, and stop what you started, by its exact pid.
 > - Give each scenario exactly one answer:
 >   - **Worked** — you reached the end it describes; show the last step, as a screenshot or the output itself.

@@ -70,10 +70,10 @@ open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/g
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
 bound dispatcher all 0-read-config 16853
-bound dispatcher all 1-set-up      22997
-bound dispatcher all 2-dispatch    35731
-bound dispatcher all 3-judge       46696
-bound dispatcher all 4-land        55667
+bound dispatcher all 1-set-up      23005
+bound dispatcher all 2-dispatch    35739
+bound dispatcher all 3-judge       46812
+bound dispatcher all 4-land        55783
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -92,16 +92,16 @@ open  review-reader correctness,altitude,tests read skills/procedures/code-shape
 open  review-reader goal,correctness,efficiency,ui-ux-walk,ui-ux-compare read skills/procedures/running-a-change.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
-bound review-reader goal           read 3777
-bound review-reader correctness    read 8549
+bound review-reader goal           read 3822
+bound review-reader correctness    read 8594
 bound review-reader reuse          read 3222
 bound review-reader simplification read 3222
-bound review-reader efficiency     read 3777
+bound review-reader efficiency     read 3822
 bound review-reader altitude       read 7994
 bound review-reader rules          read 8556
 bound review-reader tests          read 8521
-bound review-reader ui-ux-walk     read 4274
-bound review-reader ui-ux-compare  read 4003
+bound review-reader ui-ux-walk     read 4319
+bound review-reader ui-ux-compare  read 4048
 
 # --- player — one scenario play, briefed by playing-a-scenario.md --------------
 #
@@ -145,6 +145,6 @@ open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
 bound orchestrate all 0-config    19614
-bound orchestrate all 1-ground    21214
-bound orchestrate all 3-reconcile 27029
-bound orchestrate all 5-close-out 27662
+bound orchestrate all 1-ground    21238
+bound orchestrate all 3-reconcile 27062
+bound orchestrate all 5-close-out 27695

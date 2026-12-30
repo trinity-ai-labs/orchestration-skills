@@ -481,10 +481,6 @@ the last review and **merge and clean up** — and the *order* matters because o
 section): the implementer has already pushed everything, so you **remove the worktree first**, then merge with
 `gh pr merge --merge --delete-branch`.
 
-**Where the slice or the boundary carries a scenario, being satisfied with the diff is not enough to merge: it is
-played first** (`skills/execute/references/playing-a-scenario.md`), and with no `scenario/` comment whose answer
-still covers the head it has not been, whatever the hand-back says.
-
 **Under a remote gate whose CI went green before the hand-back, your satisfaction is not the only
 precondition on this step — the implementer's hand-back is.** A green CI says a gate finished and nothing
 about whether that agent is still working, and this step tears down the tree it may still be standing in;

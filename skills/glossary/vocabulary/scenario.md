@@ -11,7 +11,9 @@ It sits in one of two places:
 
 - **on a slice** — where that slice alone changes something a person does, and a bug there would really hurt;
 - **at a boundary** — the end of a phase, or an epic's close-out — where it is longer and crosses several
-  slices, the parts meeting there for the first time.
+  slices, the parts meeting there for the first time. On an epic branch
+  (`skills/glossary/vocabulary/epic-branch.md`) the last phase's end and the close-out are one
+  boundary, its scenarios written once and played at the close-out.
 
 **One that goes wrong on purpose** is a scenario whose person gives wrong input, does a step twice, leaves
 halfway, restarts, or loses the connection, and whose end is what the product should show then.

@@ -405,6 +405,9 @@ record's decisions needed as one question for the user, since three or more hole
 rather than ask for a patch each. **Your record's
 verdict is blocked on that answer, and the merge waits for it.**
 
+**What a user lens lists under *For the user* goes under your record's decisions needed as it stands**, with its
+pictures' paths, since neither you nor the reader can answer it.
+
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a
 pile of them.** The test is *same site, different reasons*:
 

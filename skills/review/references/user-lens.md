@@ -2,7 +2,8 @@
 
 Reference for `skills/review/SKILL.md`, step 2: the user lens's brief.
 
-**Use this change the way an impatient person would, and report what went wrong for them.** Every run is made as
+**Use this change the way an impatient person would, and report what broke and what made no
+sense to them.** Every run is made as
 `skills/procedures/running-a-change.md` says, over throwaway data you made up or the project seeds.
 
 **First do what the change is for, once, start to finish**, through the page or command a person reaches it by.
@@ -17,8 +18,16 @@ Then walk every screen or command it adds or alters through each of these that a
 - **Narrow**: a phone's width, or a narrow terminal and output sent to a file.
 - **Keyboard only**: every action reached, focus visible and never trapped.
 
-At each one ask whether the person can tell what happened, whether anything was lost or done twice, and whether
-they can carry on.
+At each one, the first walk included, ask whether anything was lost or done twice, and whether it makes sense to the
+person: each step follows from the last, it works the way the rest of the product does the same thing, they can see
+the result of what they did, and there is a way on from where they end up. **A flow that works as written and makes
+no sense is a finding**, and it names what the person expects and why — the sibling screen, the step before, the
+words on the button — or it is only taste.
+
+**Something you watch or play** — a game, an animation, a drawing or sound tool — **you play for real**, long enough
+to get past the start, and look at the result. Take pictures over time, never one, and say whether it responds,
+reads and moves the way a player would expect. **What only a person can judge, such as whether it is fun, is never
+your verdict**: list it under *For the user*, as a question with its pictures.
 
 **Keep a picture of each state you walked**, a screenshot or a command's own output, in a directory outside the
 repository and outside the copy you remove, and list each path with the state it shows.

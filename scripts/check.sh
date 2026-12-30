@@ -80,7 +80,7 @@ fi
 # --- 1. shell scripts lint at their declared dialect -------------------------
 
 sh_files=''
-for f in bin/*.sh scripts/*.sh; do
+for f in bin/*.sh scripts/*.sh scripts/review-fixture/*.sh; do
 	[ -f "$f" ] || continue
 	sh_files="$sh_files $f"
 done

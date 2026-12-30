@@ -1,0 +1,6 @@
+Add extensions, reservations, late charges and a usage report
+
+Members can extend a loan, twice at most, and join the queue for a tool they
+are allowed to borrow. Staff can charge every late loan and see how much each
+tool is used. Borrowing the same tool again within ten minutes returns the
+loan the member already has, so a form sent twice borrows once.

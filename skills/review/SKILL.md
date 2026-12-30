@@ -232,6 +232,7 @@ asks a reviewer to change anything.
 - Dead code: unused variables, unreachable branches, functions never called.
 - Over-defensive guards for states the surrounding code makes impossible.
 - Nested conditionals that flatten cleanly with early returns.
+- A consumer the user has named counts as a use or a caller here (`skills/ground-rules/SKILL.md`, rule 12).
 
 **Not observable behavior, though**, unless it is a correctness defect you can name. A "cleanup" that
 changes what the code does is a behavior change wearing a cleanup's clothes.

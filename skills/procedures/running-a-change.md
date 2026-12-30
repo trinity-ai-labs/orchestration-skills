@@ -30,19 +30,25 @@ is a call of its own, and one that fails or cannot be done ends the run: report 
    RUN
    ```
 
-4. **Check the settings, and start nothing in this call**: `sh "<copy>/run" <command>`, where the command only
+4. **Install what the project needs, through `sh "<copy>/run"`, with install scripts off**, so no code of the
+   project's or a package's runs yet. A public package registry with no login is the one outside address allowed.
+
+5. **Check the settings, and start nothing in this call**: `sh "<copy>/run" <command>`, where the command only
    loads the project's own settings code and prints, for each key and address in step 2, its name and whether it
    equals your value — never the value, which would be the real one exactly when the check fails.
 
-5. **Only when you have read that every one matches**, `cp "<copy>/run" "<copy>/start"`. A setting changed later
-   deletes `start` and goes back to step 4.
+6. **Only when you have read that every one matches**, `cp "<copy>/run" "<copy>/start"`. A setting changed later
+   deletes `start` and goes back to step 5.
 
-6. **Install, seed and start only through `sh "<copy>/start" <command>`**, which does not exist until step 5. An
-   install may download from a public package registry with no login, the one outside address allowed. Start a
-   service, use it and stop it by its exact pid in one call, bounded by that call's timeout.
+7. **Seed, start and use the change only through `sh "<copy>/start" <command>`**, which does not exist until step
+   6; a package's install script that has to run goes through it too. Run a service as a background command and note
+   its exact pid; where your host ends a background command with the call, start, use and stop it in one call.
+   **Open its pages only in a browser with a fresh profile, holding no login of the user's**, and open
+   none where you have no such browser or where the page's own code calls a real service at a written-in address.
 
-7. **Remove the copy, a failed run included**: `rm -rf -- "<copy>"` with the literal path. Then check nothing you
-   started still runs and the repository's `git status --porcelain` is as it was.
+8. **Stop each service by its pid and remove the copy, a failed or abandoned run included**: `rm -rf -- "<copy>"`
+   with the literal path. Then check nothing you started still runs and the repository's `git status --porcelain`
+   is as it was.
 
 **Where the user authorized a real key or database**, put that one in step 3 under the name they gave, and keep
 every other setting invented.

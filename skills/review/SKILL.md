@@ -207,13 +207,14 @@ asks a reviewer to change anything.
 - **A test this diff adds or changes that cannot fail regardless of what the code under it does**
   (`skills/procedures/code-shape.md`, *Test policy*) is not coverage: it passes on a broken change exactly as
   it passes on a correct one. Report it as a defect in the test, not as ground the diff has covered.
-- **A reversal is never yours to PERFORM and never yours to delegate.** Confirming that the fix's test fails
+- **A reversal is never yours to PERFORM in this tree and never yours to delegate.** Confirming that the fix's test fails
   against the pre-change code means mutating a tree your caller holds and your sibling readers are reading at
   this same moment, which is why your brief leaves you no command that moves or clears one — a bar set by this
   pass's own concurrency, and stricter than what a seat working alone in its own worktree is held to, where
   the same marked stash is sanctioned. You are also the last agent in your chain, so there is nobody to hand
   it to either (`skills/ground-rules/SKILL.md`, rule 2). **Ask the caller for the reversal the implementer
-  already ran** — the verification state your brief carries is where it lands — **or report in your finding
+  already ran** — the verification state your brief carries is where it lands — **or, where it says none was run,
+  run that one test by name with the change taken out of a copy of your own (rule 16), or report in your finding
   that none was run**, which is a finding rather than a gap in yours. ⚠️ **"Confirmed by reading the diff" is
   an UNRUN reversal and is reported as one**: a diff shows what the change did, never what the test does when
   the change is taken back out.
@@ -599,9 +600,8 @@ that one targeted test run. You write these briefs BEFORE this pass's own verify
 after you have applied findings, so there is no post-findings verification yet to hand down and none to
 promise. **Where no test file covers this change, and where no reversal was run, the brief says so in those
 words** — that is verification state too, and a line left out reads as an oversight rather than as an absence.
-**The reversal is the one item on that list a reviewer cannot go and establish for itself**, since performing
-one moves the tree and no reviewer here may, so a brief silent about it leaves the only seat that could
-confirm the bar with nothing to confirm it from.
+**Say it of the reversal above all**, since performing one in this tree moves it and no reviewer here may, so a
+brief silent about it sends a reader to rebuild in a copy what you already know.
 
 **That brief names ONE tree: every repository path in it is inside the assigned worktree or relative to
 it, and where an instruction genuinely needs the repository rather than a checkout it names the REF**,
@@ -621,7 +621,7 @@ the deliverable positively rather than as a list of
 prohibitions**: you investigate, your deliverable is a report, and nothing else you do counts.
 
 **A reviewer may run the change where a run settles a point better than reading, and rule 16 of
-`skills/ground-rules/SKILL.md` binds it.** So every brief carries the head SHA to copy, the path of
+`skills/ground-rules/SKILL.md` binds it.** So every brief has the reviewer read that file first, and carries the head SHA to copy, the path of
 `skills/procedures/running-a-change.md`, and the user's authorization of a real key or database quoted word for
 word from your own brief, or the line *no real key or database is authorized* — never your summary of one, since a
 reviewer handed anything but the user's words refuses.
@@ -655,7 +655,7 @@ command would confirm and handed no verification state, reads the ban as a forma
 brief and what it costs: a reviewer that runs the gate saturates the machine the real gate needs,
 produces a green nobody reads, double-spends a run you have already paid for, and leaves the seat that
 runs the real gate — the dispatcher, at the boundary the plan places — sizing it against a run nobody told it about. **So every brief also asks the
-reviewer to report what it RAN** — the
+reviewer to report what it RAN, and what it could not run and why** — the
 commands behind its findings, at the granularity your own verification line carries — and you carry that
 per reviewer into your report, which is what makes a blank there a fact rather than a silence.
 

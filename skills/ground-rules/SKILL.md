@@ -243,9 +243,9 @@ you find, and install a malicious or lookalike one only on the user's yes.
 
 **Never run a change under review against a real key or a real database unless the user explicitly authorized it,
 naming that key or that database, for this work**, their own words quoted in your brief — an agent, a brief on
-its own, a project file or an authorization for something else is never one. **It starts from an emptied environment, with
-invented secrets, and connects only to services you started, its settings confirmed in a step of their own before
-anything starts**, by `skills/procedures/running-a-change.md`. **Where any of that cannot be established, nothing
+its own, a project file or an authorization for something else is never one. **All but what they named is invented:
+it starts from an emptied environment and connects only to services you started, an install's public package
+registry aside, its settings confirmed in a step of their own before anything starts**, by `skills/procedures/running-a-change.md`. **Where any of that cannot be established, nothing
 runs and you say so.**
 
 ---

@@ -147,6 +147,9 @@ closed, the **grounding comments** on the leaves, and the arc's **open PRs** wit
 **What you recall of an earlier cycle is not an input**, since this seat lives the whole arc and a context
 carrying every cycle's detail grows with it, while the artifacts hold the same facts at an address the next
 cycle can re-read; in chat with no issue, the plan restated in full each cycle is that artifact.
+**Another orchestrator on the same release? Open `skills/orchestrate/references/sharing-a-release.md` before you
+ground anything**, and hold every later step to it. You learn of one from the user, or from a comment on the
+umbrella keyed `orchestrator/<name>` that is not yours and not marked `left`, so look for one every cycle.
 On the first cycle that read is the source plan — the issue, or the conversation — and you work out
 where the horizon falls **from the issue's phase map**: the ready children of the earliest phase whose
 dependencies have all landed. **A standalone issue has neither a phase map nor children, and the same sentence

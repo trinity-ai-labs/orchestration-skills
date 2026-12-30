@@ -16,6 +16,7 @@ list and say so in your report.**
 | List the live ones — the agents YOU spawned, never their children | `ListAgents` | `list_agents` |
 | Stop one — the SECOND lever, for a changed scope | `TaskStop` | `interrupt_agent` — observed |
 | Reach the agent that SPAWNED you, from inside a sub-agent | `SendMessage`, `to: "main"` — from a BACKGROUND sub-agent | **not established — read your tool list** |
+| Reach another session of the user's, one you did not spawn | `ListAgents` also shows the user's other live sessions, and `SendMessage` reaches one by the name it prints; across devices, only with remote control on in each — observed | **not established — read your tool list** |
 | Self-paced tick | `ScheduleWakeup`, ≈600s | `wait_agent`, `timeout_ms` 300000–600000 |
 | Persistent watch over a ledger directory | `Monitor`, whose command runs in **zsh** on macOS | **not established — read your tool list** |
 | Longest single foreground command | the shell tool's `timeout`, up to 600000 ms (default 120000); past it, the shell tool's `run_in_background: true`, whose exit re-invokes you (the row below) | **not established — read your tool list** |

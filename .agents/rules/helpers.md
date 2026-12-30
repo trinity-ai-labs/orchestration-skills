@@ -72,19 +72,20 @@ the draft SKIPPED a check whose workflow at the head names `ready_for_review` in
 the PR ready before the teardown, waits a bounded two minutes for each such check to re-run, then on
 `gh pr checks --watch --fail-fast`, and on anything but green puts the draft flag back and exits `1` with the
 worktree intact. **`--no-sync` drops one thing, the advance of the local base branch, wherever that branch is
-checked out**: every check and the merge order stand, `origin` is fetched and has to carry the merge commit or
-the run exits `1`, and the `done` line says how far behind the local base was left. A main checkout that moved
-meanwhile is reported there rather than failed on, since the flag means another session owns its moves, and one
-standing on the head branch is refused before anything irreversible, since `gh pr merge --delete-branch` would
-switch it to the base. The flag is read wherever it stands among the arguments, and any other argument starting
-with `-` prints the usage line and exits `1`. `remove-worktree`
-takes a branch leaf or an absolute path, and after the removal (or the prune, for a tree already absent) prints its own `reclaim:` lines while running the
-project's `reclaim.drop`, which can never change its exit status; `setup-workspace`
-takes `[--dry-run] <branch> [repo …]` or `[--dry-run] <branch> --exclude <repo,repo>`, and prints
-`READY: <path>`. The `READY:` line's shape is what callers parse, so an addition to a helper's output goes on
-its OWN line rather than into that one. **A `git` call that fails where the helper assumed it would succeed
-exits `1`, with a helper-owned message on stderr, in both ports** — never git's own status leaking through,
-and never a silent success: a substitution inside an `echo` takes its status from the `echo`.
+checked out**: every check before the merge and the merge order stand, `origin` is fetched and has to carry the
+merge commit or the run exits `1`, and the `done` line says how far behind the local base was left, and any
+commits it carries that `origin` does not. A main checkout that moved meanwhile is reported there rather than
+failed on, since the flag means another session owns its moves, and one standing on the head branch is refused
+before anything irreversible where the merge is a merge commit still to be made, since `gh pr merge
+--delete-branch` would switch it to the base. The flag is read wherever it stands among the arguments, and any
+other argument starting with `-` prints the usage line and exits `1`. `remove-worktree` takes a branch leaf or
+an absolute path, and after the removal (or the prune, for a tree already absent) prints its own `reclaim:`
+lines while running the project's `reclaim.drop`, which can never change its exit status; `setup-workspace`
+takes `[--dry-run] <branch> [repo …]` or `[--dry-run] <branch> --exclude <repo,repo>`, and prints `READY:
+<path>`. The `READY:` line's shape is what callers parse, so an addition to a helper's output goes on its OWN
+line rather than into that one. **A `git` call that fails where the helper assumed it would succeed exits `1`,
+with a helper-owned message on stderr, in both ports** — never git's own status leaking through, and never a
+silent success: a substitution inside an `echo` takes its status from the `echo`.
 
 Every helper that builds a path under the worktree home resolves it the one way
 `skills/procedures/worktree-helper.md` states, from its own copy of the resolver, and

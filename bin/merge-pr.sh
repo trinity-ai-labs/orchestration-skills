@@ -119,8 +119,9 @@
 # still fetched and still has to carry the merge commit, but no local copy of the
 # base branch is advanced, wherever it is checked out. It is for the one state the
 # default cannot serve — another session owns the moves of the checkout standing on
-# the base, and a fast-forward there would change files under it. The done line then
-# says how far behind the base was left, since nothing else will.
+# the base, and a fast-forward there would change files under it. So step 7 reports a
+# checkout that moved instead of failing on it, and the done line says how far behind
+# the base was left, since nothing else will.
 set -euo pipefail
 
 # --- Windows/MSYS path helpers -----------------------------------------------
@@ -1682,8 +1683,17 @@ if [ -n "$NO_SYNC" ]; then
   if git -C "$MAIN" show-ref --verify --quiet "refs/heads/$BASE_BRANCH"; then
     git_out -C "$MAIN" rev-list --count "refs/heads/$BASE_BRANCH..refs/remotes/origin/$BASE_BRANCH"
     BEHIND="$GIT_OUT"
-    LEFT_NOTE="local '$BASE_BRANCH' was NOT synced (--no-sync) and is $BEHIND commit(s) behind 'origin/$BASE_BRANCH' — sync it before the next worktree is cut from it"
-    [ "$BEHIND" -ne 0 ] || LEFT_NOTE="local '$BASE_BRANCH' was NOT synced by this run (--no-sync), but another process has already brought it up to 'origin/$BASE_BRANCH'"
+    git_out -C "$MAIN" rev-list --count "refs/remotes/origin/$BASE_BRANCH..refs/heads/$BASE_BRANCH"
+    AHEAD="$GIT_OUT"
+    # Commits origin does not have are what the default sync refuses over, and a
+    # caller told only "behind" would try a fast-forward that cannot work.
+    if [ "$AHEAD" -ne 0 ]; then
+      LEFT_NOTE="local '$BASE_BRANCH' was NOT synced (--no-sync), is $BEHIND commit(s) behind 'origin/$BASE_BRANCH' and carries $AHEAD commit(s) it does not — reconcile it by hand before the next worktree is cut from it"
+    elif [ "$BEHIND" -ne 0 ]; then
+      LEFT_NOTE="local '$BASE_BRANCH' was NOT synced (--no-sync) and is $BEHIND commit(s) behind 'origin/$BASE_BRANCH' — sync it before the next worktree is cut from it"
+    else
+      LEFT_NOTE="local '$BASE_BRANCH' was NOT synced by this run (--no-sync), but another process has already brought it up to 'origin/$BASE_BRANCH'"
+    fi
   else
     LEFT_NOTE="no local '$BASE_BRANCH' exists and none was created (--no-sync) — create it from 'origin/$BASE_BRANCH' before the next worktree is cut from it"
   fi

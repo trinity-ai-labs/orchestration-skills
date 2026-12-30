@@ -124,8 +124,8 @@ roll — the last release has landed and the next branch has not been cut → `/
 for that moment, and repairing the config first would write down a branch that is on its way out.
 **Where the two are indistinguishable, ask; do not pick** — writing `integrationBranch` to whatever branch
 happens to be checked out is the failure mode, not the fix. Either way,
-**sync the main checkout before the first cut**, since the helper reads that working copy rather than the
-remote (`skills/procedures/worktree-helper.md`).
+**sync the main checkout before the first cut**, or have the session that owns its moves do it, since the helper
+reads that working copy rather than the remote (`skills/procedures/worktree-helper.md`).
 
 **And the window closes at dispatch.** Once worktrees are live the config is **frozen for the arc**: drift is
 stop-and-report, never repair, because that same working copy is what every later cut is provisioned from and

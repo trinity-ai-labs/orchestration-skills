@@ -130,8 +130,9 @@
 # still fetched and still has to carry the merge commit, but no local copy of the
 # base branch is advanced, wherever it is checked out. It is for the one state the
 # default cannot serve - another session owns the moves of the checkout standing on
-# the base, and a fast-forward there would change files under it. The done line then
-# says how far behind the base was left, since nothing else will.
+# the base, and a fast-forward there would change files under it. So step 7 reports a
+# checkout that moved instead of failing on it, and the done line says how far behind
+# the base was left, since nothing else will.
 
 # The analogue of `set -e`, and it covers CMDLET failures only. Whether a native
 # command's non-zero exit ALSO raises a terminating error is a separate switch, so
@@ -1983,9 +1984,15 @@ if ($NoSync) {
         $checkoutNote = "main checkout moved by another process during this run, from '$StartBranch' at $StartHead to '$nowBranch' at $nowHead"
     }
     if (Test-GitSuccess @('-C', $Main, 'show-ref', '--verify', '--quiet', "refs/heads/$BaseBranch")) {
-        $behind = Get-GitOutput @('-C', $Main, 'rev-list', '--count', "refs/heads/$BaseBranch..refs/remotes/origin/$BaseBranch")
-        $leftNote = "local '$BaseBranch' was NOT synced (--no-sync) and is $behind commit(s) behind 'origin/$BaseBranch' - sync it before the next worktree is cut from it"
-        if ([int]$behind -eq 0) {
+        $behind = [int](Get-GitOutput @('-C', $Main, 'rev-list', '--count', "refs/heads/$BaseBranch..refs/remotes/origin/$BaseBranch"))
+        $ahead = [int](Get-GitOutput @('-C', $Main, 'rev-list', '--count', "refs/remotes/origin/$BaseBranch..refs/heads/$BaseBranch"))
+        # Commits origin does not have are what the default sync refuses over, and a
+        # caller told only "behind" would try a fast-forward that cannot work.
+        if ($ahead -ne 0) {
+            $leftNote = "local '$BaseBranch' was NOT synced (--no-sync), is $behind commit(s) behind 'origin/$BaseBranch' and carries $ahead commit(s) it does not - reconcile it by hand before the next worktree is cut from it"
+        } elseif ($behind -ne 0) {
+            $leftNote = "local '$BaseBranch' was NOT synced (--no-sync) and is $behind commit(s) behind 'origin/$BaseBranch' - sync it before the next worktree is cut from it"
+        } else {
             $leftNote = "local '$BaseBranch' was NOT synced by this run (--no-sync), but another process has already brought it up to 'origin/$BaseBranch'"
         }
     } else {

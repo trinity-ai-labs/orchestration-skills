@@ -292,10 +292,12 @@ hand-run sync can't get dropped: don't split these steps back out by hand unless
 case.
 
 **Another session owning the checkout's moves is a case it handles: `merge-pr.sh --no-sync <pr-number>`** runs
-every check and step above and leaves the local base unmoved. **Pass it only where you can name that owner and
-the checkout it holds is standing on this PR's base**, since anywhere else the ordinary sync never touches that
-checkout and skipping it only leaves a stale base behind. **Your merge report names the owner and says the local
-base was left behind**, and nothing is cut from that base until the owner has pulled it
+every check before the merge, in the same order, and leaves the local base unmoved. **Pass it only where you can
+name that owner and the checkout it holds is standing on this PR's base, or on its head**, where the flag
+refuses rather than let the merge switch it. Anywhere else the ordinary sync never touches that checkout and
+skipping it only leaves a stale base behind; where that run exits `1` because the owner moved the checkout
+meanwhile, the PR is merged, so confirm the base is synced rather than re-running. **Your merge report names the
+owner and says the local base was left behind**, and nothing is cut from that base until the owner has pulled it
 (`skills/execute/references/worktrees-and-branches.md`, invariant 2).
 
 **Of the steps below, the one the helper cannot do is closing the issues the work resolved — and it is the one

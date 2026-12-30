@@ -60,6 +60,11 @@ PR, and for a boundary with no PR of its own on the umbrella, or in the restated
 tests or docs ends it**, so the scenarios are played again; hold the tick's base merge out of a close-out's tree
 from the play until the merge, or each tick costs another play. **A phase end's is owed once**: a fix to that
 phase before the next one starts reopens it, a later phase's commits and a base merge never do.
+**Every answer covers the scenario's words as they were played too**: one written, reworded or named to be played
+again since is owed a play, whether or not a commit followed.
 
-⛔ **Nothing passes with a scenario nobody played, whatever lighter route the work takes** — no review pass, a
+**The user's word letting a scenario through untried outlasts those commits**: quote it again beside each new head
+and neither play that scenario nor ask again, until what stopped it is gone or a rewording changes what it asks.
+
+⛔ **Nothing passes with a scenario nobody played and the user has not let through, whatever lighter route the work takes** — no review pass, a
 docs-only gate, a merge as it goes, a one-line fix.

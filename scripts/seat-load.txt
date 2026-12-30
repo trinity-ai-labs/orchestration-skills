@@ -72,8 +72,8 @@ open  dispatcher * 4-land        skills/execute/references/landing.md skills/pro
 bound dispatcher all 0-read-config 16853
 bound dispatcher all 1-set-up      22997
 bound dispatcher all 2-dispatch    35744
-bound dispatcher all 3-judge       46612
-bound dispatcher all 4-land        55583
+bound dispatcher all 3-judge       46689
+bound dispatcher all 4-land        55660
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #

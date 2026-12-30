@@ -223,6 +223,9 @@ have exactly one correct order, and syncing the local integration branch is the 
 ask its owner, and say in your posted verdict which you did**, since each arc is green alone and only the pair
 breaks.
 
+**A PR whose work carries a scenario is merged, or held for a flag, only once an answer that lets it pass covers
+its head** (`skills/execute/references/playing-a-scenario.md`, *Act on the answer*).
+
 **One check stands in front of everything below, and it is a NEW step rather than a change to any of them:
 whether this merge is yours to make at all.** Take the key off the branch this PR TARGETS, which is what each
 key is named for (`skills/procedures/config-keys.md`): **`autoMergeOntoEpic`** where it targets an **epic
@@ -262,7 +265,8 @@ instruction handled like any other — `merge-pr.sh <pr-number>` runs completely
 this file applies unchanged from there. ⚠️ **A hold is unbounded, so treat the base as having MOVED when you
 come back to it**: `merge-pr.sh` checks mergeability and stops cleanly on a conflict, but a gate verdict
 older than the base it is now merging into is a verdict about a tree nobody holds, so re-gate before you
-merge where the integration branch has moved since that comment was last written — into an epic branch the
+merge where the integration branch has moved since that comment was last written, and where it carries a scenario
+merge that base in and play it again first — into an epic branch the
 close-out gate reads it instead.
 
 The steps below have exactly one correct order, and syncing the local integration branch is the one with

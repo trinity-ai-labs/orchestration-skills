@@ -49,12 +49,12 @@ open  implementer *      7-review              skills/execute/references/impleme
 open  implementer *      8-hand-back           skills/procedures/github-writes.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/implementer-hand-back.md
 open  implementer *      9-brief-wrong         skills/execute/references/implementer-brief-wrong.md
 
-bound implementer all     1-2-before-first-edit 7068
-bound implementer all     3-build               14836
-bound implementer all     4-docs                20710
-bound implementer all     7-review              21257
-bound implementer all     8-hand-back           22843
-bound implementer all     9-brief-wrong         24853
+bound implementer all     1-2-before-first-edit 7141
+bound implementer all     3-build               14909
+bound implementer all     4-docs                20783
+bound implementer all     7-review              21330
+bound implementer all     8-hand-back           22916
+bound implementer all     9-brief-wrong         24926
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -66,14 +66,14 @@ modes dispatcher all
 open  dispatcher * 0-read-config skills/execute/SKILL.md skills/ground-rules/SKILL.md skills/execute/references/dispatcher.md skills/execute/references/per-project-config.md skills/procedures/config-keys.md skills/procedures/worktree-helper.md skills/procedures/host-tools.md
 open  dispatcher * 1-set-up      skills/execute/references/worktrees-and-branches.md
 open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
-open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md
+open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/playing-a-scenario.md skills/glossary/vocabulary/scenario.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16828
-bound dispatcher all 1-set-up      22826
-bound dispatcher all 2-dispatch    35528
-bound dispatcher all 3-judge       44586
-bound dispatcher all 4-land        53512
+bound dispatcher all 0-read-config 16853
+bound dispatcher all 1-set-up      22997
+bound dispatcher all 2-dispatch    35744
+bound dispatcher all 3-judge       46045
+bound dispatcher all 4-land        55016
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -105,6 +105,17 @@ bound review-reader attacker       read 4124
 bound review-reader user           read 4088
 bound review-reader comparing      read 3992
 
+# --- player — one scenario play, briefed by playing-a-scenario.md --------------
+#
+# A player is handed the brief that file carries, never the file, so it is the
+# root and is not counted.
+
+root  player skills/execute/references/playing-a-scenario.md
+modes player all
+open  player * play skills/ground-rules/SKILL.md
+
+bound player all play 3222
+
 # --- grounder — skills/ground/SKILL.md's actions --------------------------------
 #
 # Step 2 (validate the plan) opens no file of its own.
@@ -116,8 +127,8 @@ open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
 bound grounder all 1-ground 15009
-bound grounder all 3-slice  26684
-bound grounder all 4-emit   29484
+bound grounder all 3-slice  26779
+bound grounder all 4-emit   29640
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #
@@ -131,11 +142,11 @@ bound grounder all 4-emit   29484
 root  orchestrate skills/orchestrate/SKILL.md
 modes orchestrate all
 open  orchestrate * 0-config    skills/orchestrate/SKILL.md skills/ground-rules/SKILL.md skills/procedures/config-keys.md skills/glossary/vocabulary/integration-branch.md skills/procedures/agent-guidance-layout.md skills/glossary/vocabulary/agent-guidance.md skills/glossary/vocabulary/code-shape.md skills/procedures/worktree-helper.md
-open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/glossary/vocabulary/outcome-record.md skills/glossary/vocabulary/hand-back-record.md skills/glossary/vocabulary/adjacent.md
+open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/glossary/vocabulary/outcome-record.md skills/glossary/vocabulary/hand-back-record.md skills/glossary/vocabulary/scenario.md skills/glossary/vocabulary/adjacent.md
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
 open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
-bound orchestrate all 0-config    19288
-bound orchestrate all 1-ground    20570
-bound orchestrate all 3-reconcile 26385
-bound orchestrate all 5-close-out 27018
+bound orchestrate all 0-config    19614
+bound orchestrate all 1-ground    21214
+bound orchestrate all 3-reconcile 27029
+bound orchestrate all 5-close-out 27662

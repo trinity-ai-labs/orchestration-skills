@@ -105,6 +105,11 @@ edit:** ⛔ **Never stash the whole tree for a reversal**: it carries that test'
 change, leaving the bar nothing to run, and the pop back over a breaking edit is refused outright with your
 entry left on the stack.
 
+**A scenario in your verify bar (`skills/glossary/vocabulary/scenario.md`) is what a person will try, so build to
+it, and never play it as its proof** — a fresh player your dispatcher sends does, after your hand-back. Report
+your own hand checks as hand checks, never as the scenario having worked. **Where a user sent you directly, tell
+them it is unplayed and the PR should not merge until a fresh agent has played it.**
+
 ## When the BRIEF is wrong — raise it, never resolve it silently
 
 **The rest of this is `skills/execute/references/implementer-brief-wrong.md`**; four of its rules bind

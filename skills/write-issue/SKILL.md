@@ -106,6 +106,8 @@ superseded leaf in the one direction is untrue of it in the other.
   the link and a markdown-only umbrella's fallback reads the checklist, so a superseded leaf keeping either
   one still reads as live to the reader that keys on it, and a replacement given only one is invisible to the
   other. Step 4's mechanics carry a replacement exactly as they carry any child.
+- **A superseded leaf's scenario survives word for word**, on the replacement that now holds its whole path, or at
+  the boundary where the replacements meet.
 - **Rewrite the umbrella's checklist BEFORE the close, not after.** That body is the live remaining plan and
   is re-read every cycle, so an agent arriving between the two writes has to find every leaf that remains
   named in it; closing first leaves the plan short by everything the report covered.
@@ -263,6 +265,9 @@ Write the body in this order. Small issues collapse to goal + surface + verify.
   is reachable from where the work will live; and any requirement against what the project's own gate, linter
   and ratchets will accept for the files it names, since a bar can be expressible, reachable and still ask for
   something that project refuses.
+- **Scenario** (`skills/glossary/vocabulary/scenario.md`) — every item and every boundary carries one or a line
+  saying why it has none, **none being the ordinary answer**: an item's in its `Verify`, a boundary's beside it
+  in the map → `skills/write-issue/references/arc-planning.md`, *Which work gets a scenario*.
 - **Constraints** — the project conventions that bind it, from those routers and chapters, each named by its
   file: compat policy, comment style, the rest.
 

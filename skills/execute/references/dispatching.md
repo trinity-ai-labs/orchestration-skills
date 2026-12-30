@@ -148,6 +148,9 @@ Your brief carries the **task-specific context the skill can't know**, plus the 
   way to see that the route is wrong. **Where the breakdown handed you no goal, write one and say that you
   did**; where you genuinely cannot, say that too, rather than leaving it to be inferred from the brief by the
   two parties downstream who then score that brief against itself.
+- **The slice's scenario, word for word, where its `Verify` carries one**
+  (`skills/glossary/vocabulary/scenario.md`), with one sentence beside it: *build to this; a fresh player tries
+  it after you hand back, and you do not*. Where it carries a reason for none, the brief says nothing.
 - **Scope + hard do-not-touch boundaries.** The other slices'/phases' core files this task must NOT edit.
   **And where the scope is an enumeration — the consumers, the call sites, the declarations of a chain — say
   in the brief that the list is a FLOOR on what the change must reach, while the fence stays the CEILING on

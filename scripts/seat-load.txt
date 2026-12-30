@@ -71,9 +71,9 @@ open  dispatcher * 4-land        skills/execute/references/landing.md skills/pro
 
 bound dispatcher all 0-read-config 16853
 bound dispatcher all 1-set-up      22997
-bound dispatcher all 2-dispatch    35744
-bound dispatcher all 3-judge       46709
-bound dispatcher all 4-land        55680
+bound dispatcher all 2-dispatch    35731
+bound dispatcher all 3-judge       46696
+bound dispatcher all 4-land        55667
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -83,13 +83,13 @@ bound dispatcher all 4-land        55680
 # point for also open the steps ground rule 16 names.
 
 root  review-reader skills/review/SKILL.md
-modes review-reader goal correctness reuse simplification efficiency altitude rules tests user comparing
+modes review-reader goal correctness reuse simplification efficiency altitude rules tests ui-ux-walk ui-ux-compare
 open  review-reader * read skills/ground-rules/SKILL.md
-open  review-reader user read skills/review/references/user-lens.md
-open  review-reader comparing read skills/review/references/comparing-reader.md
+open  review-reader ui-ux-walk read skills/review/references/ui-ux-walk.md
+open  review-reader ui-ux-compare read skills/review/references/ui-ux-compare.md
 open  review-reader tests read skills/review/references/tests-lens.md skills/glossary/vocabulary/test-types.md
 open  review-reader correctness,altitude,tests read skills/procedures/code-shape.md
-open  review-reader goal,correctness,efficiency,user,comparing read skills/procedures/running-a-change.md
+open  review-reader goal,correctness,efficiency,ui-ux-walk,ui-ux-compare read skills/procedures/running-a-change.md
 open  review-reader rules read skills/procedures/config-keys.md skills/procedures/agent-guidance-layout.md
 
 bound review-reader goal           read 3777
@@ -100,8 +100,8 @@ bound review-reader efficiency     read 3777
 bound review-reader altitude       read 7994
 bound review-reader rules          read 8556
 bound review-reader tests          read 8521
-bound review-reader user           read 4270
-bound review-reader comparing      read 4003
+bound review-reader ui-ux-walk     read 4274
+bound review-reader ui-ux-compare  read 4003
 
 # --- player — one scenario play, briefed by playing-a-scenario.md --------------
 #
@@ -125,8 +125,8 @@ open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
 bound grounder all 1-ground 15009
-bound grounder all 3-slice  26779
-bound grounder all 4-emit   29640
+bound grounder all 3-slice  26770
+bound grounder all 4-emit   29631
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #

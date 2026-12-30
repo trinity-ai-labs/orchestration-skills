@@ -1,10 +1,10 @@
-# Review — the comparing reader
+# Review — the UI/UX lens, comparing
 
-Reference for `skills/review/SKILL.md`, step 2: the brief of the one reader a change judged by looking gets.
+Reference for `skills/review/SKILL.md`, step 2: the UI/UX lens's brief where looks alone change.
 
 **First check the diff is only looks** — colour, spacing, wording, assets or a mockup. A line that changes what happens on
-an action, what is stored, or who sees what makes this the wrong reader: report that line first, so your caller
-sends the user lens.
+an action, what is stored, or who sees what makes this the wrong way of working: report that line first, so your caller
+has the change walked instead.
 
 **Show each touched state before and after**, from the merge-base SHA your brief names and from the head, one copy each made as
 `skills/procedures/running-a-change.md` says, with the same data, size and theme. Touched is every screen that uses

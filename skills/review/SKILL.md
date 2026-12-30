@@ -10,7 +10,7 @@ description: >-
   tighten, simplify or clean up a change that is already up as a PR. Dispatches one briefed reviewer
   per dimension over that diff — whether the slice's GOAL is met, plus correctness, reuse, simplification,
   efficiency, altitude, whether each test the diff adds earns its place, a project's stated rules and
-  conventions, and, where the diff earns one, a user or a before-and-after comparison — then
+  conventions, and, where a screen or command changes, its UI and UX — then
   weighs what they report, applies what it judges right, posts its findings onto the PR as a review with one comment beside it per dimension it dispatched, and reports what it rejected.
 ---
 
@@ -127,7 +127,7 @@ dispatches exactly those** — a slice's run of the tests lens alone is the comm
 default** — a host handed no model gives a reviewer the model YOU are running, which fans your own tier
 out once per dimension at a cost nobody chose. **A reader handed one dimension over one diff is
 standard-tier work**, whatever tier this slice is being built at; a dimension you judge genuinely hard on
-this diff you may still spawn higher, saying so in your report. **A comparing reader that will judge
+this diff you may still spawn higher, saying so in your report. **A UI/UX lens that compares
 screenshots is top-tier work**, since what it reports rests on reading pictures.
 
 **A spawn your host REFUSES because too many agents are already running is a reader that has not gone out
@@ -155,13 +155,12 @@ be deleted, and agreement between separate readers is the evidence this pass exi
 | Altitude | the diff against the layer each piece belongs in | reads placement and naming, not behaviour — a correct line in the wrong layer passes every other lens |
 | Rules & Conventions *(where a project states rules worth a pass)* | the diff against the project's stated conventions and its gate | reads a rulebook rather than code |
 | Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) |
-| User lens *(where the diff changes how a screen or a command a person uses behaves)* | the running change, as an impatient person | the only lens that judges the change by using it |
-| Comparing reader *(where the diff changes only how a screen looks — its colour, spacing, wording or assets — or is a mockup)* | each touched state, before and after | the only reader that judges by looking |
+| UI/UX lens *(where the diff changes a screen or a command a person uses)* | the running change, walked as an impatient person, or each touched state before and after | the only lens that judges the change by using it or looking at it |
 
-**The diff decides which of the last two rows is offered, never the brief's description of the change, and one
-that is offered is dispatched** unless your brief scopes the pass to others, since no other row uses the change.
-A diff judged by looking gets the comparing reader in place of the user lens; one that also touches behaviour gets
-the user lens and no comparing reader.
+**The diff decides whether the UI/UX lens is offered and which way it works, never the brief's description of the
+change, and where offered it is dispatched** unless your brief scopes the pass to others, since no other row uses
+the change. Where behaviour changes, it walks the change; where looks alone change — colour, spacing, wording,
+assets, a mockup — it compares each touched state before and after. A diff that does both is walked, not compared.
 
 **Reuse, simplification, efficiency and altitude look mergeable and are not, and merging them spends
 the one thing N readers buy.** When three of them land on the same site by three different routes, that
@@ -308,10 +307,11 @@ reads. Nor
 
 Paste `skills/review/references/tests-lens.md` whole — it is this dimension's brief.
 
-#### User lens, comparing reader
+#### UI/UX lens
 
-Paste the one file that is this reader's brief, whole: `skills/review/references/user-lens.md` or `skills/review/references/comparing-reader.md`. The comparing reader's
-brief also carries the merge-base SHA of the PR's base and head, since the base branch's tip holds other work.
+Paste the one file for the way the diff calls for, whole: `skills/review/references/ui-ux-walk.md` where it is
+walked, `skills/review/references/ui-ux-compare.md` where it is compared, whose brief also carries the merge-base
+SHA of the PR's base and head, since the base branch's tip holds other work.
 
 ### The ceiling on every dimension
 
@@ -397,7 +397,7 @@ report clean and gets steadily tidier. Then work down: a correctness fix can int
 simplify, and a simplification can expose a correctness problem, so applying a simplification before
 you have applied the correctness fix spends the edit twice.
 
-**What a user lens lists under *For the user* goes under your record's decisions needed as it stands**, with its
+**What the UI/UX lens lists under *For the user* goes under your record's decisions needed as it stands**, with its
 pictures' paths, since neither you nor the reader can answer it.
 
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a

@@ -1,6 +1,6 @@
-# Review — the user lens
+# Review — the UI/UX lens, walking
 
-Reference for `skills/review/SKILL.md`, step 2: the user lens's brief.
+Reference for `skills/review/SKILL.md`, step 2: the UI/UX lens's brief where behaviour changes.
 
 **Use this change the way an impatient person would, and report what broke and what made no
 sense to them.** Every run is made as

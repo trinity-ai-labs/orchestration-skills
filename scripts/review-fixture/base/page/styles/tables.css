@@ -1,0 +1,19 @@
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+th, td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); overflow-wrap: break-word; }
+thead th { border-top: 0; color: var(--quiet); font-size: 0.85rem; font-weight: 600; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+tr.off td { color: var(--quiet); }
+
+.pages { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
+
+/* Room for a phone: the columns that can wait until somebody is at a desk. */
+@media (max-width: 40rem) {
+  th, td { padding: 0.5rem 0.35rem; }
+  td button { padding: 0.35rem 0.6rem; }
+  .animals tr > :nth-child(2),
+  .animals tr > :nth-child(5),
+  .medicines tr > :nth-child(4),
+  .weights tr > :nth-child(3),
+  .supplies tr > :nth-child(4),
+  .people tr > :nth-child(3) { display: none; }
+}

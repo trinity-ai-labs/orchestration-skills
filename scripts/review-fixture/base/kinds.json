@@ -1,6 +1,0 @@
-[
-  {"name": "water", "label": "Water and heating", "days": 3},
-  {"name": "light", "label": "Lights and power", "days": 5},
-  {"name": "doors", "label": "Doors and locks", "days": 7},
-  {"name": "other", "label": "Anything else", "days": 14}
-]

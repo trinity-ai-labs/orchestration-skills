@@ -1,40 +1,24 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Stairwell</title>
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="main.js"></script>
-  </head>
-  <body>
-    <header>
-      <h1>Stairwell</h1>
-      <p id="who" hidden><span id="name"></span> <a id="calendar">Calendar link</a> <button id="sign-out">Sign out</button></p>
-    </header>
-    <p id="notice" role="status"></p>
-
-    <form id="sign-in" hidden>
-      <label>Name <input name="name" autocomplete="username" required></label>
-      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-      <button>Sign in</button>
-    </form>
-
-    <main hidden>
-      <form id="filing">
-        <h2>Report something</h2>
-        <label>What is wrong <input name="title" maxlength="80" required></label>
-        <label>More about it <textarea name="detail" maxlength="1000"></textarea></label>
-        <label>Kind <select name="kind"></select></label>
-        <label><input name="private" type="checkbox"> Private</label>
-        <button>File it</button>
-      </form>
-      <section id="side"></section>
-      <section>
-        <h2>Reports</h2>
-        <ul id="reports"></ul>
-      </section>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollowbank</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles/frame.css">
+  <link rel="stylesheet" href="styles/tables.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <link rel="stylesheet" href="styles/animal.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+  <header>
+    <p class="brand">Hollowbank</p>
+    <nav aria-label="Screens"></nav>
+    <div class="who"></div>
+  </header>
+  <p class="notice" role="status"></p>
+  <main id="view" tabindex="-1"></main>
+</body>
 </html>

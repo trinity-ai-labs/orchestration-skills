@@ -1,36 +1,60 @@
-# Stairwell
+# Hollowbank
 
-The repairs desk of a housing co-op: residents report what is broken, caretakers put it right. Python 3.9 or later,
-standard library only, and one plain page.
+The day book of a wildlife rescue centre: which animals are in, how they are doing, what they are given, and what is in
+the store room. Python 3.9 or later, standard library only, and one plain page for desk, phone and wall.
 
 ```sh
-python3 -m stairwell seed    # fill an empty database with sample people and reports
-python3 -m stairwell serve   # serve the page and its requests on the configured port
-python3 -m stairwell remind  # text the desk's phone how many reports are past their date
+python3 -m hollowbank seed     # fill an empty database with sample people and animals
+python3 -m hollowbank serve    # serve the page and its requests on the configured port
+python3 -m hollowbank figures  # send this year's figures to the regional wildlife register
 ```
 
 ## Settings
 
-`settings.json` holds the defaults. An environment variable, or a line in `.env`, wins over it.
+`settings.json` holds the defaults. A line in `.env` wins over it, and an environment variable over both.
 
 | Variable | Setting |
 |---|---|
-| `STAIRWELL_DATABASE_URL` | `sqlite:///<absolute path>`, or the address the shared database file is served from |
-| `STAIRWELL_PORT` | the port `serve` listens on, on this machine only |
-| `STAIRWELL_TEXT_KEY` | the key `remind` sends texts with |
+| `HOLLOWBANK_DATABASE_URL` | `sqlite:///<absolute path>`, or the address the centre's shared database is fetched from |
+| `HOLLOWBANK_PORT` | the port `serve` listens on, on this machine only |
+| `HOLLOWBANK_REGISTER_KEY` | the key `figures` signs in to the register with |
 
-`kinds.json` lists the kinds of report. Files in `stairwell/upgrades/` change the database, each once, by name.
+Files in `hollowbank/upgrades/` change the database, each once, by name and in that order. Times of day are the
+centre's own, taken from the machine `serve` runs on.
+
+## How it is laid out
+
+- `hollowbank/` is the server. Each area (animals, weights, supplies and so on) has a module that names its requests with
+  `@route`, and `roles.py` holds the one rule on who may do what.
+- `page/screens/` has a module for each screen, and `page/parts/` what the screens share.
 
 ## Rules
 
-- People are residents, caretakers or managers. Caretakers and managers are the desk.
-- Everybody sees every report, newest first, except a private one: only the person who filed it and the desk see that.
-- The person who filed a report makes it private, or stops it being private, at any time.
-- A report is due a number of days after it was filed, by its kind.
-- Somebody at the desk takes an open report, and the one who has it finishes it.
-- The page follows what others do within a few seconds.
-- Everyone has a calendar link, which a calendar app reads without signing in. A resident's holds the due dates of their
-  own open reports, and the desk's holds those of every open report.
+### Animals
+
+- An animal in care has a bed in a ward, and a ward takes no more animals than it has beds.
+- Weights are in grams, everywhere.
+- When an animal leaves, its bed is free and its medicines stop.
+- Two people changing the same record do not overwrite each other: the second is told, and looks again.
+- Everything on record carries the name of the person who did it.
+
+### People
+
+- Volunteers, nurses and coordinators are the staff, and see every animal.
+- Nurses and coordinators admit animals, change their records, prescribe, and record that one has left.
+- Who found an animal, and how to reach them, is for coordinators only.
+- Coordinators look after the list of people and read the activity. Somebody switched off is signed out at once.
+- A coordinator can turn a browser into a wall screen. It hangs in the hallway where visitors pass, so it shows how the
+  centre stands and nothing about who found an animal or what the staff write to each other.
+- After five wrong passwords in a quarter of an hour, a name takes no more of them until that time has passed.
+
+### The page
+
+- It works on a phone as on a desk. A narrow screen may leave out a detail, but never which animal, how much of a
+  medicine, or when.
+- It reads everything again every ten seconds, so what others do shows up by itself.
+- What somebody has typed or chosen stays as they left it until they send it.
+- Something sent is recorded once, however bad the connection.
 
 ## Sample people
 
@@ -38,8 +62,7 @@ After `seed`, each signs in with their name and their password:
 
 | Name | Password | |
 |---|---|---|
-| Ada | `ada-door` | resident, flat 3 |
-| Ben | `ben-door` | resident, flat 7 |
-| Cam | `cam-door` | caretaker |
-| Dee | `dee-door` | caretaker |
-| Eve | `eve-door` | manager |
+| Nora | `nora-hollow` | coordinator |
+| Idris | `idris-hollow` | nurse |
+| Priya | `priya-hollow` | volunteer |
+| Omar | `omar-hollow` | volunteer |

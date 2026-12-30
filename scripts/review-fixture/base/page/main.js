@@ -1,41 +1,45 @@
-import { start, tell } from "./board.js";
-import { fillKinds } from "./filing.js";
-import "./history.js";
-import "./progress.js";
-import { send } from "./send.js";
+import { button, el } from "./parts/dom.js";
+import { begin } from "./parts/frame.js";
+import { warn } from "./parts/notice.js";
+import { onEnded } from "./parts/send.js";
+import { may, person, signOut, start } from "./parts/session.js";
+import { activity } from "./screens/activity.js";
+import { admit } from "./screens/admit.js";
+import { animal } from "./screens/animal.js";
+import { animals } from "./screens/animals.js";
+import { mine } from "./screens/mine.js";
+import { overview } from "./screens/overview.js";
+import { people } from "./screens/people.js";
+import { signIn } from "./screens/signin.js";
+import { supplies } from "./screens/supplies.js";
 
-const signIn = document.querySelector("#sign-in");
+// In the order of the header. A screen without a name is reached from another one.
+const SCREENS = [
+  { path: "/today", name: "Today", action: "overview", draw: overview },
+  { path: "/animals", name: "Animals", action: "animals.read", draw: animals },
+  { path: "/animals/new", action: "animals.admit", draw: admit },
+  { path: "/animals/:id", action: "animals.read", draw: animal },
+  { path: "/supplies", name: "Supplies", action: "supplies.read", draw: supplies },
+  { path: "/people", name: "People", action: "people", draw: people },
+  { path: "/activity", name: "Activity", action: "activity", draw: activity },
+  { path: "/mine", action: "mine", draw: mine },
+];
 
-signIn.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  try {
-    await send("POST", "/sign-in", Object.fromEntries(new FormData(signIn)));
-    location.reload();
-  } catch (error) {
-    tell(error.message);
-  }
-});
-
-document.querySelector("#sign-out").addEventListener("click", async () => {
-  await send("POST", "/sign-out");
-  location.reload();
-});
-
-async function open() {
-  let person;
-  try {
-    person = await send("GET", "/me");
-  } catch (error) {
-    signIn.hidden = false;
-    if (error.status !== 401) tell(error.message);
-    return;
-  }
-  document.querySelector("#name").textContent = person.name;
-  document.querySelector("#calendar").href = person.calendar;
-  document.querySelector("#who").hidden = false;
-  document.querySelector("main").hidden = false;
-  await fillKinds();
-  await start(person);
+function header(screens) {
+  document.querySelector("nav").append(...screens
+    .filter(screen => screen.name)
+    .map(screen => el("a", { href: "#" + screen.path }, screen.name)));
+  document.querySelector(".who").append(
+    may("mine") ? el("a", { href: "#/mine" }, person().name) : el("span", {}, "Wall screen"),
+    button("Sign out", () => signOut().catch(problem => warn(problem.message)), { class: "light" }));
 }
 
-open();
+async function run() {
+  onEnded(() => location.reload());
+  if (!(await start())) return begin([{ path: ".*", draw: signIn }]);
+  const screens = SCREENS.filter(screen => may(screen.action));
+  header(screens);
+  return begin(screens);
+}
+
+run().catch(problem => warn(problem.message + " Load the page again in a moment."));

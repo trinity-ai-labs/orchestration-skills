@@ -19,8 +19,9 @@ git diff --name-only <merge-commit>^2 <merge-commit>
 
 **Non-empty ⇒ the merge produced content no gate has seen**, and the merged result needs ONE `gate` run —
 **enqueued** in a project whose runner takes the ticket, and run by hand where there is no queue or the runner
-refuses it (*Enqueue it rather than running it*, below) — **local whatever `gatePreference` says**, since the
-merged tree has no PR for CI to attach to. Exactly two things cause it: a
+refuses it (*Enqueue it rather than running it*, below) — **on this machine unless an
+existing CI trigger already covers that commit** (`skills/procedures/config-keys.md`, `gatePreference`), since
+the merged tree has no PR for CI to attach to. Exactly two things cause it: a
 **conflict resolution**, whose resolved tree is new content by definition; and a
 **sibling branch that merged in between**, where this branch was cut before it and gated without it — the
 parallel case the reasoning above is really about.

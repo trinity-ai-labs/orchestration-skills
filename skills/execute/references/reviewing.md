@@ -74,7 +74,8 @@ comment, so read **the verdict on its ticket in `done/`, not a shell's exit stat
   (`skills/execute/references/dispatcher.md`, *Gate mode*). Take the head with
   `gh pr view <n> --json headRefOid --jq .headRefOid`, and the checks through what `merge-pr` reads,
   `gh pr checks <n> --json name,state,bucket,workflow`, which carries check runs and commit statuses alike;
-  `gh pr checks` erroring `no checks reported` means none has registered yet. Whether a pending check ever
+  `gh pr checks` erroring `no checks reported` means none has registered yet. **A PR-less gate that
+  `gatePreference` places on CI is read by these same rules off its commit's check runs**, the call below. Whether a pending check ever
   started is read off `gh api --paginate repos/<o>/<r>/commits/<sha>/check-runs --jq '.check_runs[] |
   [.name, .status] | @tsv'`:
   - **Green: at least one check actually ran at that head and every check that ran passed** — a skipped

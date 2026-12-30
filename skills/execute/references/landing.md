@@ -223,6 +223,10 @@ have exactly one correct order, and syncing the local integration branch is the 
 ask its owner, and say in your posted verdict which you did**, since each arc is green alone and only the pair
 breaks.
 
+**Where the PR's work carries a scenario, its answers stand on the PR for this head before you merge or post a
+holding comment** — each *worked*, or let through by the user's own quoted word
+(`skills/execute/references/playing-a-scenario.md`).
+
 **One check stands in front of everything below, and it is a NEW step rather than a change to any of them:
 whether this merge is yours to make at all.** Take the key off the branch this PR TARGETS, which is what each
 key is named for (`skills/procedures/config-keys.md`): **`autoMergeOntoEpic`** where it targets an **epic

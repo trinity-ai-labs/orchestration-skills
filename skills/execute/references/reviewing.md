@@ -235,7 +235,8 @@ already frozen, and nothing takes a ticket back (see *Draining the gate queue*).
 mode — the project declares `enqueue`/`drain` — is: implementer hands back a draft PR → you read the diff
 first → post that round's verdict as a review → needs changes? dispatch the fix agent NOW — its brief saying
 to name and surface any behaviour a fix would remove or degrade before applying it (rule 13) — while there is
-still no ticket → re-review → and only once the code is final do you ENQUEUE, then drain** — so the gate
+still no ticket → re-review → once the code is final, play its scenarios where it carries any → and only then do
+you ENQUEUE, then drain** — so the gate
 verdict corresponds to the exact commit you are going to merge. A fix round after a ticket has settled
 re-pushes and is re-enqueued the same way, that raise being yours too. **With no queue you run the gate by hand at that same point. Under a
 remote gate there is no ticket to order either**: the push starts CI before you have read anything and a fix
@@ -479,6 +480,11 @@ re-enqueue, and the runner re-gates. Iterate until the PR is good and green. Onl
 the last review and **merge and clean up** — and the *order* matters because of worktrees (see next
 section): the implementer has already pushed everything, so you **remove the worktree first**, then merge with
 `gh pr merge --merge --delete-branch`.
+
+**Where the slice or the boundary carries a scenario, being satisfied with the diff is not enough: it is played
+before the merge** — by a fresh player you send, whose answer sends the work back, holds it for the user or lets
+it pass (`skills/execute/references/playing-a-scenario.md`). A slice whose brief carried one and whose PR has no
+`scenario/` comment for its head has not been played, whatever its hand-back says.
 
 **Under a remote gate whose CI went green before the hand-back, your satisfaction is not the only
 precondition on this step — the implementer's hand-back is.** A green CI says a gate finished and nothing

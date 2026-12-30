@@ -146,6 +146,10 @@ its CI checks at its head where the gate runs remote, read by *Reading a gate re
 where the project declares `enqueue`; the gate you run by hand where it declares none. **On an epic branch, plan and run review checkpoints over the epic tip**
 (`skills/execute/references/worktrees-and-branches.md`, *Review checkpoints*).
 
+⛔ **Work that carries a scenario (`skills/glossary/vocabulary/scenario.md`) does not pass until a fresh player has
+played it**, whatever lighter route it takes: a slice's before it merges, a boundary's before that boundary's
+gate → `skills/execute/references/playing-a-scenario.md`.
+
 ⛔ **Only the merge marks a PR ready — that flag is your signature, never a gate verdict.** A green comment
 says a gate finished, not that anyone read the change.
 

@@ -167,6 +167,11 @@ filer spends the arc's own finding on a person who is not holding the tree.
 same way** — re-author them as one leaf at issue altitude through `/pipeline:write-issue`, collapse their
 checklist lines to its one line, ground it as one slice, and carry on into this cycle.
 **Never by briefing one implementer on two issues**, which is one PR closing two tracked items.
+**The report that an item or a boundary carries neither a scenario (`skills/glossary/vocabulary/scenario.md`) nor
+a reason for none is yours here too**: answer it through `/pipeline:write-issue`, where none is the ordinary
+answer, write it into the plan, and carry on into this cycle.
+**And a phase's end whose scenarios have no answer on the umbrella that lets it pass comes before any leaf of the
+next phase**: play them first, or, where one waits on the user, ground only what does not wait on that phase.
 
 **A cycle resuming an arc this loop left held takes one read BEFORE the grounding above, and it decides
 which leaves the horizon even has** (the sixth exit, in *Repeat, or close out*): the hold left that leaf's
@@ -257,7 +262,8 @@ cycle's increment has merged into the epic branch and this checklist has already
 Everything the checklist produced is dispositioned by that file's *Fold vs. file*, placed by its *Where folded
 work goes*, and written back as its *Rewriting the plan* says — **the remaining plan is rewritten in place,
 not amended**, and it lives with the arc's contract-seam map in the umbrella issue body, as state rather than
-history, at the depth *Two grounding depths* assigns.
+history, at the depth *Two grounding depths* assigns. **Every rewrite carries the scenarios forward word for word, each
+item's and each boundary's**, and a leaf you add takes its scenario or its reason for none as you write it.
 
 ## 5. Repeat, or close out
 
@@ -293,6 +299,8 @@ raises yourself** — you write no code at any step of this loop — so green al
 from that panel was applied and pushed by a fix agent BEFORE that gate ran, never after it and never by you,
 and that each tests-lens finding, which binds, is closed by its class (`skills/procedures/code-shape.md`,
 *Test policy*).
+**And a close-out whose boundary carries scenarios is green only once each has *worked*, or the user's own word
+let through one that could not be tried** — one nobody played is a close-out still open.
 **A finding the umbrella body still carries that no checklist line, linked issue, recorded settle or
 setup-debt item carried for `/pipeline:health` owns is a remaining plan that is NOT empty**, since closing
 that umbrella is the loop's last act and nothing reads a closed issue again. **And the arc's issues are closed
@@ -339,6 +347,9 @@ a human's approval leaves the arc **held**, which with `autoMergeEpicCloseOut` a
 termination takes a green close-out and a merge that has not happened is not one, while every halt above
 reports a problem and recommends a re-plan nothing here calls for — the plan emptied, the work landed as
 written, and the only thing outstanding is a signature.
+**A scenario that could not be tried holds the arc the same way**, once nothing that does not wait on it is left:
+it takes this sixth exit, its report and its record naming the scenario, what stopped it and the user's choices
+where a flag's hold names the key.
 **Whichever exit the arc leaves by, the follow-ups it leaves behind are told so** — comment on each issue filed
 out of this arc — `gh-post.sh comment issue <n> --key arc-exit/<n> --body-file <file>`, `<n>` that follow-up —
 that it did not land, that the loop is not coming back, and **which state *Fold vs. file* left it in**. **They

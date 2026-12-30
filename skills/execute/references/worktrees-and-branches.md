@@ -224,7 +224,8 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   **Resolve a conflicted tick before you walk away** — resolve, commit, push.
   **The seat holding the merges already writes here — the conflicted tick above, a merge-reconcile commit, a
   regenerated derived artifact — and a review checkpoint or the close-out panel adds the one DISPATCHED
-  writer: the fix agent its findings send in** (*Review checkpoints*). **Every one of them commits and pushes
+  writer: the fix agent its findings, or a boundary's scenario that did not work, send in** (*Review
+  checkpoints*). **Every one of them commits and pushes
   before walking away**, which is the whole of what this bullet asks, and no fresh worktree is cut for
   any of them.
 - **A module-resolution failure in the epic worktree is a stale install until proven otherwise, not a defect
@@ -272,11 +273,18 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
 - **A change to `.agents/worktree.json` has its config-read window end at THIS branch's close-out, not at the
   slice merge inside it.** That merge is not where the helper's lookup lands, so every worktree the arc cuts
   afterwards is provisioned the old way and you hand-apply. *Worktree creation* is the authoritative copy.
+- **Where the phase map puts scenarios at a phase's end, play them on the epic tip once that phase's last wave has
+  merged** — before that wave's gate, and before the next phase's first slice forks
+  (`skills/execute/references/playing-a-scenario.md`). One that did not work goes to one fix agent in the epic
+  worktree, as a checkpoint's findings do; while one waits on the user, no slice of the next phase is cut. **On an
+  arc merging as it goes, play them on the integration tip**, in a throwaway tree cut from it
+  (`skills/execute/references/landing.md`), and land a fix as a slice of its own.
 - **Close-out is one gate plus one ordinary PR, and the ledger has to be empty before its panel runs** (*Docs
   land at the end*). Once the last slice merges, merge the integration branch into the epic one final time
   **in the epic's own worktree**, then **open the epic → integration PR as a DRAFT where no review checkpoint
   has opened it, run one full `/pipeline:review` panel against its whole diff, land any fix round it earns,
-  and only THEN enqueue the gate against it — in that order**, naming the epic worktree as the ticket's
+  play the close-out's scenarios where the phase map puts any there
+  (`skills/execute/references/playing-a-scenario.md`), and only THEN enqueue the gate against it — in that order**, naming the epic worktree as the ticket's
   worktree. **The close-out gate is `gate` over the epic's combined diff against the integration branch** — a
   split gate's union of every domain the epic touched, its changed files diffed by that gate
   (`skills/procedures/code-shape.md`, *The shape of a split gate*) — **or, where that diff moves the boundary
@@ -338,7 +346,7 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   **Where it is `true`**, merge it with `merge-pr.sh` like any other — the one PR with no implementer behind it,
   so no hand-back to promote. **Where it is held**, post **one comment** on the close-out PR, keyed
   `merge-held/<pr>` as *Merge & cleanup*'s is, saying the pipeline is satisfied — ledger empty, panel review
-  landed, any fix round in, gate green — and that `autoMergeEpicCloseOut`, with the value it resolved to
+  landed, any fix round in, each scenario played, gate green — and that `autoMergeEpicCloseOut`, with the value it resolved to
   (*absent → `false` → held*), is holding the merge, and stop there.
   ⛔ **That PR stays a DRAFT: never call `gh pr ready` on it and never call `merge-pr.sh`**, the ready flip
   happening only inside the run that merges precisely so a PR can never sit around wearing a review it has outgrown
@@ -356,7 +364,8 @@ every edit this fires on is one a checker compelled, so undoing it hands the che
   `"epicMerge": "squash"` it compares the epic tip against the squash commit's tree and refuses to delete the
   branch when they differ (*Mechanics*), and those trees are equal only while the epic still contains
   everything the integration branch has. A hold of any length is exactly the window in which that stops being
-  true, so merge the integration branch into the epic one more time, re-gate, and only then merge — which is
+  true, so merge the integration branch into the epic one more time, play its scenarios again where that merge
+  brought in more than tests or docs, re-gate, and only then merge — which is
   the same ordering *Gate the integrated whole* already asks for, arriving late.
 - **This closing merge is the ONE merge a project may collapse, and it is an option a project declares — never
   a judgement anyone makes at merge time.** Every other merge here is a real merge commit with no opt-out. A

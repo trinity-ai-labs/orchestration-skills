@@ -50,11 +50,11 @@ open  implementer *      8-hand-back           skills/procedures/github-writes.m
 open  implementer *      9-brief-wrong         skills/execute/references/implementer-brief-wrong.md
 
 bound implementer all     1-2-before-first-edit 7141
-bound implementer all     3-build               14909
-bound implementer all     4-docs                20783
-bound implementer all     7-review              21330
-bound implementer all     8-hand-back           22916
-bound implementer all     9-brief-wrong         24926
+bound implementer all     3-build               14959
+bound implementer all     4-docs                20833
+bound implementer all     7-review              21380
+bound implementer all     8-hand-back           22966
+bound implementer all     9-brief-wrong         24976
 
 # --- dispatcher — skills/execute/references/dispatcher.md's four phases --------
 #
@@ -69,11 +69,11 @@ open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
 open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/playing-a-scenario.md skills/glossary/vocabulary/scenario.md skills/procedures/running-a-change.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
-bound dispatcher all 0-read-config 16853
-bound dispatcher all 1-set-up      23005
-bound dispatcher all 2-dispatch    35739
-bound dispatcher all 3-judge       46812
-bound dispatcher all 4-land        55783
+bound dispatcher all 0-read-config 16903
+bound dispatcher all 1-set-up      23055
+bound dispatcher all 2-dispatch    35789
+bound dispatcher all 3-judge       46862
+bound dispatcher all 4-land        55833
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #
@@ -124,9 +124,9 @@ open  grounder * 1-ground skills/ground/SKILL.md skills/ground-rules/SKILL.md sk
 open  grounder * 3-slice  skills/ground/references/slicing.md skills/procedures/code-shape.md
 open  grounder * 4-emit   skills/ground/references/emitting.md skills/procedures/github-writes.md
 
-bound grounder all 1-ground 15009
-bound grounder all 3-slice  26770
-bound grounder all 4-emit   29631
+bound grounder all 1-ground 15059
+bound grounder all 3-slice  26820
+bound grounder all 4-emit   29681
 
 # --- orchestrator — skills/orchestrate/SKILL.md's numbered sections ----------
 #
@@ -134,17 +134,18 @@ bound grounder all 4-emit   29631
 # section names by path. The passes the loop enters by command — /pipeline:ground
 # at step 1 and /pipeline:execute at step 2 — are measured as the grounder and
 # the dispatcher above, so this seat's bound is what the loop adds on top of
-# them. Steps 2 and 4 open no file of their own here; step 4 is performed out
-# of the reference step 3 opened.
+# them. Steps 2, 4 and 5 open no file of their own here; step 4 is performed out
+# of the reference step 3 opened, and step 5's GitHub writes out of one step 1
+# opened. Step 1 opens the sharing reference, and the two procedures it names,
+# only where another orchestrator works on the same release; like any reference
+# named on a condition it is counted with the condition met.
 
 root  orchestrate skills/orchestrate/SKILL.md
 modes orchestrate all
 open  orchestrate * 0-config    skills/orchestrate/SKILL.md skills/ground-rules/SKILL.md skills/procedures/config-keys.md skills/glossary/vocabulary/integration-branch.md skills/procedures/agent-guidance-layout.md skills/glossary/vocabulary/agent-guidance.md skills/glossary/vocabulary/code-shape.md skills/procedures/worktree-helper.md
-open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/glossary/vocabulary/outcome-record.md skills/glossary/vocabulary/hand-back-record.md skills/glossary/vocabulary/scenario.md skills/glossary/vocabulary/adjacent.md
+open  orchestrate * 1-ground    skills/glossary/vocabulary/umbrella.md skills/glossary/vocabulary/outcome-record.md skills/glossary/vocabulary/hand-back-record.md skills/glossary/vocabulary/scenario.md skills/glossary/vocabulary/adjacent.md skills/orchestrate/references/sharing-a-release.md skills/procedures/github-writes.md skills/procedures/host-tools.md
 open  orchestrate * 3-reconcile skills/orchestrate/references/reconciling.md
-open  orchestrate * 5-close-out skills/procedures/github-writes.md
 
-bound orchestrate all 0-config    19614
-bound orchestrate all 1-ground    21238
-bound orchestrate all 3-reconcile 27062
-bound orchestrate all 5-close-out 27695
+bound orchestrate all 0-config    19663
+bound orchestrate all 1-ground    24508
+bound orchestrate all 3-reconcile 30332

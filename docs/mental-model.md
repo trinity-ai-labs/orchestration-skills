@@ -64,6 +64,12 @@ hand-back records and comments they name — because the orchestrator lives the 
 every cycle's detail grows with it while those artifacts hold the same facts at an address the next cycle can
 re-read. What it recalls of an earlier cycle is not an input.
 
+**Two orchestrators can work toward one release, on one machine or two.** Each writes what it has in one comment of
+its own on the umbrella and reads the other's before it takes anything, so its horizon leaves out what the other
+has. They share one epic branch, which one of them at a time holds to join finished pieces, and one of the two,
+the one you name or else the one already at work, rewrites the umbrella body, runs every gate and closes out
+([`sharing-a-release.md`](../skills/orchestrate/references/sharing-a-release.md)).
+
 After every increment merges, the loop re-checks the rest of the plan against the merged tree, down a fixed
 checklist — stated once in [`/pipeline:orchestrate`](../skills/orchestrate/SKILL.md) rather than re-derived
 each cycle — whose items include coordinates that no longer resolve, renames whose *senses* the plan still

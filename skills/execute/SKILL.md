@@ -84,11 +84,13 @@ you get stuck, or your dispatcher writes to you, open
    ⛔ **Change nothing until every reviewer has reported** — an edit made on the first report moves the tree
    under the reviewers still reading it, **and an edit landing after that pass has reported, a late grant
    answer being the ordinary case, is unreviewed and says so in the hand-back comment**, since nothing re-presents it
-   to a reader but the dispatcher's read of your diff.
+   to a reader but the dispatcher's read of your diff, or a fix reader whose diff carries it.
    ⛔ **What you accept becomes ONE more commit onto the SAME PR** — commit, push, never a
    second PR and never a reopen — and a pass that raises nothing you accept leaves the slice where it
    stands, on the one commit round you already have. **The pass does not re-trigger itself on that fix
-   round**; a dispatcher explicitly asking for another is not that loop and you run it like any instruction
+   round, but a fix that changes behaviour gets one fresh reader, once** →
+   `skills/execute/references/fix-reader.md`; a dispatcher explicitly asking for another is not that loop and you
+   run it like any instruction
    arriving mid-run.
    ⛔ **Its reviewers are FRESH agents handed one dimension each, never forks of you** — a fork inherits this
    brief and executes its *commit, push, PR, hand back* imperatives, and you are the only party that edits

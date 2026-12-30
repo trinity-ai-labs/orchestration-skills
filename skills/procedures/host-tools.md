@@ -9,7 +9,7 @@ list and say so in your report.**
 | Manifest | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json` |
 | Skill discovery | `skills/<slug>/SKILL.md`, `name` + `description` frontmatter | identical |
 | Fresh sub-agent, never a fork | `Agent`, any `subagent_type` but `fork` | `spawn_agent` with `fork_turns: "none"` |
-| Dispatched reader — a full agent its brief holds read-only | `subagent_type: "general-purpose"`: every tool, so the write ban and the no-children rule live in the brief rather than the tool set — never `Explore`, which reads excerpts and is built to locate code rather than establish a claim | `spawn_agent` with `fork_turns: "none"` |
+| Dispatched reader — a full agent its brief holds read-only | `subagent_type: "general-purpose"`: every tool, so the write ban, the one place it may run the change and the no-children rule live in the brief rather than the tool set — never `Explore`, which reads excerpts and is built to locate code rather than establish a claim | `spawn_agent` with `fork_turns: "none"` |
 | Dispatch in the background | `run_in_background: true` | every spawn is detached |
 | Wait on agents you dispatched | end your turn with no tool call — it is safe: each report re-invokes you as a new turn. The tell you can read is the background spawn call's own result, which says you will be notified when that agent completes — the host's promise to re-invoke you. Observed from a main session and from a sub-agent dispatched in the background waiting on its own children | `wait_agent`, a call that returns as soon as the child ends its turn, whatever it left running — observed |
 | Correct or resume a live one — the FIRST lever | `SendMessage` | `send_message` (`collaboration.send_message`) — observed |
@@ -32,7 +32,9 @@ list and say so in your report.**
 ⚠️ **The dispatched reader row names a FULL agent, so the brief is the whole mechanism that keeps it a
 reader.** It holds every tool — edit, write and spawn included — so `skills/ground-rules/SKILL.md` rule 2's
 no-children rule and the write ban reach it only as sentences in its brief, and a brief that omits either
-leaves nothing else to stop it. **The model tier is still named separately, per rule 11** — `subagent_type`
+leaves nothing else to stop it. **Where its brief offers a run it writes and executes only inside a scratch copy it
+made itself** (`skills/procedures/scratch-copy.md`); one whose shell cannot make the copy or open a local port runs
+nothing and says so. **The model tier is still named separately, per rule 11** — `subagent_type`
 picks the agent, not the tier.
 
 ⚠️ **Correcting a live agent, listing the live ones and killing one are three rows because they are three

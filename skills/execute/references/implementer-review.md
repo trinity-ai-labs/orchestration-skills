@@ -10,12 +10,17 @@ apply what you accept, surface first, by name, any behaviour a fix would remove 
 **Where the panel finds nothing to apply there is nothing more to do**: its review and dimension comments are
 posted on your PR, your one commit round already stands, and you go straight to the hand-back.
 
-**The fix round is the last one the pass causes** — the panel has already read the diff those fixes answer,
-and their readers are your dispatcher's review of the diff and the gate.
+**Confirm a finding by a run before you apply it, where a run can settle it**, in a scratch copy and never in your
+worktree (`skills/procedures/scratch-copy.md`).
+
+**The fix round is the last one the pass causes. Once it is pushed, a fix that changes behaviour gets one fresh
+reader, once, and you dispatch it before you hand back** (`skills/execute/references/fix-reader.md`); any other fix
+has your dispatcher's review of the diff alone, a slice having no gate to read it.
 
 **`/pipeline:review` hands each reviewer the slice's goal, the PR and its resolved base, the diff and its
 dimension, and none of your *commit, push, PR, hand back* imperatives** — a fresh agent handed them carries
-them out as surely as a fork. Every reviewer reports and does nothing else, so a commit, a push, a PR or a
+them out as surely as a fork. Every reviewer reports, running the change only in a scratch copy of its own where
+its brief offers that, so a commit, a push, a PR or a
 review posted by a READER while it runs is a runaway to revert before you read a finding. **The pass itself
 posts one review onto your PR and one comment beside it per dimension it dispatched**, which are the only
 GitHub writes it is authorized to make and the only ones you should find there from it. A reviewer that

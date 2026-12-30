@@ -30,7 +30,8 @@ caller that still holds the tree and the PR, so `skills/ground-rules/SKILL.md` r
 the floor under every brief you write: spawned FRESH, and dispatching nothing of its own.
 
 **You hold the tree and they hold nothing** — several agents editing one worktree is the collision
-this flow avoids everywhere else, so every reviewer reads and reports and **no reviewer edits**.
+this flow avoids everywhere else, so every reviewer reports, **no reviewer edits**, and one that runs the change
+runs it in a scratch copy of its own (`skills/procedures/scratch-copy.md`), never in this tree.
 Which party does is the caller's shape: **a caller that writes code is the only one that edits this
 tree**, and **a caller that cannot — an epic's close-out caller cannot — leaves it unedited until the
 fix agent it dispatches writes, after this pass has already reported.** Either way the DECISION is
@@ -45,8 +46,9 @@ and it is the first thing written on it, the one exception being the dispatcher'
 close-out panel on an epic's own PR.
 
 **It runs once per dispatch and it never re-triggers itself.** A fix round the caller makes on your
-findings is not a reason for this pass to fire again: the panel has already read the diff those fixes
-answer, and the readers of that round are the dispatcher and the gate. **A maintainer, or a dispatcher
+findings is not a reason for this pass to fire again: a fix that changes behaviour gets one fresh reader, once,
+which the caller's own flow dispatches after this pass has reported, and any other fix has the dispatcher's read.
+**A maintainer, or a dispatcher
 acting on one's explicit ask, may still invoke this pass again on an already-reviewed PR** — that is
 an ordinary invocation and it runs like any other; what is banned is this pass looping itself.
 
@@ -143,16 +145,20 @@ at the spawn of the dimensions still to go, holding the reports already in, neve
 **Never read a refused dimension yourself instead**: the author is the party worst placed to ask what could
 be deleted, and agreement between separate readers is the evidence this pass exists to produce.
 
-| Reviewer | Reads | What makes its reading different |
-|---|---|---|
-| Goal and stragglers | the diff against the slice's goal, and the change's call sites tree-wide | measures completeness against an intent rather than quality against a standard, and is the one lens that reads outside the diff by default |
-| Correctness | the diff and the code it calls into | the only lens hunting failure, and the one that has to execute the code in its head |
-| Reuse | the diff against the helpers, types and patterns already in the codebase | its evidence is mostly *outside* the diff, so it is the lens that comes back empty when it is not given room to search |
-| Simplification | the diff against itself | asks what could be deleted, which is the one question the author is worst placed to ask about their own work |
-| Efficiency | the diff's loops, lookups and I/O | the only lens with a quantity behind its verdict rather than a judgement |
-| Altitude | the diff against the layer each piece belongs in | reads placement and naming, not behaviour — a correct line in the wrong layer passes every other lens |
-| Rules & Conventions *(where a project states rules worth a pass)* | the diff against the project's stated conventions and its gate | reads a rulebook rather than code |
-| Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) |
+| Reviewer | Reads | What makes its reading different | Offered a run |
+|---|---|---|---|
+| Goal and stragglers | the diff against the slice's goal, and the change's call sites tree-wide | measures completeness against an intent rather than quality against a standard, and is the one lens that reads outside the diff by default | where the goal names behaviour a run can show |
+| Correctness | the diff and the code it calls into | the only lens hunting failure, and the one that has to execute the code — in a scratch copy where it is offered a run, in its head where it is not | where the diff changes what a command, a page or a callable returns or does |
+| Reuse | the diff against the helpers, types and patterns already in the codebase | its evidence is mostly *outside* the diff, so it is the lens that comes back empty when it is not given room to search | never |
+| Simplification | the diff against itself | asks what could be deleted, which is the one question the author is worst placed to ask about their own work | never |
+| Efficiency | the diff's loops, lookups and I/O | the only lens with a quantity behind its verdict rather than a judgement | where measuring settles the quantity |
+| Altitude | the diff against the layer each piece belongs in | reads placement and naming, not behaviour — a correct line in the wrong layer passes every other lens | never |
+| Rules & Conventions *(where a project states rules worth a pass)* | the diff against the project's stated conventions and its gate | reads a rulebook rather than code | never |
+| Tests lens *(where the diff adds or changes tests)* | the tests the diff adds or changes, against the suite already there and `skills/procedures/code-shape.md`'s *Test policy* | the only lens asking whether a test should exist at all, and the only one whose findings bind (step 3) | never |
+
+**A reader its row offers a run gets `skills/review/references/running.md` pasted whole into its brief, with the
+head SHA and where `skills/procedures/scratch-copy.md` is on this machine**; every other brief says its reader
+runs nothing of the change. **A diff that is prose, or a rename and nothing else, earns no run on any row.**
 
 **Reuse, simplification, efficiency and altitude look mergeable and are not, and merging them spends
 the one thing N readers buy.** When three of them land on the same site by three different routes, that
@@ -291,6 +297,10 @@ Paste `skills/review/references/tests-lens.md` whole — it is this dimension's 
 
 ### The ceiling on every dimension
 
+**Every finding says how it is known — *tried*, *read* or *assumed* — in every brief, run offered or not**: tried
+carries the command, its exit code and the SHA it ran at, read names the lines, and assumed names what would
+settle it.
+
 **Every finding a reviewer reports carries what `skills/ground-rules/SKILL.md` rule 13 asks of anything
 surfaced**, and **anything whose reason a reviewer has not established, it leaves.** State both in every brief: trace
 what looks wrong to the constraint it satisfies, the consumer it exists for, or the commit that put it
@@ -360,7 +370,7 @@ behaviour stays out of Applied**: name the behaviour lost and surface it before 
 grep the tests for the symbol it touches** — a test pinning the wider shape is the contract, and a finding that
 searched only producers has said nothing about it.
 
-**Before you weigh a single finding, read the TREE the reviewers ran against** — `git status`, which is
+**Before you weigh a single finding, read the TREE the reviewers were given** — `git status`, which is
 clean when this pass starts because the caller pushed before it invoked you, and `git log` against the
 PR's base from step 1. A reviewer that edited, committed, pushed, opened a PR, enqueued a ticket, posted
 a review of its own or filed an issue is a runaway, and it looks exactly like a careful one from its
@@ -372,6 +382,12 @@ and none of them asks whether it achieved anything, so a diff aimed at the wrong
 report clean and gets steadily tidier. Then work down: a correctness fix can introduce something to
 simplify, and a simplification can expose a correctness problem, so applying a simplification before
 you have applied the correctness fix spends the edit twice.
+
+**A finding is a claim until it is shown, so confirm it by a run before you apply it, wherever a run can settle
+it** — a *tried* one by its own command — in a scratch copy you make and tear down by
+`skills/procedures/scratch-copy.md`, never in the tree. Where that file's stop cannot be established, or no run
+settles the finding, weigh it as read and say so. This is neither the preflight nor the targeted run below, and
+it is never a suite.
 
 **Overlap between reports is the signal, not the noise — and two shapes of overlap look identical in a
 pile of them.** The test is *same site, different reasons*:
@@ -396,8 +412,8 @@ cause or revert that edit — never suppress the check.
 
 ⛔ **Never run a full-suite or whole-package test run.** The gate owns that, one run per boundary, every one
 of them the dispatcher's, a declared `fullGate` included — and running it here saturates the machine that run
-needs. Backgrounding a banned run does not make it allowed. **No reviewer runs one either**, which is why no
-brief you write names a test command.
+needs. Backgrounding a banned run does not make it allowed. **No reviewer runs one either, in the tree or in its
+scratch copy**, so no brief you write names a gate, suite or whole-package command except to ban it.
 
 ⛔ **Never end your turn on a check whose exit cannot wake you — a rule about checks and commands, and NOT
 about the reviewers you dispatched**, ALL of whom you wait on as this step opens by saying, since reading this
@@ -431,9 +447,9 @@ what that reviewer reported running, or that it reported none:
 ```md
 ### Review — <dimension> · head `<sha>`
 
-**Findings (as reported)** — <finding> — <path>
+**Findings (as reported)** — <finding> — <path> — <tried: `<command>`, exit <code>, `<sha>` | read | assumed>
 **Disposition** — Applied: <finding> — <reason> · Rejected: <finding> — <why> · Flagged out of scope: <finding> — <why> — <recommendation; alternatives>
-**Reviewer ran** — <what it reported running, or "reported none">
+**Reviewer ran** — <what it reported running, or "reported none"> · **Not tried** — <what it could not run, and why>
 ```
 
 ```sh
@@ -534,7 +550,8 @@ the one thing that tells a parked slice from a stalled one, whose trees look the
   back, **filed only by the seat that returns that verdict**; this pass files nothing, exactly as it
   commits and pushes nothing, and neither does the caller nor any reviewer it dispatched.
 - **Verification** — which preflight you ran and its result, and which targeted test run if any, **plus
-  what each reviewer reported running**. Every brief asked for that line, so a reviewer that reported none
+  what each reviewer reported running and could not try, and each finding you confirmed by a run**. Every brief
+  asked for that line, so a reviewer that reported none
   is a fact you pass on rather than a gap you fill in, and one naming the gate is the caller's budget
   already spent — read the finding it came with, and report that the run happened, since the seat that
   runs the real gate, the dispatcher, is the one that can size around it.
@@ -564,7 +581,7 @@ never an option that hands a sub-agent a worktree of its own.
 SHA where your brief named one — the diff, its one dimension, and WHAT YOU HAVE ALREADY RUN with what it
 returned — and none of the handoff imperatives**, since inheriting those imperatives is the whole of what made
 a fork dangerous and a fresh agent handed them by hand is a fork with extra steps. **That sixth item is what
-leaves a reader no reason to reach for a command of its own** — name the preflight and its result, the one
+leaves a reader no reason to run again what you already ran** — name the preflight and its result, the one
 targeted test run — the project's `targetedTest` where declared, else single test files, each run singly — by
 what it ran and its result, and **whether the verify bar's reversal ran, by which mechanic, and what it
 showed** — since a reviewer handed no verification state has a live reason to go and establish some, and one
@@ -597,7 +614,8 @@ prohibitions**: you investigate, your deliverable is a report, and nothing else 
 **That positive frame has to reach the END OF THE CHAIN as well as the deliverable, or a budget
 written as the tools a reviewer may use reads as a limit on its own hands and leaves delegating them
 outside it** — so the brief says *you are the last agent here, and every finding you report is one you
-established yourself, by reading, grepping and running git*. A reviewer dispatches nothing: not a
+established yourself, by reading, grepping, running git and, where this brief offers it, running the change in a
+scratch copy of your own*. A reviewer dispatches nothing: not a
 fork, not a fresh agent, not a read-only searcher of its own. **One reader per dimension is the
 count this pass sized**, and a reviewer that fans out re-sizes it from inside, where nothing you do
 with the reports can weigh what its children actually read.
@@ -618,7 +636,8 @@ wholesale, the result passes a lint check, the diff's size is the only sign anyt
 leaves is the caller's own change with edits nobody authored folded into it.
 
 **The gate stays the caller's one fixed budget, and the ban on a reviewer running it is the BACKSTOP
-behind that positive frame rather than the mechanism** — a reader told only *don't*, holding a finding one
+behind that positive frame rather than the mechanism, holding in a scratch copy exactly as in the tree** — a reader
+told only *don't*, holding a finding one
 command would confirm and handed no verification state, reads the ban as a formality. Say WHY in the
 brief and what it costs: a reviewer that runs the gate saturates the machine the real gate needs,
 produces a green nobody reads, double-spends a run you have already paid for, and leaves the seat that
@@ -649,7 +668,8 @@ comment found there by whether it is one step 4 posted under your `review-pass/<
 its presence. An
 unauthorized write left standing costs more than the mess it makes: once one is in play nothing can
 tell authorized work from rogue work, and a sibling implementer seeing a branch and a PR appear mid-run
-quarantines a legitimate slice on an entirely wrong rationale.
+quarantines a legitimate slice on an entirely wrong rationale. **Check too that every scratch copy labelled with
+this PR's number is gone** (`ls -d "${TMPDIR:-/tmp}"/scratch-copy-<n>-*`), and tear down one a stalled reader left.
 
 ### Never commit, never push, and write to GitHub only onto the caller's own PR — and no reviewer does any of it
 

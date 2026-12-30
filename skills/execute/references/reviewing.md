@@ -232,7 +232,8 @@ already frozen, and nothing takes a ticket back (see *Draining the gate queue*).
 mode — the project declares `enqueue`/`drain` — is: implementer hands back a draft PR → you read the diff
 first → post that round's verdict as a review → needs changes? dispatch the fix agent NOW — its brief saying
 to name and surface any behaviour a fix would remove or degrade before applying it (rule 13) — while there is
-still no ticket → re-review → and only once the code is final do you ENQUEUE, then drain** — so the gate
+still no ticket → where the fix changes behaviour, its one fresh reader (`skills/execute/references/fix-reader.md`)
+→ re-review → and only once the code is final do you ENQUEUE, then drain** — so the gate
 verdict corresponds to the exact commit you are going to merge. A fix round after a ticket has settled
 re-pushes and is re-enqueued the same way, that raise being yours too. **With no queue you run the gate by hand at that same point. Under a
 remote gate there is no ticket to order either**: the push starts CI before you have read anything and a fix
@@ -393,7 +394,7 @@ write itself**: an implementer reporting a grant recorded nowhere it can see is 
 by the one party it exists to protect, and a grant it can find only on the issue is that same report.
 **And a grant those lines report as answered AFTER the slice's review pass closed had no reader but you** —
 read the file it names against the diff yourself rather than leaning on that pass's goal verdict, which was
-formed before the edit existed.
+formed before the edit existed, unless the hand-back says a fix reader's diff carried it.
 
 **Diff against the merge-base, not the integration tip.** The integration branch advances *while a worktree is
 open* (other agents' PRs merging in parallel), so `git diff <integration-branch>..HEAD` shows the OTHER work's
@@ -471,7 +472,9 @@ agent's first edit. **A gate that judged a mutated tree posts a verdict indistin
 on a SHA that may still match the PR's head**, so the SHA comparison that *Review BEFORE you drain, never
 after* has you run before merging passes on it too, and nothing left in the flow can catch it. *Draining the
 gate queue* carries the operative rule. Once the ticket has settled the fix agent re-pushes and **you**
-re-enqueue, and the runner re-gates. Iterate until the PR is good and green. Only when satisfied do you post
+re-enqueue, and the runner re-gates. **A pushed fix that changes behaviour gets
+one fresh reader, once, before you re-review, and you dispatch it** (`skills/execute/references/fix-reader.md`).
+Iterate until the PR is good and green. Only when satisfied do you post
 the last review and **merge and clean up** — and the *order* matters because of worktrees (see next
 section): the implementer has already pushed everything, so you **remove the worktree first**, then merge with
 `gh pr merge --merge --delete-branch`.

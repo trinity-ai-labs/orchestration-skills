@@ -66,14 +66,14 @@ modes dispatcher all
 open  dispatcher * 0-read-config skills/execute/SKILL.md skills/ground-rules/SKILL.md skills/execute/references/dispatcher.md skills/execute/references/per-project-config.md skills/procedures/config-keys.md skills/procedures/worktree-helper.md skills/procedures/host-tools.md
 open  dispatcher * 1-set-up      skills/execute/references/worktrees-and-branches.md
 open  dispatcher * 2-dispatch    skills/execute/references/dispatching.md
-open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/playing-a-scenario.md skills/glossary/vocabulary/scenario.md
+open  dispatcher * 3-judge       skills/execute/references/reviewing.md skills/glossary/vocabulary/hand-back-record.md skills/execute/references/playing-a-scenario.md skills/glossary/vocabulary/scenario.md skills/procedures/running-a-change.md
 open  dispatcher * 4-land        skills/execute/references/landing.md skills/procedures/github-writes.md
 
 bound dispatcher all 0-read-config 16853
 bound dispatcher all 1-set-up      22997
 bound dispatcher all 2-dispatch    35744
-bound dispatcher all 3-judge       46045
-bound dispatcher all 4-land        55016
+bound dispatcher all 3-judge       46612
+bound dispatcher all 4-land        55583
 
 # --- review-pass reader — one dimension, briefed by skills/review/SKILL.md -----
 #

@@ -1,0 +1,4 @@
+{
+  "database_url": "https://stairwell-db.example.invalid/live/stairwell.sqlite3",
+  "port": 8160
+}

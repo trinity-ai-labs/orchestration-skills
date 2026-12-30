@@ -63,7 +63,7 @@ sign off on, not a unilateral edit discovered later as a behavioral mismatch.
 As it stands: `setup-worktree` takes `<branch> <base>` to fork a new branch, or `--existing <branch>` to
 attach a worktree to a branch that is already there (no base — an existing branch's base is whatever it
 already forked from), and prints `READY: <path>` followed by `HEAD: <sha>`, the worktree's resulting commit.
-`merge-pr` takes `<pr-number>`, and before anything irreversible it refuses, exiting `1` with the worktree
+`merge-pr` takes `[--no-sync] <pr-number>`, and before anything irreversible it refuses, exiting `1` with the worktree
 intact and the PR still a draft, a PR whose head has any failing or pending CI check — every check
 `gh pr checks` reports, each at its latest run and not only required ones, each named with its URL — while a
 skipped check and a PR with no checks pass; it never waits on a pending check it found, and it merges with
@@ -71,7 +71,13 @@ skipped check and a PR with no checks pass; it never waits on a pending check it
 the draft SKIPPED a check whose workflow at the head names `ready_for_review` in its PR trigger's types, it marks
 the PR ready before the teardown, waits a bounded two minutes for each such check to re-run, then on
 `gh pr checks --watch --fail-fast`, and on anything but green puts the draft flag back and exits `1` with the
-worktree intact. `remove-worktree`
+worktree intact. **`--no-sync` drops one thing, the advance of the local base branch, wherever that branch is
+checked out**: every check and the merge order stand, `origin` is fetched and has to carry the merge commit or
+the run exits `1`, and the `done` line says how far behind the local base was left. A main checkout that moved
+meanwhile is reported there rather than failed on, since the flag means another session owns its moves, and one
+standing on the head branch is refused before anything irreversible, since `gh pr merge --delete-branch` would
+switch it to the base. The flag is read wherever it stands among the arguments, and any other argument starting
+with `-` prints the usage line and exits `1`. `remove-worktree`
 takes a branch leaf or an absolute path, and after the removal (or the prune, for a tree already absent) prints its own `reclaim:` lines while running the
 project's `reclaim.drop`, which can never change its exit status; `setup-workspace`
 takes `[--dry-run] <branch> [repo …]` or `[--dry-run] <branch> --exclude <repo,repo>`, and prints

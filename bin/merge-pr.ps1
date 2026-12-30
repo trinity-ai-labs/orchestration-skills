@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 # Merge a reviewed PR and clean up - the atomic close-out of the worktree flow.
 #
-#   merge-pr.ps1 <pr-number>
+#   merge-pr.ps1 [--no-sync] <pr-number>
 #
 # The PowerShell sibling of merge-pr.sh, for a native Windows session with no bash
 # at all: no WSL and no Git for Windows, where Claude Code hands the agent the
@@ -125,6 +125,13 @@
 #
 # Idempotent: if the PR is already merged, it skips the merge and still runs the
 # worktree teardown + local sync, so a re-run finishes a half-done close-out.
+#
+# --no-sync runs every check and every step above except step 5's move: `origin` is
+# still fetched and still has to carry the merge commit, but no local copy of the
+# base branch is advanced, wherever it is checked out. It is for the one state the
+# default cannot serve - another session owns the moves of the checkout standing on
+# the base, and a fast-forward there would change files under it. The done line then
+# says how far behind the base was left, since nothing else will.
 
 # The analogue of `set -e`, and it covers CMDLET failures only. Whether a native
 # command's non-zero exit ALSO raises a terminating error is a separate switch, so
@@ -387,14 +394,29 @@ function Get-RepoRoot {
     return (Get-NormalPath (Split-Path -Path $common -Parent))
 }
 
-if ($args.Count -lt 1) {
-    Write-Stderr "usage: merge-pr.ps1 <pr-number>"
+# --no-sync is read wherever it stands, because an argument this helper ignored would
+# move the very checkout the caller asked it to leave alone. Anything else that looks
+# like an option is refused for the same reason.
+$NoSync = $false
+$badUsage = $false
+$prArgs = @()
+foreach ($arg in $args) {
+    if ([string]$arg -ceq '--no-sync') { $NoSync = $true }
+    elseif (([string]$arg).StartsWith('-')) { $badUsage = $true }
+    else { $prArgs += [string]$arg }
+}
+if ($badUsage -or $prArgs.Count -lt 1) {
+    Write-Stderr "usage: merge-pr.ps1 [--no-sync] <pr-number>"
     Write-Stderr "  e.g. merge-pr.ps1 2094"
     Write-Stderr "  run from inside the target repo, or set REPO=/path/to/repo"
     exit 1
 }
 
-$Pr = [string]$args[0]
+$Pr = $prArgs[0]
+# How to run this again, as every message below that asks for it spells it: a hint
+# that dropped the flag would have the re-run move the checkout this one left alone.
+$RunAgain = "merge-pr.ps1 $Pr"
+if ($NoSync) { $RunAgain = "merge-pr.ps1 --no-sync $Pr" }
 
 $Repo = $env:REPO
 if (-not $Repo) { $Repo = (Get-Location).Path }
@@ -848,7 +870,7 @@ this copy of merge-pr.ps1 lives at $Here/merge-pr.ps1, INSIDE the worktree this 
   The teardown kills every process rooted in that tree, and this one is rooted there: the run would die mid-teardown, leaving the tree removed and the PR unmerged while the teardown printed a clean finish.
   Run a copy that lives OUTSIDE that tree - bare off PATH is the installed one:
     cd $Main
-    merge-pr.ps1 $Pr
+    $RunAgain
 "@
     }
     if (Test-PathInside -Candidate (Get-RealPath (Get-Location).Path) -Tree $DoomedWt) {
@@ -857,7 +879,7 @@ this run's working directory ($((Get-Location).Path)) is INSIDE the worktree thi
   The teardown kills every process whose cwd is rooted in that tree, and this one's is: the run would die mid-teardown, leaving the tree removed and the PR unmerged while the teardown printed a clean finish.
   Re-run from outside that tree - the helper resolves the repo from cwd, so stand in the main checkout:
     cd $Main
-    merge-pr.ps1 $Pr
+    $RunAgain
 "@
     }
 }
@@ -970,6 +992,14 @@ if ($HeadBranch -and (Get-ConfigScalar -Path "$Main/$ConfigRel" -Name 'epicMerge
     }
 }
 
+# Under --no-sync the main checkout must not move, and the merge call itself would move
+# it in one case: `gh pr merge --delete-branch` run from a checkout standing on the
+# head branch switches that checkout to the base and pulls before it deletes. The
+# squash path passes no --delete-branch, so it cannot.
+if ($NoSync -and $State -ne 'MERGED' -and $MergeMode -eq 'merge' -and $StartBranch -ceq $HeadBranch) {
+    Exit-WithError "the main checkout $Main is standing on '$HeadBranch', the branch this merge deletes, so deleting it would switch that checkout to '$BaseBranch' and pull - which --no-sync promises not to do. Nothing has been touched: the PR is as it was. Have whoever owns that checkout move it off '$HeadBranch', then re-run: $RunAgain"
+}
+
 # --- 1. Mergeability check -------------------------------------------------------
 # Everything past this point is irreversible, and the step that can actually fail -
 # the merge - is the last one. A PR whose base moved under it fails there with
@@ -1020,7 +1050,7 @@ PR #$Pr conflicts with '$BaseBranch' - nothing has been touched: the worktree is
     git fetch origin && git merge origin/$BaseBranch
     <resolve, commit, push>
   If that worktree is gone, re-attach one first: setup-worktree.ps1 --existing $HeadBranch
-  Then re-gate the PR and re-run: merge-pr.ps1 $Pr
+  Then re-gate the PR and re-run: $RunAgain
 "@
     }
 }
@@ -1107,10 +1137,10 @@ if ($State -ne 'MERGED') {
         Exit-WithError "GitHub returned no head commit for PR #$Pr - nothing has been touched: the worktree is intact and the PR is still a draft."
     }
     if ($MergeMode -eq 'squash' -and $HeadOid -cne $EpicTip) {
-        Exit-WithError "PR #$Pr's head moved from $EpicTip to $HeadOid during this run - nothing has been touched: the worktree is intact and the PR is still a draft. Re-gate the new head and re-run: merge-pr.ps1 $Pr"
+        Exit-WithError "PR #$Pr's head moved from $EpicTip to $HeadOid during this run - nothing has been touched: the worktree is intact and the PR is still a draft. Re-gate the new head and re-run: $RunAgain"
     }
     if (-not (Get-PrCheck)) {
-        Exit-WithError "could not read the CI checks on PR #$Pr - nothing has been touched: the worktree is intact and the PR is still a draft. Re-run merge-pr.ps1 $Pr once gh can reach GitHub."
+        Exit-WithError "could not read the CI checks on PR #$Pr - nothing has been touched: the worktree is intact and the PR is still a draft. Re-run $RunAgain once gh can reach GitHub."
     }
     # The head is read again AFTER its checks, since gh reads the checks of whatever
     # the head is at that moment: a push landing between the two reads would have
@@ -1118,11 +1148,11 @@ if ($State -ne 'MERGED') {
     $headNow = Get-PrField 'headRefOid'
     if ($headNow -cne $HeadOid) {
         if (-not $headNow) { $headNow = '<unreadable>' }
-        Exit-WithError "PR #$Pr's head moved from $HeadOid to $headNow while its checks were read - nothing has been touched: the worktree is intact and the PR is still a draft. Re-gate the new head and re-run: merge-pr.ps1 $Pr"
+        Exit-WithError "PR #$Pr's head moved from $HeadOid to $headNow while its checks were read - nothing has been touched: the worktree is intact and the PR is still a draft. Re-gate the new head and re-run: $RunAgain"
     }
     Get-CiNotGreen
     if ($script:CiBad) {
-        Exit-WithError "PR #$Pr has CI checks that are not green at $HeadOid - nothing has been touched: the worktree is intact and the PR is still a draft.$($script:CiBad)`n  A pending check: re-run merge-pr.ps1 $Pr once it settles. A failing one: fix it on the branch, push, re-gate, then re-run; one cancelled, timed out or stale with nothing in the code to fix needs a CI re-run, which is the user's call."
+        Exit-WithError "PR #$Pr has CI checks that are not green at $HeadOid - nothing has been touched: the worktree is intact and the PR is still a draft.$($script:CiBad)`n  A pending check: re-run $RunAgain once it settles. A failing one: fix it on the branch, push, re-gate, then re-run; one cancelled, timed out or stale with nothing in the code to fix needs a CI re-run, which is the user's call."
     }
     $PreFlipRows = $script:CheckRows
 }
@@ -1195,7 +1225,7 @@ function Find-ReadyWorkflow {
     if (-not (Test-GitSuccess @('-C', $Main, 'cat-file', '-e', "$Commit^{commit}"))) {
         if (-not (Test-GitSuccess @('-C', $Main, 'fetch', '--quiet', 'origin', "refs/pull/$Pr/head"))) {
             if (-not (Test-GitSuccess @('-C', $Main, 'fetch', '--quiet', 'origin', $HeadBranch))) {
-                Exit-WithError "git fetch of PR #$Pr's head $Commit failed, so its workflows cannot be read - nothing has been touched: the worktree is intact and the PR is still a draft. Re-run merge-pr.ps1 $Pr once origin can be reached."
+                Exit-WithError "git fetch of PR #$Pr's head $Commit failed, so its workflows cannot be read - nothing has been touched: the worktree is intact and the PR is still a draft. Re-run $RunAgain once origin can be reached."
             }
         }
         if (-not (Test-GitSuccess @('-C', $Main, 'cat-file', '-e', "$Commit^{commit}"))) {
@@ -1259,7 +1289,7 @@ if ($State -ne 'MERGED') {
     # Unread, it would decide silently that no flip is this run's to make, and so
     # that nothing waits.
     if (-not $WasDraft) {
-        Exit-WithError "could not read whether PR #$Pr is a draft - nothing has been touched: the worktree is intact and the PR is as it was. Re-run merge-pr.ps1 $Pr once gh can reach GitHub."
+        Exit-WithError "could not read whether PR #$Pr is a draft - nothing has been touched: the worktree is intact and the PR is as it was. Re-run $RunAgain once gh can reach GitHub."
     }
     # The workflow files are read only where the draft skipped something, since only
     # a skipped check can be one the flip re-runs.
@@ -1309,10 +1339,10 @@ if ($Awaited.Count -gt 0) {
         }
         if (-not $readAny) {
             $flipRefusal = "could not read PR #$Pr's CI checks after marking it ready, so nothing has been merged: the worktree is intact and"
-            $flipHint = "Re-run merge-pr.ps1 $Pr once gh can reach GitHub."
+            $flipHint = "Re-run $RunAgain once gh can reach GitHub."
         } elseif ($script:Rerun.Count -eq 0) {
             $flipRefusal = "PR #$Pr was marked ready to start its CI - the draft skipped $awaitedList, whose workflow names ready_for_review - but none of them re-ran within about two minutes, so nothing has been merged: the worktree is intact and"
-            $flipHint = "Read gh pr checks $Pr, and re-run merge-pr.ps1 $Pr once that CI reports; starting it by hand is the user's call."
+            $flipHint = "Read gh pr checks $Pr, and re-run $RunAgain once that CI reports; starting it by hand is the user's call."
         } else {
             if ($script:PendingList) {
                 Write-Output "merge-pr: $($script:PendingList) did not re-run within about two minutes - waiting on the checks that did ..."
@@ -1329,7 +1359,7 @@ if ($Awaited.Count -gt 0) {
                 }
                 if (-not (Get-PrCheck)) {
                     $flipRefusal = "could not read PR #$Pr's CI checks after marking it ready, so nothing has been merged: the worktree is intact and"
-                    $flipHint = "Re-run merge-pr.ps1 $Pr once gh can reach GitHub."
+                    $flipHint = "Re-run $RunAgain once gh can reach GitHub."
                     break
                 }
                 Get-CiNotGreen
@@ -1346,14 +1376,14 @@ if ($Awaited.Count -gt 0) {
             if (-not $flipRefusal -and $script:CiBad) {
                 $flipRefusal = "PR #$Pr has CI checks that are not green at $HeadOid after it was marked ready, so nothing has been merged: the worktree is intact and"
                 $flipDetail = $script:CiBad
-                $flipHint = "A failing one: fix it on the branch, push, re-gate, then re-run merge-pr.ps1 $Pr; one cancelled, timed out or stale with nothing in the code to fix needs a CI re-run, which is the user's call."
+                $flipHint = "A failing one: fix it on the branch, push, re-gate, then re-run $RunAgain; one cancelled, timed out or stale with nothing in the code to fix needs a CI re-run, which is the user's call."
             }
             if (-not $flipRefusal) {
                 $headNow = Get-PrField 'headRefOid'
                 if ($headNow -cne $HeadOid) {
                     if (-not $headNow) { $headNow = '<unreadable>' }
                     $flipRefusal = "PR #$Pr's head moved from $HeadOid to $headNow while its CI ran, so nothing has been merged: the worktree is intact and"
-                    $flipHint = "Re-gate the new head and re-run merge-pr.ps1 $Pr."
+                    $flipHint = "Re-gate the new head and re-run $RunAgain."
                 }
             }
         }
@@ -1408,7 +1438,7 @@ if ($HeadBranch) {
             if ($Flipped) {
                 $teardownOk = $true
                 Restore-DraftFlag
-                Exit-WithError "remove-worktree.ps1 failed (exit $teardownStatus) after PR #$Pr was marked ready, so nothing has been merged; $($script:DraftNote). Fix what it reported and re-run merge-pr.ps1 $Pr."
+                Exit-WithError "remove-worktree.ps1 failed (exit $teardownStatus) after PR #$Pr was marked ready, so nothing has been merged; $($script:DraftNote). Fix what it reported and re-run $RunAgain."
             }
             Exit-WithError "remove-worktree.ps1 failed (exit $teardownStatus)"
         }
@@ -1424,7 +1454,11 @@ if ($HeadBranch) {
 # step 5 then finishes the branch deletion that call may never have reached.
 $Recovered = $false
 if ($State -eq 'MERGED') {
-    Write-Output "merge-pr: PR #$Pr already merged - skipping merge, finishing the local sync."
+    if ($NoSync) {
+        Write-Output "merge-pr: PR #$Pr already merged - skipping merge, finishing the close-out without the local sync (--no-sync)."
+    } else {
+        Write-Output "merge-pr: PR #$Pr already merged - skipping merge, finishing the local sync."
+    }
 } else {
     # draft -> ready is the dispatcher's review approval - the one thing in the
     # flow that says a human-in-the-loop read this diff, as opposed to a gate saying
@@ -1562,7 +1596,7 @@ merging PR #$Pr failed - $mergeCall and GitHub reports the PR as $shownState, no
     setup-worktree.ps1 --existing $HeadBranch
     cd <the READY: path it prints> && git fetch origin && git merge origin/$BaseBranch
     <resolve, commit, push>   (merge the base IN - never rebase)
-    merge-pr.ps1 $Pr
+    $RunAgain
 "@
     }
 }
@@ -1609,22 +1643,41 @@ $BaseWt = ''
 # branch truly reached the merged tip. The message is never proof; the ref-equality
 # check below is - and on failure we die loudly, never lie.
 # The merge just performed above is not reflected in the $MergeOid read before it,
-# so re-read it here - and only here, where it is finally knowable.
-if (-not $MergeOid) {
-    $MergeOid = Invoke-InMainCheckout {
+# so re-read it here - and only from here on, where it is finally knowable.
+#
+# Under --no-sync none of the three paths runs. The same poll waits for the remote to
+# carry the merge commit, and that is the whole of what is proven, so a merge commit
+# GitHub has not reported yet is asked for again rather than read as nothing to prove.
+function Get-MergeOid {
+    return Invoke-InMainCheckout {
         $oid = (& gh pr view $Pr --json mergeCommit -q '.mergeCommit.oid' 2>$null | Out-String).Trim()
         if ($LASTEXITCODE -ne 0) { return '' }
         return $oid
     }
 }
+if (-not $MergeOid) { $MergeOid = Get-MergeOid }
 
-Write-Output "merge-pr: syncing local '$BaseBranch' to the merged tip ..."
+if ($NoSync) {
+    Write-Output "merge-pr: checking that 'origin/$BaseBranch' carries the merge - --no-sync leaves local '$BaseBranch' where it is ..."
+} else {
+    Write-Output "merge-pr: syncing local '$BaseBranch' to the merged tip ..."
+}
 $synced = $false
 $diverged = $false
 $ffFailed = $false
 $ffOut = ''
 foreach ($attempt in 1..6) {
     Test-GitSuccess @('-C', $Main, 'fetch', '--prune', 'origin') | Out-Null
+    if ($NoSync) {
+        if (-not $MergeOid) { $MergeOid = Get-MergeOid }
+        if ($MergeOid -and (Test-GitSuccess @('-C', $Main, 'merge-base', '--is-ancestor', $MergeOid, "refs/remotes/origin/$BaseBranch"))) {
+            $synced = $true
+            break
+        }
+        Write-Output "merge-pr: remote not serving the merge yet (attempt $attempt/6) - waiting ..."
+        Start-Sleep -Seconds 2
+        continue
+    }
     Assert-CheckoutUnmoved
     if ($OnBase) {
         Test-GitSuccess @('-C', $Main, 'merge', '--ff-only', "origin/$BaseBranch") | Out-Null
@@ -1725,7 +1778,25 @@ could not fast-forward '$BaseBranch' inside the worktree $BaseWt, so the local b
 if (-not $synced) {
     $oid = $MergeOid
     if (-not $oid) { $oid = 'unknown' }
+    if ($NoSync) {
+        Exit-WithError "'origin/$BaseBranch' could NOT be shown to carry PR #$Pr's merge (merge commit $oid still absent after retries), so the close-out stops here. GitHub reports the PR as merged, and local '$BaseBranch' was not moved (--no-sync). Do NOT cut new worktrees off '$BaseBranch' until this is resolved."
+    }
     Exit-WithError "local '$BaseBranch' did NOT reach the merged tip (merge commit $oid still absent after retries) - SYNC FAILED; do NOT cut new worktrees off '$BaseBranch' until this is resolved."
+}
+
+# What the messages below may claim about the local base: step 4 either proved it
+# reached the merged tip or, under --no-sync, left it where it was. $MergedBase is the
+# ref step 4 proved carries the merge, which is the one an ancestry question asks.
+if ($NoSync) {
+    $SyncNote = "local '$BaseBranch' was left unsynced (--no-sync)"
+    $BaseNote = $SyncNote
+    $MergedBase = "refs/remotes/origin/$BaseBranch"
+    $MergedBaseName = "'origin/$BaseBranch'"
+} else {
+    $SyncNote = 'the local sync is done'
+    $BaseNote = "local '$BaseBranch' is synced"
+    $MergedBase = "refs/heads/$BaseBranch"
+    $MergedBaseName = "local '$BaseBranch'"
 }
 
 # --- 5. Squash close-out: verify the tree, THEN delete the branch ----------------
@@ -1800,7 +1871,7 @@ PR #$Pr was squashed onto '$BaseBranch', but $verifyFailed - so '$HeadBranch' ha
   See for yourself:
     git -C $Main diff $EpicTip $rhs
   The usual cause is the close-out cadence being skipped - '$BaseBranch' moved while the epic ran and was never merged back INTO '$HeadBranch', so what landed is not what the close-out gate ran on.
-  Everything else is done: the merge is complete and local '$BaseBranch' is synced. Re-running merge-pr.ps1 $Pr resumes from this check.
+  Everything else is done: the merge is complete and $BaseNote. Re-running $RunAgain resumes from this check.
 "@
         }
         # `-D`, not `-d`. This is the one place in this flow where git's "not fully
@@ -1816,7 +1887,7 @@ PR #$Pr was squashed onto '$BaseBranch', but $verifyFailed - so '$HeadBranch' ha
         #     landed. On the merge path that same refusal would be REAL, and nothing
         #     there needs a force anyway - `gh pr merge --delete-branch` does the
         #     deleting, and where that call did not return cleanly the block below
-        #     asks `-d`'s own ancestry question against the synced base first.
+        #     asks `-d`'s own ancestry question against the merged base first.
         #   - ONLY after the tree comparison PASSED. The Exit-WithError immediately
         #     above is not a formality standing between the check and the delete; it
         #     IS the guard `-d` would otherwise have been. Reached with the
@@ -1845,7 +1916,7 @@ PR #$Pr was squashed onto '$BaseBranch', but $verifyFailed - so '$HeadBranch' ha
             $commands = $deleteFailed -join "`n    "
             Exit-WithError @"
 PR #$Pr is squashed onto '$BaseBranch' and the tree was VERIFIED against the gated epic tip, but deleting '$HeadBranch' failed.
-  Nothing is at risk - the work is on '$BaseBranch' and the local sync is done; only the branch is left behind. Finish it by hand:
+  Nothing is at risk - the work is on '$BaseBranch' and $SyncNote; only the branch is left behind. Finish it by hand:
     $commands
 "@
         }
@@ -1860,20 +1931,20 @@ PR #$Pr is squashed onto '$BaseBranch' and the tree was VERIFIED against the gat
     #
     # The local copy goes only once it is PROVEN merged: this is a real merge
     # commit, so the ancestry question `git branch -d` asks is the right one and a
-    # "no" would be real. It is asked here against the local base, which step 4 has
-    # just proved carries the merge, rather than left to `-d`, which asks it of the
+    # "no" would be real. It is asked here against the base ref step 4 has just
+    # proved carries the merge, local or under --no-sync origin's, rather than left to `-d`, which asks it of the
     # branch's upstream or else of whatever HEAD the tree it runs in happens to
     # have - the main checkout is often on neither. The same question answered
     # "yes" is what makes the `-D` below a delete, not a force.
     $deleteFailed = @()
     if (Test-GitSuccess @('-C', $Main, 'show-ref', '--verify', '--quiet', "refs/heads/$HeadBranch")) {
         Write-Output "merge-pr: the merge call did not return cleanly, so '$HeadBranch' survived it - deleting the local branch ..."
-        if (Test-GitSuccess @('-C', $Main, 'merge-base', '--is-ancestor', "refs/heads/$HeadBranch", "refs/heads/$BaseBranch")) {
+        if (Test-GitSuccess @('-C', $Main, 'merge-base', '--is-ancestor', "refs/heads/$HeadBranch", $MergedBase)) {
             if (-not (Test-GitSuccess @('-C', $Main, 'branch', '-D', $HeadBranch))) {
                 $deleteFailed += "git -C $Main branch -d $HeadBranch"
             }
         } else {
-            $deleteFailed += "git -C $Main branch -d $HeadBranch   (it is NOT an ancestor of local '$BaseBranch')"
+            $deleteFailed += "git -C $Main branch -d $HeadBranch   (it is NOT an ancestor of $MergedBaseName)"
         }
     }
     if (Test-GitSuccess @('-C', $Main, 'show-ref', '--verify', '--quiet', "refs/remotes/origin/$HeadBranch")) {
@@ -1885,7 +1956,7 @@ PR #$Pr is squashed onto '$BaseBranch' and the tree was VERIFIED against the gat
     if ($deleteFailed.Count -gt 0) {
         $commands = $deleteFailed -join "`n    "
         Exit-WithError @"
-PR #$Pr IS merged into '$BaseBranch' and the local sync is done, but deleting the '$HeadBranch' the merge call left behind failed.
+PR #$Pr IS merged into '$BaseBranch' and $SyncNote, but deleting the '$HeadBranch' the merge call left behind failed.
   Nothing is at risk - the work is on '$BaseBranch'; only the branch is left behind. Finish it by hand, and if git says the branch is not fully merged, find out why before forcing anything:
     $commands
 "@
@@ -1899,6 +1970,30 @@ PR #$Pr IS merged into '$BaseBranch' and the local sync is done, but deleting th
 # switches the checkout, so a branch or HEAD that differs from where the run started
 # was moved by another process, and saying so is the difference between an immediate
 # stop and a poisoned base the next worktree forks from.
+#
+# Under --no-sync the same question is asked and a "yes, it moved" is not a failure:
+# the checkout's moves belong to another session, which may make one at any moment,
+# and this run advanced nothing that could have landed on the wrong branch. So it is
+# reported, the base's distance from the merged tip is measured, and the run ends.
+if ($NoSync) {
+    $nowBranch = Get-GitOutput @('-C', $Main, 'rev-parse', '--abbrev-ref', 'HEAD')
+    $nowHead = Get-GitOutput @('-C', $Main, 'rev-parse', 'HEAD')
+    $checkoutNote = "main checkout untouched on '$StartBranch'"
+    if ($nowBranch -cne $StartBranch -or $nowHead -ne $StartHead) {
+        $checkoutNote = "main checkout moved by another process during this run, from '$StartBranch' at $StartHead to '$nowBranch' at $nowHead"
+    }
+    if (Test-GitSuccess @('-C', $Main, 'show-ref', '--verify', '--quiet', "refs/heads/$BaseBranch")) {
+        $behind = Get-GitOutput @('-C', $Main, 'rev-list', '--count', "refs/heads/$BaseBranch..refs/remotes/origin/$BaseBranch")
+        $leftNote = "local '$BaseBranch' was NOT synced (--no-sync) and is $behind commit(s) behind 'origin/$BaseBranch' - sync it before the next worktree is cut from it"
+        if ([int]$behind -eq 0) {
+            $leftNote = "local '$BaseBranch' was NOT synced by this run (--no-sync), but another process has already brought it up to 'origin/$BaseBranch'"
+        }
+    } else {
+        $leftNote = "no local '$BaseBranch' exists and none was created (--no-sync) - create it from 'origin/$BaseBranch' before the next worktree is cut from it"
+    }
+    Write-Output "merge-pr: done - PR #$Pr merged, worktree removed, $leftNote; $checkoutNote."
+    exit 0
+}
 Assert-CheckoutUnmoved
 # Only off the base: standing ON it, HEAD is the very ref step 4 verified against the
 # merged tip, so comparing it to the start commit would assert nothing but that the

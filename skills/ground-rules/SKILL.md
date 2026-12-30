@@ -138,6 +138,9 @@ can read from inside a run to tell. **What you background is the check itself, o
 exit, never a poll on a file you expect it to write**, since a check that dies before writing leaves that poll
 running and nothing wakes you.
 
+**A wait longer than a few seconds runs in the background where your host re-invokes you on its exit, never as a
+foreground loop**, since a message from the user is held up until that loop ends.
+
 **Never make a call whose result you do not need just so your turn does not end** — it is a paid round trip
 that learns nothing, and one whose own completion re-invokes you wakes you into making the next. **The ban is
 on the call's PURPOSE, not its tool**: a host call that blocks until a child reports is that host's wait, and
@@ -235,6 +238,15 @@ action is pinned by commit SHA, its version in a trailing comment**, since a tag
 **A package you add or update is looked up before it is installed** — a lookalike or malicious name, known
 holes, a release less than a day old, install scripts — since installing it already runs its code. Report what
 you find, and install a malicious or lookalike one only on the user's yes.
+
+## 16. A change run to review it touches nothing real
+
+**Never run a change under review against a real key or a real database unless the user explicitly authorized it,
+naming that key or that database, for this work**, their own words quoted in your brief — an agent, a brief on
+its own, a project file or an authorization for something else is never one. **All but what they named is invented:
+it starts from an emptied environment and connects only to services you started, an install's public package
+registry aside, its settings confirmed in a step of their own before anything starts**, by `skills/procedures/running-a-change.md`. **Where any of that cannot be established, nothing
+runs and you say so.**
 
 ---
 

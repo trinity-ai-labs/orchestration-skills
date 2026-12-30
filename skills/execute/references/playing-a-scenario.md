@@ -10,8 +10,9 @@ the phase map. Work that carries none needs nothing here, and you never add one.
   one follows**, since an answer that sends the work back would spend that gate; under a remote gate, whose CI the
   push already started, at the head you will merge. Never while a ticket holds the tree frozen.
 - **What it plays: what ships.** Build it the way the project's release does, read off its agent guidance and
-  scripts, in the tree that holds the work, and hand over how to start the result. Where no release build can be
-  made here, the answer is *could not be tried*, never a play on anything else.
+  scripts, and make and start that build by `skills/procedures/running-a-change.md`, in its copy of the head and
+  never in the tree that holds the work, whose env files the build would pick up. Hand over how to start the
+  result, and remove the copy once the player has reported. Where those steps let no release build run, the answer is *could not be tried*, never a play on anything else.
 - **Who: one fresh agent, never the builder, a reviewer, a fix agent or an earlier player of this work**, as each of
   those already knows what it expects to see. This pass declares it. It is of
   `skills/procedures/host-tools.md`'s dispatched reader type, its tier named at the spawn, and one player takes
@@ -19,8 +20,8 @@ the phase map. Work that carries none needs nothing here, and you never add one.
 - **What you hand it: the scenarios word for word, how to start the product, and a scratchpad** — never the diff,
   the slice's brief, the PR or your own expectation.
 
-**The player is held to the pipeline's rule on real keys and real databases**, so hand it nothing that starts
-against one unless that rule allows it.
+**The player is held to `skills/ground-rules/SKILL.md` rule 16**, so hand it nothing that starts against a real key
+or a real database unless that rule allows it.
 
 ## The brief — paste it, filling the brackets
 
@@ -59,6 +60,11 @@ PR, and for a boundary with no PR of its own on the umbrella, or in the restated
 tests or docs ends it**, so the scenarios are played again; hold the tick's base merge out of a close-out's tree
 from the play until the merge, or each tick costs another play. **A phase end's is owed once**: a fix to that
 phase before the next one starts reopens it, a later phase's commits and a base merge never do.
+**Every answer covers the scenario's words as they were played too**: one written, reworded or named to be played
+again since is owed a play, whether or not a commit followed.
 
-⛔ **Nothing passes with a scenario nobody played, whatever lighter route the work takes** — no review pass, a
+**The user's word letting a scenario through untried outlasts those commits**: quote it again beside each new head
+and neither play that scenario nor ask again, until what stopped it is gone or a rewording changes what it asks.
+
+⛔ **Nothing passes with a scenario nobody played and the user has not let through, whatever lighter route the work takes** — no review pass, a
 docs-only gate, a merge as it goes, a one-line fix.

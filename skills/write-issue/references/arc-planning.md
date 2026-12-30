@@ -64,6 +64,27 @@ sits at rather than grounding**: it asks how big a piece is, never which files i
   a live arc is a fourth way in*, which carries the mechanics: what the replacement is, and what becomes of
   the leaves it supersedes.
 
+## Which work gets a scenario
+
+**Decide it here, for each item and each boundary, and write the answer down** — a scenario
+(`skills/glossary/vocabulary/scenario.md`), or `Scenario: none — <why>` — since no later seat adds one, and a
+blank reads as a question nobody asked. **None is the ordinary answer**: each one costs a release build and an
+agent, and one you write is always played before its work passes. **Work judged by looking** — colour, wording,
+assets — has none and owes no line.
+
+- **On an item**, only where that slice alone changes something a person does and a bug there would really hurt.
+  Where the person's path runs on into another item, it belongs to the boundary where the two meet.
+- **At a boundary** — a phase's end, and the epic's close-out, the last phase's end being that same one — write
+  the longer path that crosses its slices, and **where a boundary has any, make at least one go wrong on
+  purpose**.
+- **Plan a "goes wrong" only where the tools at hand can do it**: wrong input, done twice, left halfway,
+  restarted, connection cut. Any other that matters would end as *could not be tried*, so put it to the user as
+  you file.
+- **Write its three parts — where they start, what they do, what they should see at the end — in the product's
+  words**, so somebody who has never read the code can play it.
+- **An issue you group without touching its report** carries its answer beside its checklist line in the
+  umbrella, and so does an item that is only a line so far.
+
 ## Epic or one slice — answer it in one line, every time
 
 `skills/glossary/vocabulary/epic-branch.md` defines an **epic branch**. `/pipeline:execute` owns its

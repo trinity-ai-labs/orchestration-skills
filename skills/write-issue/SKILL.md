@@ -263,6 +263,10 @@ Write the body in this order. Small issues collapse to goal + surface + verify.
   is reachable from where the work will live; and any requirement against what the project's own gate, linter
   and ratchets will accept for the files it names, since a bar can be expressible, reachable and still ask for
   something that project refuses.
+- **Scenario** — every item you file, and every boundary in the phase map, carries a scenario
+  (`skills/glossary/vocabulary/scenario.md`) or one line saying why it has none, and **most have none**. An
+  item's goes in its `Verify`, a boundary's beside it in the map.
+  `skills/write-issue/references/arc-planning.md`, *Which work gets a scenario*, says how to decide.
 - **Constraints** — the project conventions that bind it, from those routers and chapters, each named by its
   file: compat policy, comment style, the rest.
 

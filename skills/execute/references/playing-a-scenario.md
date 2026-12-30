@@ -19,8 +19,8 @@ the phase map. Work that carries none needs nothing here, and you never add one.
 - **What you hand it: the scenarios word for word, how to start the product, and a scratchpad** — never the diff,
   the slice's brief, the PR or your own expectation.
 
-**The player is held to the pipeline's rule on real keys and real databases**, so hand it nothing that starts
-against one unless that rule allows it.
+**The player is held to `skills/ground-rules/SKILL.md` rule 16**, so hand it nothing that starts against a real key
+or a real database unless that rule allows it.
 
 ## The brief — paste it, filling the brackets
 

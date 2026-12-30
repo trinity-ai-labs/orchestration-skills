@@ -157,7 +157,7 @@ implementer as a check failing in the shape of a code defect.
 **Re-ground, don't re-ask.** Run this step against the tree as it stands and compare key by key (a workspace's
 `.agents/workspace.json` is regenerated, not reconciled). One verdict per key: **agrees**; **drifted**, saying
 what the repo now says rather than that it differs; or **declared, unverified** for `sharedResources`,
-`reclaim`, `upstreamFindings` and `epicMerge` — `upstreamFindings` most carefully, consent being attached to
+`reclaim`, `upstreamFindings`, `noAttribution` and `epicMerge` — `upstreamFindings` most carefully, consent being attached to
 whoever gave it.
 
 **Surface a candidate; never write an entry** — put what you saw as a question carrying what
@@ -202,8 +202,8 @@ that has the config open can run it without doing a reconcile. **It reports and 
 because every such key ships with a working fallback and halting an arc over a value that has one costs more
 than it saves.
 
-⚠️ **A key absent on purpose is not a delta to fix.** `upstreamFindings`, `noAttribution`, `epicMerge`,
-`install` and `envFiles` are all omitted deliberately by projects that mean it, `fullGate` by every project whose `gate` is
+⚠️ **A key absent on purpose is not a delta to fix.** `upstreamFindings`, `epicMerge`, `install` and
+`envFiles` are all omitted deliberately by projects that mean it, `fullGate` by every project whose `gate` is
 the full suite, and `integrationBranch` is omitted honestly by a project nobody has confirmed a branch for.
 **The three `autoMerge*` keys are the same case reaching every project at once**, since each ships with a
 default and most projects declare none: `autoMergeOntoIntegration` and `autoMergeOntoEpic` default to `true`,
@@ -211,6 +211,8 @@ so declaring them changes nothing whatever and an undeclared pair is the answer 
 `autoMergeEpicCloseOut` defaults to HOLDING the epic close-out for a human — the one of the three whose
 absence a project might genuinely want to overturn, and so the one worth naming out loud rather than listing.
 Report what is undeclared and what declaring it would change; the decision is the project's.
+**An undeclared `noAttribution` is the exception: put the fifth ask (Step 2)**, since its absence means the
+project's commits are being credited and nobody was asked.
 
 **Run the difference the other way too: a key the config declares that `examples/worktree.json` does not
 carry is read by nothing**, so a value set there governs nothing while looking set. Name each one, and where
@@ -238,7 +240,7 @@ clone's own values and `worktreeHome` (`skills/procedures/config-keys.md`), so a
 clone. **Never write the overrides file, or
 `~/.agents/worktree.json`, yourself**: both are the user's, and neither belongs in a reviewable change.
 
-### First, ask for the four values no file in the repo holds
+### First, ask for the five values no file in the repo holds
 
 1. **What does the gate touch OUTSIDE the worktree?** No lockfile or CI file names the Postgres the suite
    migrates, the Redis the tests flush, the cache directory two runs share, or the port an e2e run binds. Then
@@ -267,6 +269,13 @@ clone. **Never write the overrides file, or
    ⛔ **Never infer partiality** from a script's name, a flag or a CI matrix — a partial gate's green reads
    exactly like a full one's, and while a wrong yes only spends a redundant full run before a release, a wrong no lets
    a cross-domain break past it.
+5. **Should the commits agents write here credit the agent?** Show them the line,
+   `Assisted-by: <agent>:<model>`, and say that it is on unless they turn it off, that a pushed one cannot be
+   taken back, and that no other AI credit is ever published. Read the contributing guide and agent guidance
+   first: where a rule there bans AI attribution, quote it and recommend turning the line off. **Write the
+   answer either way** — `"noAttribution": false` where they keep the line, `true` where they do not — so an
+   absent key means nobody was asked. With nobody to ask, write `true` where such a rule exists and omit the key
+   otherwise. **Ask before this pass's first commit**, which carries the line too.
 
 ### Then write the keys
 
@@ -287,7 +296,7 @@ clone. **Never write the overrides file, or
 | `frameworkSkills` | `{skill, when}` per area, from the deps imported |
 | `briefConventions` | Pipeline-dispatch facts only — parallel-safety for concurrent gating, how `gate` and `preflight` relate, branch naming, what a PR targets, the order a contract-crossing change lands in. Coding conventions stay the agent guidance's: point at it and state only the gotchas that would cost a run. **Never re-teach how to read the routers and chapters** — every pass reads them itself |
 | `upstreamFindings` | **Consent, not a fact** — the third ask. `true` on an explicit yes, **omit** otherwise |
-| `noAttribution` | `true` only where the project's own rules ban AI attribution, its contributing guide or agent guidance saying so, or the maintainer does; **omit** otherwise, absence meaning each agent-written commit carries an `Assisted-by` trailer |
+| `noAttribution` | **The maintainer's answer** — the fifth ask, written either way: `false` keeps the `Assisted-by` trailer on agent-written commits, `true` drops it. **Omit** only where nobody answered and no project rule bans it |
 | `integrationBranch` | The branch this project's work lands on — a literal name the maintainer confirms, never a pattern and never read off the default branch. **Omit** where they will not confirm one: absence keeps the older behaviour, and a guessed branch is the value here whose error is silent and durable, since every worktree of every later arc forks from it |
 | `bumpFiles` | Every file whose version string moves when a change ships — grounded from the repo, then confirmed as **complete**. **Omit** where nothing hand-edits a version: tag- or commit-derived versioning has tooling that owns it |
 | `changelog` | The one file a new section is prepended to, **or the directory a per-version file is created in** where the project keeps one changelog file per release. Not a member of `bumpFiles` — a different operation |

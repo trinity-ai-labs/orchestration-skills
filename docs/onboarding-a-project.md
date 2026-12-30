@@ -42,6 +42,10 @@ own public repository — opening an issue about it, or commenting on one alread
 is `upstreamFindings` ([Filing findings
 upstream](filing-findings-upstream.md#filing-findings-upstream-off-by-default)), it is put flat with no case
 made for it, and only an explicit yes writes anything.
+**And whether the commits agents write should credit the agent**, with one `Assisted-by: <agent>:<model>` line. It is
+on unless you turn it off, and where your contributing guide or agent guidance bans AI attribution, setup quotes that rule
+and recommends off. Your answer is written either way as `noAttribution`, so a project set up before the question
+existed is asked it when setup next reconciles.
 
 **It also checks the shape of your agent guidance, and says so first when it is a mess.** The layout it looks
 for: at each directory that carries guidance an `AGENTS.md` that is a *router* — what the directory is, the

@@ -2,6 +2,14 @@
 
 Versions are the `version` field in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, which must agree — the repo's gate fails when they do not. Because that field is set, an installed plugin only picks up changes when it **changes** — pushing to `main` alone ships nothing. CI enforces the bump.
 
+## 5.36.1
+
+- **`/pipeline:setup` now asks whether agents' commits should carry the `Assisted-by` line.** 5.36.0 turned the line on
+  without setup ever asking. It shows you the line, quotes any rule of yours that bans AI attribution, and
+  writes your answer either way as `noAttribution`.
+- **A project already set up is asked too**, the next time `/pipeline:setup` runs there, wherever its config has no
+  `noAttribution`. Until then its commits are credited, as in 5.36.0.
+
 ## 5.36.0
 
 - **Commits now credit the agent that wrote them.** Each ends with one line, for example

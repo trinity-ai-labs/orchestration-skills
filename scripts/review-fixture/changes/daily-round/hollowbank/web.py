@@ -9,14 +9,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import config, once, people, roles, routes, store
 from . import (  # noqa: F401  each names its own requests
     animals,
+    appointments,
     calls,
     doses,
     events,
     feeds,
     history,
+    gifts,
+    jobs,
     medicines,
     notes,
     overview,
+    rota,
     supplies,
     wards,
     weights,

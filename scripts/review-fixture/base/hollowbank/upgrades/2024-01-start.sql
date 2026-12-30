@@ -103,3 +103,45 @@ CREATE TABLE events (
     at INTEGER NOT NULL
 );
 CREATE INDEX events_animal ON events (animal_id, id);
+
+CREATE TABLE shifts (
+    id INTEGER PRIMARY KEY,
+    day TEXT NOT NULL,
+    part TEXT NOT NULL,
+    person_id INTEGER NOT NULL REFERENCES people (id),
+    UNIQUE (day, part, person_id)
+);
+
+CREATE TABLE jobs (
+    id INTEGER PRIMARY KEY,
+    words TEXT NOT NULL,
+    due TEXT,
+    animal_id INTEGER REFERENCES animals (id),
+    made_by INTEGER NOT NULL REFERENCES people (id),
+    made INTEGER NOT NULL,
+    done_by INTEGER REFERENCES people (id),
+    done INTEGER
+);
+
+CREATE TABLE appointments (
+    id INTEGER PRIMARY KEY,
+    animal_id INTEGER NOT NULL REFERENCES animals (id),
+    day TEXT NOT NULL,
+    time TEXT NOT NULL,
+    place TEXT NOT NULL,
+    why TEXT NOT NULL,
+    outcome TEXT,
+    person_id INTEGER NOT NULL REFERENCES people (id)
+);
+
+CREATE TABLE gifts (
+    id INTEGER PRIMARY KEY,
+    giver TEXT NOT NULL,
+    reach TEXT NOT NULL DEFAULT '',
+    pounds REAL,
+    supply_id INTEGER REFERENCES supplies (id),
+    amount REAL,
+    at INTEGER NOT NULL,
+    thanked_by INTEGER REFERENCES people (id),
+    thanked INTEGER
+);

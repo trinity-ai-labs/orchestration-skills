@@ -8,6 +8,8 @@ import { get, send } from "../parts/send.js";
 import { may } from "../parts/session.js";
 import { table } from "../parts/table.js";
 import { ago, amount, day, when } from "../parts/words.js";
+import { book } from "./appointments.js";
+import { addJob } from "./jobs.js";
 
 const ENDINGS = ["was released", "died", "went to another centre"];
 const UNITS = ["ml", "mg", "tablets", "drops"];
@@ -162,6 +164,8 @@ export async function animal(box, { id }) {
       act("notes.add", true, "Write a note", write),
       act("animals.move", here, "Move", move),
       act("medicines.write", here, "Prescribe", prescribe),
+      act("appointments.write", here, "Appointment", book),
+      act("jobs.write", here, "Add a job", addJob),
       act("animals.edit", true, "Change", edit),
       act("finders", its.finder_phone, "Ring the finder", ring),
       act("animals.leave", here, "It is leaving", leave)),

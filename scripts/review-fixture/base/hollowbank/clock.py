@@ -23,5 +23,10 @@ def days_from(day, count):
     return (start + datetime.timedelta(days=count)).strftime("%Y-%m-%d")
 
 
+def weekday(day):
+    """0 for a Monday."""
+    return datetime.datetime.strptime(day, "%Y-%m-%d").weekday()
+
+
 def moment(day, time_of_day="00:00"):
     return int(datetime.datetime.strptime(day + " " + time_of_day, "%Y-%m-%d %H:%M").timestamp())

@@ -8,12 +8,16 @@ import { activity } from "./screens/activity.js";
 import { admit } from "./screens/admit.js";
 import { animal } from "./screens/animal.js";
 import { animals } from "./screens/animals.js";
+import { appointments } from "./screens/appointments.js";
 import { cover } from "./screens/cover.js";
 import { fosterers } from "./screens/fosterers.js";
 import { conversation, messages } from "./screens/messages.js";
+import { gifts } from "./screens/gifts.js";
+import { jobs } from "./screens/jobs.js";
 import { mine } from "./screens/mine.js";
 import { overview } from "./screens/overview.js";
 import { people } from "./screens/people.js";
+import { rota } from "./screens/rota.js";
 import { signIn } from "./screens/signin.js";
 import { supplies } from "./screens/supplies.js";
 
@@ -27,7 +31,11 @@ const SCREENS = [
   { path: "/messages", name: "Messages", action: "messages", draw: messages },
   { path: "/messages/:id", action: "messages", draw: conversation },
   { path: "/cover", name: "Cover", action: "fostering", draw: cover },
+  { path: "/appointments", name: "Appointments", action: "appointments.read", draw: appointments },
+  { path: "/jobs", name: "Jobs", action: "jobs.read", draw: jobs },
+  { path: "/rota", name: "Rota", action: "rota.read", draw: rota },
   { path: "/supplies", name: "Supplies", action: "supplies.read", draw: supplies },
+  { path: "/gifts", name: "Gifts", action: "gifts", draw: gifts },
   { path: "/people", name: "People", action: "people", draw: people },
   { path: "/activity", name: "Activity", action: "activity", draw: activity },
   { path: "/mine", action: "mine", draw: mine },

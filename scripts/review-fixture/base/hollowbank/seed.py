@@ -75,6 +75,39 @@ SUPPLIES = (
 CALLS = (("Tansy", "T. Aldous on 01632 960207: glad to hear of the weight, would like to be there for the release"),)
 
 
+# Days from today, shift, people
+SHIFTS = (
+    (-2, "morning", "Priya Omar"), (-1, "morning", "Idris Priya"), (-1, "afternoon", "Omar"), (-1, "night", "Idris"),
+    (0, "morning", "Idris Priya"), (0, "afternoon", "Omar Nora"), (0, "night", "Idris"),
+    (1, "morning", "Omar"), (1, "afternoon", "Priya Nora"), (2, "morning", "Idris Omar"), (3, "night", "Idris"),
+)
+
+# What, animal, days until it is due, who asked, hours ago, who did it
+JOBS = (
+    ("Mend the latch on the second flight pen", None, 0, "Idris", 30, None),
+    ("Weigh the feed bins", None, 3, "Nora", 50, None),
+    ("Fresh branches for the perch", "Juniper", None, "Priya", 20, None),
+    ("Look for the missing leather glove", None, None, "Omar", 90, None),
+    ("Scrub the pond filter", None, -1, "Nora", 72, "Omar"),
+    ("Change the heat lamp", "Hazel", -2, "Idris", 60, "Priya"),
+)
+
+# Animal, days from today, time, where, why, how it went
+APPOINTMENTS = (
+    ("Sorrel", 2, "11:30", "Fellgate Veterinary Hospital", "X-ray of the left foreleg", None),
+    ("Juniper", 5, "09:15", "Fellgate Veterinary Hospital", "Second look at the right eye", None),
+    ("Bramble", -9, "14:00", "Fellgate Veterinary Hospital", "Stitches", "Four stitches, out again in ten days."),
+)
+
+# Who, how to reach them, pounds, supply, amount, days ago, who gave thanks
+GIFTS = (
+    ("A. Whitlock", "9 Tanner Row", 40, None, None, 2, None),
+    ("Cutler Road School", "The school office", 128.5, None, None, 6, "Nora"),
+    ("Moor Edge Farm", "01632 960220", None, "Meadow hay", 12, 4, None),
+    ("Somebody at the gate", "", 5, None, None, 11, "Nora"),
+)
+
+
 def _id(db, table, name):
     return db.execute("SELECT id FROM %s WHERE name = ?" % table, (name,)).fetchone()["id"]
 
@@ -148,6 +181,40 @@ def _supplies(db, now):
         )
 
 
+def _days(db, now):
+    today = clock.today()
+    for days, part, names in SHIFTS:
+        for name in names.split():
+            db.execute(
+                "INSERT INTO shifts (day, part, person_id) VALUES (?, ?, ?)",
+                (clock.days_from(today, days), part, _id(db, "people", name)),
+            )
+    for words, animal, due, maker, hours, doer in JOBS:
+        db.execute(
+            "INSERT INTO jobs (words, due, animal_id, made_by, made, done_by, done) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                words, None if due is None else clock.days_from(today, due),
+                _id(db, "animals", animal) if animal else None, _id(db, "people", maker), now - hours * 60 * 60,
+                _id(db, "people", doer) if doer else None, now - hours * 20 * 60 if doer else None,
+            ),
+        )
+    for animal, days, time, place, why, outcome in APPOINTMENTS:
+        db.execute(
+            "INSERT INTO appointments (animal_id, day, time, place, why, outcome, person_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (_id(db, "animals", animal), clock.days_from(today, days), time, place, why, outcome, _id(db, "people", "Idris")),
+        )
+    for giver, reach, pounds, supply, amount, days, thanker in GIFTS:
+        at = now - days * clock.DAY
+        db.execute(
+            "INSERT INTO gifts (giver, reach, pounds, supply_id, amount, at, thanked_by, thanked)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                giver, reach, pounds, _id(db, "supplies", supply) if supply else None, amount, at,
+                _id(db, "people", thanker) if thanker else None, at + clock.DAY if thanker else None,
+            ),
+        )
+
+
 def run():
     store.upgrade()
     with store.opened() as db, store.writing(db):
@@ -159,5 +226,6 @@ def run():
         _animals(db, now)
         _care(db, now)
         _supplies(db, now)
+        _days(db, now)
     print("Seeded.")
     return 0

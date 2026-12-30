@@ -48,6 +48,15 @@ centre's own, taken from the machine `serve` runs on.
   centre stands and nothing about who found an animal or what the staff write to each other.
 - After five wrong passwords in a quarter of an hour, a name takes no more of them until that time has passed.
 
+### The days
+
+- The rota has a morning, an afternoon and a night for each day. The staff put themselves down for shifts still to come
+  and take themselves off again; only a coordinator does that for somebody else.
+- Anybody on the staff adds a job, and whoever does it says so. A job marked as done by mistake can be opened again, by
+  anybody. Only a coordinator drops one undone.
+- Nurses and coordinators make appointments outside the centre for an animal, and write down how each went.
+- Gifts are the coordinators' to record and to give thanks for. What is given for the store room is in stock from then on.
+
 ### The page
 
 - It works on a phone as on a desk. A narrow screen may leave out a detail, but never which animal, how much of a

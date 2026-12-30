@@ -9,7 +9,16 @@ again until the plan is empty and the close-out is green. **Or until it is held*
 key holds that close-out merge — which, with `autoMergeEpicCloseOut` defaulting to `false`, is how an ordinary
 epic's arc ends — the plan is empty, the work is done and the close-out is simply not green yet, so the loop
 reports which PR is waiting on you and stops there rather than halting over it. Merge it, or say go ahead,
-and the same command picks the arc up where it left off.
+and the same command picks the arc up where it left off. A scenario that could not be tried holds it the same
+way.
+
+**A scenario is how work is tried as well as read.** It says where a person starts, what they do and what they
+see at the end, in the product's terms. `/pipeline:write-issue` writes one only for a slice or a boundary that
+earns it, every later pass carries it word for word, and the implementer builds knowing it. Once the code is
+final, a fresh agent that did not build it plays it against a release build and answers *worked*, *did not
+work* or *could not be tried*; a phase's are passed before the next phase is ground, and nothing passes with one
+nobody played unless you let it through
+([`playing-a-scenario.md`](../skills/execute/references/playing-a-scenario.md)).
 
 **The plan those items sit in is a two-level tree of tasks — an umbrella and its sub-issues, the children
 being leaves — and it is cut once, when the issues are authored.** `/pipeline:write-issue` is the pass that
@@ -40,7 +49,7 @@ by nothing else:
 | Depth | Applies to | Carries |
 |---|---|---|
 | **Slice depth** | the horizon, and only the horizon | <!-- gate-anchor:enum-6:begin -->The slice's goal, owned files as real paths, do-not-touch boundaries, the artifacts the slice derives, depends-on, the framework skill to open with, the model tier, the brief, the verify bar, the gate<!-- gate-anchor:enum-6:end --> — grounded against the tree as it stands *right now* and dispatched in the same cycle. Where a query produced the owned list, the count that query returned **unfiltered** rides beside it, and the two file lists are then read asymmetrically: the owned list is a **floor** on what the change must reach, the boundaries a **ceiling** on what it may edit — a ceiling the slice may always ask to have raised and only the dispatcher may raise, for a named path, on the record. And a path belongs to **at most one slice of a wave**: two slices needing one file are one slice or two waves, never a noted collision, since nothing downstream compares two owned lists and each passes alone. **The model tier is DECIDED at this depth**, by the seat that just read the code, with one line of why — the dispatcher resolves it onto a host model, may raise it on what the grounding could not see with its reason beside it and nobody's permission, and may lower it only with a written reason in the brief — and the brief it writes also **recommends** whether the slice warrants a review pass, on the same reading, which the dispatcher may override with a reason of its own: a recommendation rather than an eleventh field, since the seat that priced that fan-out as a wave's dominant term is the one that had the slice's real files in front of it |
-| **Shape depth** | everything beyond it | Goal, area, what it waits on, one line on why it comes after the thing before it — and **no `file:line`, no owned files, no boundaries, no model tier, no verify bar** |
+| **Shape depth** | everything beyond it | Goal, area, what it waits on, one line on why it comes after the thing before it, and the plan's scenario where it gave one — and **no `file:line`, no owned files, no boundaries, no model tier, no verify bar** |
 
 Reaching the horizon is the only thing that promotes an item from one depth to the other — not a
 well-understood item, not a small one, not one you were asked about. Both mistakes are silent. A coordinate
@@ -125,7 +134,8 @@ Windows' 260-character `MAX_PATH`, which surfaces as an install failing on some 
 than on the length. A home on a drive that is not mounted is a refusal, never a directory built on the main
 disk. Work → commit → push → PR back
 into the integration branch → review → **merge with a real merge commit** → sync the local integration branch →
-delete branch + worktree.
+delete branch + worktree. The sync is left to its owner while another session owns that checkout's moves
+(`merge-pr.sh --no-sync`).
 
 **One second level, cut by default for any arc of more than one slice: the epic branch.** **The verdict is
 written in the issue** — `/pipeline:write-issue` answers it on the two rules below while it is planning the
@@ -181,7 +191,8 @@ is only half the step: a `transient-red/<epic-slug>` marker ref is pushed beside
 commit-time tooling cannot read a plan and the ref graph is the only place it can learn the window is open. It
 is deleted with the epic branch, which is what closes the window again.
 
-**Where the review approval lives.** A PR is opened as a **draft** and stays one for its whole life. **Where
+**Where the review approval lives.** Work that carries a scenario is played before its merge, or before its
+boundary's gate, and the answer is a comment on the PR. A PR is opened as a **draft** and stays one for its whole life. **Where
 your CI runs your `gate` on pull requests, the gate is that CI by default** — the PR's own checks at its head SHA, a record
 GitHub holds about the exact pushed commit, and nobody runs `gate` locally for that PR — with the local gate as
 the fallback when CI gives no answer and `"gatePreference": "local"` as the opt-out. **Where the gate runs
@@ -264,7 +275,7 @@ gate over the PR's whole diff — every dimension review offers on it, asked of 
 slice's own diff shows. **Review checkpoints are how the epic is read before then.** On an epic branch the
 dispatcher runs a `/pipeline:review` panel over the epic tip after a contract seam lands or about every three
 to four merged slices — none mid-epic on an arc of four slices or fewer — rather than a full panel per
-slice, and its dispatch report states that plan. **The one reader that stays on the slice is the tests lens**:
+slice, and its dispatch report states that plan. **The one reader that stays on a slice of an epic is the tests lens**:
 a slice that adds a test runs it alone over its own PR, on every branch type, and its findings bind, each
 closing by its class as [`skills/procedures/code-shape.md`](../skills/procedures/code-shape.md)'s *Test
 policy* says. A review checkpoint reads the change since the previous one's reviewed
@@ -273,7 +284,9 @@ a draft at the first one and stays one until the close-out merge, and sends acce
 in the epic worktree, which runs the preflight and the tests by name for what it touched, the close-out
 gate reading its delta with the rest of the epic — and, in a project with a gate queue, the next tip audit
 catching a test that fix broke without importing it. A slice still gets its own panel for
-seams, security, auth, data or irreversible changes, or substantial work with no epic branch. So the close-out
+contract seams, security, auth, money, deleting a person's work, anything that answers calls from the network,
+data migration or anything irreversible, or substantial work with no epic branch, where a slice changing a
+screen or a command also runs the UI/UX lens, no later review being there to use it. So the close-out
 PR ends up carrying the same two artifacts a slice's PR does, the panel's review first and the orchestrator's
 own read after it, and neither of them the approval — the `draft → ready` flip is still that. **What does not
 carry across is the sentence above about who wrote the panel.** A slice's panel is the seat that wrote the
